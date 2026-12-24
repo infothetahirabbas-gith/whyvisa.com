@@ -1,7 +1,7 @@
-# WhyVisa.com — Governing Prompt & Catalogue Summary
+# WhyVisa.com: Governing Prompt & Catalogue Summary
 
 Saved 2026-12-24 from the user's pasted **Worldwide Visa Master Catalogue** +
-**Master Website Development Prompt — Worldwide Visa Information Platform**.
+**Master Website Development Prompt, Worldwide Visa Information Platform**.
 
 ## Adaptation (important)
 
@@ -26,13 +26,13 @@ some overlap, some are permits/routes, some exist only in particular countries.
 
 ## Three databases
 
-1. **Visa purpose categories** — 20 categories A–T, 325 entries (`data.CATEGORIES`)
-2. **Country-specific named routes** — 73 routes, 12 countries (`data.NAMED_ROUTES`)
-3. **Formats & permits/services** — 20 formats (Part 5) + 25 permits (Part 6)
+1. **Visa purpose categories**, 20 categories A-T, 325 entries (`data.CATEGORIES`)
+2. **Country-specific named routes**, 73 routes, 12 countries (`data.NAMED_ROUTES`)
+3. **Formats & permits/services**, 20 formats (Part 5) + 25 permits (Part 6)
 
 370 = 325 + 20 + 25.
 
-## Categories A–T
+## Categories A-T
 
 A Travel & Visitor (20) · B Business & Commercial (20) · C Religious &
 Pilgrimage (10) · D Employment & Work (45) · E Freelance & Remote Work (10) ·
@@ -58,18 +58,18 @@ Individual, 7), Canada (Express Entry…PGWP, 6), Australia (Subclasses
 Opportunity Card, Skilled Immigration, Student Residence), UAE (Employment
 Residence, Green/Golden Visa, Job Exploration), Saudi Arabia (Work, Family/
 Business Visit, Tourist eVisa, Umrah, Hajj), Japan (4), Singapore (5),
-Portugal (D1–D9 listed), France (Talent Passport, Student, Visitor, Seasonal
-Worker, Working Holiday). Examples only — verify every route officially.
+Portugal (D1-D9 listed), France (Talent Passport, Student, Visitor, Seasonal
+Worker, Working Holiday). Examples only, verify every route officially.
 
-## Site structure (prompt §§2–19, as built)
+## Site structure (prompt §§2-19, as built)
 
 - Header: logo, Home, Countries (mega, by region), Visa Types (mega, by
   group), Visa Guides, Immigration, Resources, About, Contact; search toggle;
   "Explore Visa Options" CTA. Dropdowns: hover + click, arrow rotation,
   Esc/outside close, keyboard-focusable buttons. Mobile drawer with nested
   `<details>` toggles.
-- Countries: 47 by region — North America 3, Europe 15, Middle East 8,
-  Asia 11, Oceania 3, Africa 7 — directory with region filter + country pages.
+- Countries: 47 by region, North America 3, Europe 15, Middle East 8,
+  Asia 11, Oceania 3, Africa 7, directory with region filter + country pages.
 - Homepage: hero (nationality/destination/purpose search → country page),
   popular countries, category cards, how it works, latest-updates section
   (verification policy, **not** fabricated news), popular guides, searchable
@@ -90,13 +90,13 @@ Worker, Working Holiday). Examples only — verify every route officially.
 - Design: premium navy/teal/gold, one `styles.css` + `script.js`, no external
   images (gradients/flags/emoji), responsive, no horizontal overflow.
 
-## Accuracy rules (prompt §17 — non-negotiable)
+## Accuracy rules (prompt §17, non-negotiable)
 
 - Never invent visa categories, fees, processing times or eligibility rules.
 - Never assume every visa type exists in every country; only display routes
   actually catalogued for that country.
 - Verify country-specific routes through official government immigration sites;
-  official links only where well-known/verified — never guessed URLs.
+  official links only where well-known/verified, never guessed URLs.
 - Distinguish visas, residence/work permits, travel authorisations, citizenship.
 - Display last-verified status; include official source links.
 - Never guarantee approval; never present general information as legal advice.

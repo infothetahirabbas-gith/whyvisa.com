@@ -1,4 +1,4 @@
-// WhyVisa.com — navigation, search, filters
+// WhyVisa.com: navigation, search, filters
 (function(){
   var y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
 
@@ -88,4 +88,97 @@
         }).join('')+'</div>';
     }).catch(function(){results.innerHTML='<p>Search index could not be loaded. Browse <a href="/countries/">countries</a> or <a href="/visa-types/">visa types</a>.</p>';});
   }
+})();
+
+// Animations: scroll reveal (staggered) and animated stat counters.
+// Respects prefers-reduced-motion; content stays visible without JS.
+(function(){
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
+  var items=document.querySelectorAll('.card,.step,.link-grid a,.section-media,.note,.cta-band');
+  if(reduced||!('IntersectionObserver' in window)){
+    items.forEach(function(el){el.classList.add('reveal','in');});
+  }else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+    items.forEach(function(el,i){
+      el.classList.add('reveal');
+      el.style.transitionDelay=((i%6)*60)+'ms';
+      io.observe(el);
+    });
+  }
+  var counters=document.querySelectorAll('[data-count]');
+  function runCounter(el){
+    var target=parseInt(el.getAttribute('data-count'),10)||0;
+    if(reduced){el.textContent=target;return;}
+    var start=null,dur=1400;
+    function tick(ts){
+      if(!start)start=ts;
+      var p=Math.min((ts-start)/dur,1);
+      el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+      if(p<1)requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if('IntersectionObserver' in window){
+    var cio=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){runCounter(en.target);cio.unobserve(en.target);}
+      });
+    },{threshold:0.4});
+    counters.forEach(function(el){cio.observe(el);});
+  }else{
+    counters.forEach(runCounter);
+  }
+})();
+
+// FAQ accordion: plus icon rotates to a cross, one open at a time.
+(function(){
+  var items=document.querySelectorAll('.faq-item');
+  items.forEach(function(item){
+    var btn=item.querySelector('.faq-q');
+    if(!btn)return;
+    btn.addEventListener('click',function(){
+      var was=item.classList.contains('open');
+      items.forEach(function(x){
+        x.classList.remove('open');
+        var b=x.querySelector('.faq-q'); if(b)b.setAttribute('aria-expanded','false');
+      });
+      if(!was){item.classList.add('open');btn.setAttribute('aria-expanded','true');}
+    });
+  });
+})();
+
+// Contact form: validates, generates an enquiry reference and opens the
+// visitor email app via mailto. Nothing is sent by the website itself.
+(function(){
+  var form=document.getElementById('contactForm');
+  if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('cfName').value.trim();
+    var email=document.getElementById('cfEmail').value.trim();
+    var subject=document.getElementById('cfSubject').value.trim();
+    var message=document.getElementById('cfMessage').value.trim();
+    var err=document.getElementById('cfError');
+    var note=document.getElementById('cfNote');
+    function fail(msg){err.textContent=msg;err.hidden=false;}
+    err.hidden=true;
+    if(!name)return fail('Please enter your name.');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail('Please enter a valid email address.');
+    if(!subject)return fail('Please enter a subject or topic.');
+    if(message.length<10)return fail('Please write a message of at least 10 characters.');
+    var now=new Date();
+    var stamp=now.getFullYear()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+    var ref='WV-'+stamp+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+    var body='Enquiry reference: '+ref+'\nName: '+name+'\nEmail: '+email+
+      '\nSubject: '+subject+'\n\n'+message+'\n\nSent from WhyVisa.com contact form.';
+    note.textContent='Your enquiry reference is '+ref+'. Your email app should now open '+
+      'with the message prefilled. Press send there to deliver it.';
+    window.location.href='mailto:info.thetahirabbas@gmail.com?subject='+
+      encodeURIComponent('['+ref+'] '+subject)+'&body='+encodeURIComponent(body);
+  });
 })();

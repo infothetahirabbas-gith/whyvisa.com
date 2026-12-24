@@ -1,9 +1,9 @@
-"""WhyVisa.com catalogue data — from the Worldwide Visa Master Catalogue.
+"""WhyVisa.com catalogue data, from the Worldwide Visa Master Catalogue.
 
 Three independent databases, as the catalogue recommends:
- 1. CATEGORIES  — 20 purpose categories (A-T) with every listed entry
- 2. NAMED_ROUTES — country-specific official route names (Part 7)
- 3. FORMATS / PERMITS — visa formats, authorisations, permits & services (Parts 5-6)
+ 1. CATEGORIES , 20 purpose categories (A-T) with every listed entry
+ 2. NAMED_ROUTES, country-specific official route names (Part 7)
+ 3. FORMATS / PERMITS, visa formats, authorisations, permits & services (Parts 5-6)
 
 IMPORTANT: There is no single official worldwide list of every visa. Entries are
 purpose descriptions; some overlap, some are permits/routes, and many exist only
@@ -126,7 +126,7 @@ CATEGORIES = [
   "Cross-Border Service Provider Route","Special Talent Visa"]),
 ]
 
-# Part 5 — formats & travel authorisations (not purpose-based types)
+# Part 5: formats & travel authorisations (not purpose-based types)
 FORMATS = [
  "Electronic Visa (eVisa)","Visa on Arrival","Electronic Travel Authorisation (ETA)",
  "Electronic Travel Authorization (eTA)","Embassy-Issued Visa","Consular Visa","Sticker Visa",
@@ -135,7 +135,7 @@ FORMATS = [
  "Double-Entry Visa","Multiple-Entry Visa","Re-Entry Visa","Exit and Re-Entry Permit",
 ]
 
-# Part 6 — immigration permits & services
+# Part 6: immigration permits & services
 PERMITS = [
  "Temporary Residence Permit","Permanent Residence Card","Residence Permit Renewal","Work Permit",
  "Employment Authorisation","Study Permit","Open Work Permit","Dependant Residence Permit",
@@ -162,7 +162,7 @@ REGIONS = [
    ("Ghana","GH"),("Tanzania","TZ")]),
 ]
 
-# Part 7 — country-specific named routes (examples; verify current status officially)
+# Part 7: country-specific named routes (examples; verify current status officially)
 NAMED_ROUTES = {
  "United States":["H-1B","H-2A","H-2B","L-1","O-1","P-1","R-1","F-1","M-1","J-1","E-1","E-2"],
  "United Kingdom":["Skilled Worker","Health and Care Worker","Global Talent","Innovator Founder",
@@ -181,20 +181,20 @@ NAMED_ROUTES = {
  "France":["Talent Passport","Student","Visitor","Seasonal Worker","Working Holiday"],
 }
 
-# Official authority links — only well-known official entry points; no guessed URLs.
+# Official authority links, only well-known official entry points; no guessed URLs.
 OFFICIAL_LINKS = {
- "United States":("U.S. Department of State — Visas","https://travel.state.gov/content/travel/en/us-visas.html"),
- "United Kingdom":("GOV.UK — Visas and immigration","https://www.gov.uk/browse/visas-immigration"),
- "Canada":("Canada.ca — Immigration and citizenship","https://www.canada.ca/en/services/immigration-citizenship.html"),
- "Australia":("Australian Government — Immigration and citizenship","https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing"),
+ "United States":("U.S. Department of State, Visas","https://travel.state.gov/content/travel/en/us-visas.html"),
+ "United Kingdom":("GOV.UK, Visas and immigration","https://www.gov.uk/browse/visas-immigration"),
+ "Canada":("Canada.ca, Immigration and citizenship","https://www.canada.ca/en/services/immigration-citizenship.html"),
+ "Australia":("Australian Government, Immigration and citizenship","https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing"),
  "New Zealand":("Immigration New Zealand","https://www.immigration.govt.nz/"),
- "Germany":("German Federal Foreign Office — Visa service","https://www.auswaertiges-amt.de/en/visa-service"),
- "United Arab Emirates":("UAE Government portal — Visa and Emirates ID","https://u.ae/en/information-and-services/visa-and-emirates-id"),
+ "Germany":("German Federal Foreign Office, Visa service","https://www.auswaertiges-amt.de/en/visa-service"),
+ "United Arab Emirates":("UAE Government portal, Visa and Emirates ID","https://u.ae/en/information-and-services/visa-and-emirates-id"),
  "Saudi Arabia":("Saudi eVisa portal","https://visa.visitsaudi.com/"),
- "Japan":("Japan Ministry of Foreign Affairs — Visa","https://www.mofa.go.jp/j_info/visit/visa/index.html"),
- "Singapore":("Singapore ICA — Entering Singapore","https://www.ica.gov.sg/enter-transit-depart/entering-singapore"),
- "Portugal":("Portugal — Visa portal (MNE)","https://vistos.mne.gov.pt/en/"),
- "France":("France-Visas — official visa website","https://france-visas.gouv.fr/en/"),
+ "Japan":("Japan Ministry of Foreign Affairs, Visa","https://www.mofa.go.jp/j_info/visit/visa/index.html"),
+ "Singapore":("Singapore ICA, Entering Singapore","https://www.ica.gov.sg/enter-transit-depart/entering-singapore"),
+ "Portugal":("Portugal, Visa portal (MNE)","https://vistos.mne.gov.pt/en/"),
+ "France":("France-Visas, official visa website","https://france-visas.gouv.fr/en/"),
 }
 
 GUIDES = [

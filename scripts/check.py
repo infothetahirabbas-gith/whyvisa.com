@@ -15,7 +15,7 @@ fab_patterns = [
     (r"[$£€]\s?\d", "currency amount"),
     (r"\b\d+\s*(USD|GBP|EUR|PKR|AED|SAR)\b", "currency amount"),
     (r"processing (time )?(is|takes|:)\s*(about\s*)?\d", "specific processing time"),
-    (r"\b\d+\s*[-–]\s*\d+\s*(working\s*)?days\b", "specific day range"),
+    (r"\b\d+\s*[-\u2013]\s*\d+\s*(working\s*)?days\b", "specific day range"),
     (r"approval (is )?guaranteed|guaranteed approval", "approval guarantee"),
 ]
 fab_hits = []
@@ -63,6 +63,42 @@ for name, ok in checks:
     if not ok:
         fail.append(f"count check failed: {name}")
 
+# On-page/technical SEO + no-emoji gate (owner order: no emojis, only UI glyphs)
+emoji_re = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]")
+seo_fail = []
+for p in html_files:
+    text = p.read_text(encoding="utf-8")
+    rel = p.relative_to(ROOT)
+    bad = [ch for ch in emoji_re.findall(text) if ch not in ("\u2630", "\u2715")]
+    dashes = text.count("\u2014") + text.count("\u2013")
+    if dashes:
+        seo_fail.append(f"em/en dash count {dashes}: {rel}")
+    if bad:
+        seo_fail.append(f"emoji in {rel}: {bad[:5]}")
+    if len(re.findall(r"<h1[ >]", text)) != 1:
+        seo_fail.append(f"H1 count != 1: {rel}")
+    d = re.search(r'name="description" content="(.*?)"', text)
+    if not d or not (60 <= len(d.group(1)) <= 165):
+        seo_fail.append(f"meta description length {len(d.group(1)) if d else 0}: {rel}")
+    for needle in ('rel="canonical"', 'rel="icon" href="/favicon.svg"',
+                   'rel="manifest" href="/site.webmanifest"', 'name="theme-color"', 'name="twitter:card"',
+                   'property="og:title"', 'name="robots"'):
+        if needle not in text:
+            seo_fail.append(f"missing {needle}: {rel}")
+for asset in ("favicon.svg", "favicon.ico", "favicon-16x16.png", "favicon-32x32.png",
+                   "apple-touch-icon.png", "android-chrome-192x192.png",
+                   "android-chrome-512x512.png", "site.webmanifest",
+                   "sitemap.xml", "robots.txt"):
+    if not (ROOT / asset).is_file():
+        seo_fail.append(f"missing asset: {asset}")
+sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
+if "/search/" in sitemap:
+    seo_fail.append("noindex /search/ present in sitemap")
+print(f"SEO/emoji checks: {len(seo_fail)} failures")
+for f in seo_fail[:20]:
+    print("  SEO", f)
+if seo_fail:
+    fail.append("seo/emoji checks failed")
 print(f"HTML files: {len(html_files)}  Unique titles: {len(titles)}")
 print(f"Countries: {countries}  Categories: {len(data.CATEGORIES)}  Entries: {entries}  "
       f"Formats: {len(data.FORMATS)}  Permits: {len(data.PERMITS)}  Named routes: {routes}")

@@ -1,0 +1,18 @@
+:root{--ink:#14213d;--accent:#0b7a75;--bg:#f7f9fb;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;background:#fff;border-bottom:1px solid #e5ebf0;position:sticky;top:0}
+.logo{font-size:1.4rem;font-weight:800;color:var(--ink);text-decoration:none}
+.logo span{color:var(--accent)}
+nav a{margin-left:22px;color:var(--ink);text-decoration:none;font-weight:600}
+.hero{padding:90px 5% 70px;text-align:center;background:linear-gradient(135deg,#e8f4f3,#f7f9fb)}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700;color:var(--accent)}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);margin:.2em 0}
+.lead{max-width:680px;margin:0 auto 28px;font-size:1.12rem}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;border:2px solid var(--accent);color:var(--accent);text-decoration:none;font-weight:700;margin:4px}
+.btn.primary{background:var(--accent);color:#fff}
+.section{padding:60px 5%;max-width:1100px;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid #e5ebf0;border-radius:16px;padding:26px}
+footer{text-align:center;padding:28px 5%;color:#5a6b7d;border-top:1px solid #e5ebf0;background:#fff}
+@media(max-width:640px){nav a{margin-left:12px}.hero{padding:60px 6% 50px}}

@@ -344,3 +344,33 @@ font-size:1.35rem;font-weight:800;line-height:1;transition:transform .35s ease,b
 overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 16px rgba(11,31,58,.18);margin-bottom:10px}
 .card .flag img{display:block;width:100%;height:100%;object-fit:cover}
 .card:hover .flag{transform:translateY(-2px) scale(1.06);box-shadow:0 10px 22px rgba(11,31,58,.26)}
+
+/* Fix round 2026-12-24: short perfect images, round flag logos, FAQ alignment */
+.card-img{height:auto;aspect-ratio:16/10;max-height:176px;object-fit:cover;object-position:center}
+.section-media img{height:clamp(210px,30vw,340px);aspect-ratio:auto;object-fit:cover;object-position:center}
+.country-hero img{height:clamp(230px,30vw,320px);aspect-ratio:auto;object-fit:cover;object-position:center}
+.card .flag{width:56px;height:56px;min-width:56px;border-radius:50%;overflow:hidden;
+ border:3px solid #fff;outline:2px solid rgba(201,162,39,.75);outline-offset:0;
+ box-shadow:0 8px 20px rgba(11,31,58,.28);margin:-44px 0 12px;position:relative;z-index:2;background:#fff}
+.card .flag img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center}
+.card:hover .flag{transform:translateY(-2px) scale(1.07);box-shadow:0 12px 26px rgba(11,31,58,.34)}
+.faq-contact-grid{align-items:stretch}
+.contact-card{height:100%;display:flex;flex-direction:column}
+.contact-card h3{margin-top:0}
+.contact-card form{flex:1}
+.contact-card .form-note{margin-top:auto}
+.faq-list{height:100%;align-content:space-between}
+.faq-list .faq-item{margin:0}
+@media(max-width:900px){
+ .card-img{max-height:200px}
+ .faq-contact-grid{grid-template-columns:1fr}
+ .contact-card{height:auto}
+ .faq-list{height:auto;align-content:start}}
+@media(max-width:520px){
+ .card-img{max-height:180px}
+ .section-media img{height:200px}
+ .country-hero img{height:250px}
+ .card .flag{width:52px;height:52px;min-width:52px;margin-top:-40px}}
+.contact-card form{display:flex;flex-direction:column}
+.contact-card form>div:nth-child(4){flex:1;display:flex;flex-direction:column}
+.contact-card form textarea{flex:1;min-height:110px}

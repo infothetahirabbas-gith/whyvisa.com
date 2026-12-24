@@ -282,9 +282,9 @@ def build_home():
                            for c in data.CATEGORIES)
     popular = "".join(
         f'<article class="card"><img class="card-img" src="{country_img(BY_NAME[n]["slug"])}" '
-        f'width="720" height="405" alt="{esc(n)} landmark and cityscape" loading="lazy" decoding="async">'
+        f'width="720" height="450" alt="{esc(n)} landmark and cityscape" loading="lazy" decoding="async">'
         f'<div class="flag"><img src="/assets/images/flags/{BY_NAME[n]["iso"].lower()}.png" '
-        f'width="160" height="107" alt="Flag of {esc(n)}" loading="lazy" decoding="async"></div>'
+        f'width="112" height="112" alt="Flag of {esc(n)}" loading="lazy" decoding="async"></div>'
         f'<h3>{esc(n)}</h3><p>{esc(BY_NAME[n]["region"])}, visa categories'
         + (f' and {len(data.NAMED_ROUTES[n])} named routes in our catalogue.' if n in data.NAMED_ROUTES else '.')
         + f'</p><a class="more" href="/countries/{BY_NAME[n]["slug"]}/">Explore Visas →</a></article>'
@@ -296,10 +296,10 @@ def build_home():
         for c in data.CATEGORIES[:10])
     directory = "".join(
         f'<article class="card" data-region="{esc(c["region"])}">'
-        f'<img class="card-img" src="{country_img(c["slug"])}" width="720" height="405" '
+        f'<img class="card-img" src="{country_img(c["slug"])}" width="720" height="450" '
         f'alt="{esc(c["name"])} landmark and cityscape" loading="lazy" decoding="async">'
         f'<div class="flag"><img src="/assets/images/flags/{c["iso"].lower()}.png" '
-        f'width="160" height="107" alt="Flag of {esc(c["name"])}" loading="lazy" decoding="async"></div>'
+        f'width="112" height="112" alt="Flag of {esc(c["name"])}" loading="lazy" decoding="async"></div>'
         f'<h3>{esc(c["name"])}</h3><p>{esc(c["region"])}</p>'
         f'<a class="more" href="/countries/{c["slug"]}/">Visa information →</a></article>'
         for c in COUNTRIES)
@@ -462,10 +462,10 @@ Approval can never be guaranteed.</p>
 def build_countries():
     cards = "".join(
         f'<article class="card" data-region="{esc(c["region"])}">'
-        f'<img class="card-img" src="{country_img(c["slug"])}" width="720" height="405" '
+        f'<img class="card-img" src="{country_img(c["slug"])}" width="720" height="450" '
         f'alt="{esc(c["name"])} landmark and cityscape" loading="lazy" decoding="async">'
         f'<div class="flag"><img src="/assets/images/flags/{c["iso"].lower()}.png" '
-        f'width="160" height="107" alt="Flag of {esc(c["name"])}" loading="lazy" decoding="async"></div>'
+        f'width="112" height="112" alt="Flag of {esc(c["name"])}" loading="lazy" decoding="async"></div>'
         f'<h3>{esc(c["name"])}</h3><p>{esc(c["region"])}'
         + (f' · {len(data.NAMED_ROUTES[c["name"]])} named routes catalogued' if c["name"] in data.NAMED_ROUTES else "")
         + f'</p><a class="more" href="/countries/{c["slug"]}/">Explore Visas →</a></article>'
@@ -531,7 +531,7 @@ Availability is never assumed: only routes named for a country are presented as 
         faq_html, faq_schema = faq_block(faqs)
         body = f"""<section class="section"><div class="wrap">
 <div class="country-hero">
-<img src="{country_img(slug)}" width="720" height="405" alt="{esc(name)} landmark and cityscape" fetchpriority="high" decoding="async">
+<img src="{country_img(slug)}" width="720" height="360" alt="{esc(name)} landmark and cityscape" fetchpriority="high" decoding="async">
 <div class="country-hero-shade" aria-hidden="true"></div>
 <div class="country-hero-text">
 <p class="eyebrow">{esc(c["region"])}</p>

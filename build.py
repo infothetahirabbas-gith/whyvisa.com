@@ -25,7 +25,7 @@ def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 def flag(iso):
-    return "".join(chr(0x1F1E6 + ord(c) - 65) for c in iso)
+    return ""  # no emojis/flags (owner order 2026-12-24); ISO code shown on cards
 
 COUNTRIES = []  # dicts: name, iso, region, slug
 for region, items in data.REGIONS:
@@ -40,7 +40,7 @@ def esc(s): return html.escape(str(s), quote=True)
 def header():
     mega_countries = "".join(
         f'<div><h4>{esc(region)}</h4>' +
-        "".join(f'<a href="/countries/{slugify(n)}/">{flag(iso)} {esc(n)}</a>' for n, iso in items) +
+        "".join(f'<a href="/countries/{slugify(n)}/">{esc(n)}</a>' for n, iso in items) +
         "</div>" for region, items in data.REGIONS)
     # mega-menu labels that differ from catalogue entry names -> real entry anchor
     alias = {"Visit Visa": "General Visitor Visa", "Multiple Entry Visa": "Multiple-Entry Visitor Visa",
@@ -67,7 +67,7 @@ def header():
     res = "".join(f'<a href="/resources/{slugify(g)}/">{esc(g)}</a>' for g in data.RESOURCES)
     drawer_countries = "".join(
         f'<h4>{esc(region)}</h4>' +
-        "".join(f'<a href="/countries/{slugify(n)}/">{flag(iso)} {esc(n)}</a>' for n, iso in items)
+        "".join(f'<a href="/countries/{slugify(n)}/">{esc(n)}</a>' for n, iso in items)
         for region, items in data.REGIONS)
     drawer_types = "".join(
         f'<h4>{esc(group)}</h4>' +
@@ -78,15 +78,15 @@ def header():
 <a class="logo" href="/">Why<span>Visa</span>.com<small>Visa guidance, simplified</small></a>
 <nav class="main-nav" aria-label="Main">
 <a class="nav-link" href="/">Home</a>
-{drop("Countries", mega_countries + '<div><h4>Directory</h4><a href="/countries/">🌍 View All Countries</a></div>', mega=True)}
-{drop("Visa Types", mega_types + '<div><h4>Catalogue</h4><a href="/visa-types/">📚 View All Visa Types</a></div>', mega=True)}
-{drop("Visa Guides", guides + '<a href="/guides/"><strong>All Visa Guides</strong></a>')}
+{drop("Countries", mega_countries + '<div><h4>Directory</h4><a href="/countries/">View All Countries</a></div>', mega=True)}
+{drop("Visas", mega_types + '<div><h4>Catalogue</h4><a href="/visa-types/">View All Visa Types</a></div>', mega=True)}
+{drop("Guide", guides + '<a href="/guides/"><strong>All Visa Guides</strong></a>')}
 {drop("Immigration", imm + '<a href="/immigration/"><strong>All Immigration</strong></a>')}
 {drop("Resources", res + '<a href="/resources/"><strong>All Resources</strong></a>')}
-<a class="nav-link" href="/about/">About Us</a>
-<a class="nav-link" href="/contact/">Contact Us</a>
+<a class="nav-link" href="/about/">About</a>
+<a class="nav-link" href="/contact/">Contact</a>
 </nav>
-<button class="icon-btn" id="searchToggle" aria-label="Search">🔍</button>
+<button class="icon-btn" id="searchToggle" aria-label="Search">Search</button>
 <a class="btn primary header-cta" href="/visa-types/">Explore Visa Options</a>
 </div>
 <div class="header-search" id="headerSearch"><form action="/search/" method="get" role="search">
@@ -98,12 +98,12 @@ def header():
 <button class="icon-btn" id="drawerClose" aria-label="Close menu">✕ Close</button>
 <a href="/">Home</a>
 <details><summary>Countries</summary>{drawer_countries}<a href="/countries/"><strong>View All Countries</strong></a></details>
-<details><summary>Visa Types</summary>{drawer_types}<a href="/visa-types/"><strong>View All Visa Types</strong></a></details>
-<details><summary>Visa Guides</summary>{guides}</details>
+<details><summary>Visas</summary>{drawer_types}<a href="/visa-types/"><strong>View All Visa Types</strong></a></details>
+<details><summary>Guide</summary>{guides}</details>
 <details><summary>Immigration</summary>{imm}</details>
 <details><summary>Resources</summary>{res}</details>
-<a href="/about/">About Us</a><a href="/contact/">Contact Us</a>
-<a href="/search/">🔍 Search</a>
+<a href="/about/">About</a><a href="/contact/">Contact</a>
+<a href="/search/">Search</a>
 </aside>"""
 
 def footer():
@@ -121,13 +121,13 @@ def footer():
 <div class="footer-grid">
 <div><div class="footer-logo">Why<span>Visa</span>.com</div>
 <p>Country-specific visa information, immigration guides and official government resources — organised by destination and purpose, with accuracy rules that never invent fees, times or eligibility.</p>
-<p>🌍 {len(COUNTRIES)} countries · 📚 {len(data.CATEGORIES)} visa categories · 🧭 {sum(len(v) for v in data.NAMED_ROUTES.values())} named country routes</p></div>
+<p>{len(COUNTRIES)} countries · {len(data.CATEGORIES)} visa categories · {sum(len(v) for v in data.NAMED_ROUTES.values())} named country routes</p></div>
 {col("Explore Countries", countries)}
 {col("Visa Categories", cats)}
-{col("Resources", [("Visa Guides", "/guides/"), ("Immigration News", "/resources/immigration-news/"),
+{col("Resources", [("Guide", "/guides/"), ("Immigration News", "/resources/immigration-news/"),
   ("Visa Requirements", "/guides/visa-requirements/"), ("Visa FAQs", "/resources/frequently-asked-questions/"),
   ("Document Checklists", "/resources/document-checklists/"), ("Visa Glossary", "/resources/visa-glossary/")])}
-{col("Company", [("About Us", "/about/"), ("Contact Us", "/contact/"),
+{col("Company", [("About", "/about/"), ("Contact", "/contact/"),
   ("Editorial Policy", "/editorial-policy/"), ("Privacy Policy", "/privacy-policy/"),
   ("Terms &amp; Conditions", "/terms/"), ("Disclaimer", "/disclaimer/"),
   ("Corrections Policy", "/corrections/")])}
@@ -196,23 +196,23 @@ VERIFY = ("Fees, processing times and eligibility change and differ by nationali
 # ---------- homepage ----------
 def build_home():
     total_entries = sum(len(c[5]) for c in data.CATEGORIES)
-    nat_opts = "".join(f'<option value="{c["slug"]}">{flag(c["iso"])} {esc(c["name"])}</option>'
+    nat_opts = "".join(f'<option value="{c["slug"]}">{esc(c["name"])}</option>'
                        for c in COUNTRIES)
     purpose_opts = "".join(f'<option value="{c[1]}">{c[3]} {esc(c[2])}</option>'
                            for c in data.CATEGORIES)
     popular = "".join(
-        f'<article class="card"><div class="flag">{flag(BY_NAME[n]["iso"])}</div>'
+        f'<article class="card"><div class="flag">{BY_NAME[n]["iso"]}</div>'
         f'<h3>{esc(n)}</h3><p>{esc(BY_NAME[n]["region"])} — visa categories'
         + (f' and {len(data.NAMED_ROUTES[n])} named routes in our catalogue.' if n in data.NAMED_ROUTES else '.')
         + f'</p><a class="more" href="/countries/{BY_NAME[n]["slug"]}/">Explore Visas →</a></article>'
         for n in data.POPULAR_COUNTRIES)
     cat_cards = "".join(
-        f'<article class="card"><div class="icon">{c[3]}</div><h3>{esc(c[2])}</h3>'
+        f'<article class="card"><h3>{esc(c[2])}</h3>'
         f'<p>{esc(c[4])}</p><span class="pill">{len(c[5])} catalogue entries</span>'
         f'<p><a class="more" href="/visa-types/{c[1]}/">Explore category →</a></p></article>'
         for c in data.CATEGORIES[:10])
     directory = "".join(
-        f'<article class="card" data-region="{esc(c["region"])}"><div class="flag">{flag(c["iso"])}</div>'
+        f'<article class="card" data-region="{esc(c["region"])}"><div class="flag">{c["iso"]}</div>'
         f'<h3>{esc(c["name"])}</h3><p>{esc(c["region"])}</p>'
         f'<a class="more" href="/countries/{c["slug"]}/">Visa information →</a></article>'
         for c in COUNTRIES)
@@ -315,12 +315,12 @@ last-verified date shown. Until an update is verified, use the official links on
 <section class="section"><div class="wrap">
 <p class="eyebrow">Why WhyVisa.com</p><h2>Why Use Our Platform?</h2>
 <div class="cards">
-<article class="card"><div class="icon">🎯</div><h3>Country-Specific Information</h3><p>Routes are named per country — never assumed to exist everywhere.</p></article>
-<article class="card"><div class="icon">🏛️</div><h3>Official Government References</h3><p>Primary sources are official immigration authorities, linked directly.</p></article>
-<article class="card"><div class="icon">🧾</div><h3>Clearly Explained Requirements</h3><p>Eligibility, documents and process in plain language.</p></article>
-<article class="card"><div class="icon">🔎</div><h3>Updated Immigration Information</h3><p>Last-verified dates and a corrections policy on every topic.</p></article>
-<article class="card"><div class="icon">⚡</div><h3>Easy Visa Search</h3><p>Nationality, destination and purpose in one search.</p></article>
-<article class="card"><div class="icon">📚</div><h3>Comprehensive Visa Guides</h3><p>{total_entries} purpose entries across {len(data.CATEGORIES)} categories, plus formats and permits.</p></article>
+<article class="card"><h3>Country-Specific Information</h3><p>Routes are named per country — never assumed to exist everywhere.</p></article>
+<article class="card"><h3>Official Government References</h3><p>Primary sources are official immigration authorities, linked directly.</p></article>
+<article class="card"><h3>Clearly Explained Requirements</h3><p>Eligibility, documents and process in plain language.</p></article>
+<article class="card"><h3>Updated Immigration Information</h3><p>Last-verified dates and a corrections policy on every topic.</p></article>
+<article class="card"><h3>Easy Visa Search</h3><p>Nationality, destination and purpose in one search.</p></article>
+<article class="card"><h3>Comprehensive Visa Guides</h3><p>{total_entries} purpose entries across {len(data.CATEGORIES)} categories, plus formats and permits.</p></article>
 </div></div></section>
 
 <section class="section alt"><div class="wrap">{faq_html}</div></section>
@@ -346,7 +346,7 @@ last-verified date shown. Until an update is verified, use the official links on
 # ---------- countries ----------
 def build_countries():
     cards = "".join(
-        f'<article class="card" data-region="{esc(c["region"])}"><div class="flag">{flag(c["iso"])}</div>'
+        f'<article class="card" data-region="{esc(c["region"])}"><div class="flag">{c["iso"]}</div>'
         f'<h3>{esc(c["name"])}</h3><p>{esc(c["region"])}'
         + (f' · {len(data.NAMED_ROUTES[c["name"]])} named routes catalogued' if c["name"] in data.NAMED_ROUTES else "")
         + f'</p><a class="more" href="/countries/{c["slug"]}/">Explore Visas →</a></article>'
@@ -412,7 +412,7 @@ Availability is never assumed: only routes named for a country are presented as 
         faq_html, faq_schema = faq_block(faqs)
         body = f"""<section class="section"><div class="wrap">
 <p class="eyebrow">{esc(c["region"])}</p>
-<h1>{flag(c["iso"])} {esc(name)} Visa Information</h1>
+<h1>{esc(name)} Visa Information</h1>
 <p class="lead">Visa categories, named routes, requirements and official resources for
 travelling to, working, studying or settling in {esc(name)}.</p>
 {official_html}
@@ -512,7 +512,7 @@ def build_route(c, route):
     ]
     faq_html, faq_schema = faq_block(faqs)
     body = f"""<section class="section"><div class="wrap">
-<p class="eyebrow">{flag(c["iso"])} {esc(name)} · Named route</p>
+<p class="eyebrow">{esc(name)} · Named route</p>
 <h1>{esc(name)} {esc(route)} Visa</h1>
 <p class="lead">What the {esc(route)} route is, who it is for, and exactly what to verify on
 {esc(name)}'s official immigration authority before applying.</p>
@@ -540,7 +540,7 @@ def entry_blurb(entry, cat):
 def build_visa_types():
     total = sum(len(c[5]) for c in data.CATEGORIES)
     cards = "".join(
-        f'<article class="card"><div class="icon">{c[3]}</div>'
+        f'<article class="card">'
         f'<h3>{c[0]}. {esc(c[2])}</h3><p>{esc(c[4])}</p>'
         f'<span class="pill">{len(c[5])} entries</span>'
         f'<p><a class="more" href="/visa-types/{c[1]}/">View category →</a></p></article>'
@@ -604,7 +604,7 @@ exist only in particular countries; never treat them as universally available.</
         faq_html, faq_schema = faq_block(faqs)
         body = f"""<section class="section"><div class="wrap">
 <p class="eyebrow">Category {letter} · {len(entries)} entries</p>
-<h1>{icon} {esc(name)} Visas</h1>
+<h1>{esc(name)} Visas</h1>
 <p class="lead">{esc(blurb)} Every catalogue entry in this category is listed below with a short
 explanation. Availability is country-specific — a listed entry is not a promise that your
 destination offers it under that name.</p>

@@ -56,7 +56,6 @@ label{font-weight:650;font-size:.9rem;color:var(--navy);display:block;margin-bot
 .drawer details h4{margin:10px 6px 2px;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--teal)}
 /* Hero */
 .hero{background:linear-gradient(130deg,var(--navy) 0%,var(--navy2) 55%,var(--teal2) 130%);color:#fff;padding:84px 0 76px;position:relative;overflow:hidden}
-.hero::after{content:"✈";position:absolute;right:4%;top:8%;font-size:11rem;opacity:.08;transform:rotate(18deg)}
 .hero h1{color:#fff;max-width:760px}
 .hero .lead{color:#d7e4f2;max-width:700px}
 .hero .eyebrow{color:var(--gold)}

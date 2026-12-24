@@ -13,23 +13,23 @@ NAMED_ROUTES (or a verified official source) supports it.
 
 # (letter, slug, name, icon, blurb, [entries])
 CATEGORIES = [
- ("A","travel-visitor","Travel & Visitor","🧳","Tourism, holidays and visiting family or friends.",[
+ ("A","travel-visitor","Travel & Visitor","","Tourism, holidays and visiting family or friends.",[
   "Tourist Visa","General Visitor Visa","Holiday Visa","Vacation Visa","Family Visit Visa",
   "Friends Visit Visa","Private Visit Visa","Group Tourist Visa","Individual Tourist Visa",
   "Short-Stay Visitor Visa","Long-Stay Visitor Visa","Multiple-Entry Visitor Visa",
   "Cultural Visitor Visa","Adventure Tourism Visa","Eco-Tourism Visa","Cruise Visitor Visa",
   "Medical Tourism Visitor Visa","Sports Visitor Visa","Leisure Travel Visa","Sightseeing Visa"]),
- ("B","business-commercial","Business & Commercial","💼","Meetings, conferences, trade and commercial visits.",[
+ ("B","business-commercial","Business & Commercial","","Meetings, conferences, trade and commercial visits.",[
   "Business Visa","Business Visitor Visa","Business Meeting Visa","Business Conference Visa",
   "Exhibition Visa","Trade Fair Visa","Trade Mission Visa","Commercial Visit Visa",
   "Corporate Visitor Visa","Business Negotiation Visa","Contract Signing Visit","Market Research Visit",
   "Supplier Meeting Visit","Client Meeting Visit","Business Training Visa","Professional Networking Visit",
   "Business Delegation Visa","Business Event Visa","Treaty Trader Visa","Treaty Investor Visa"]),
- ("C","religious-pilgrimage","Religious & Pilgrimage","🕌","Umrah, Hajj and other religious travel and work.",[
+ ("C","religious-pilgrimage","Religious & Pilgrimage","","Umrah, Hajj and other religious travel and work.",[
   "Umrah Visa","Hajj Visa","Religious Pilgrimage Visa","Missionary Visa","Religious Worker Visa",
   "Clergy Visa","Religious Studies Visa","Religious Mission Visa","Religious Conference Visa",
   "Religious Event Visa"]),
- ("D","employment-work","Employment & Work","🛠️","Jobs, skilled work, seasonal work and employer sponsorship.",[
+ ("D","employment-work","Employment & Work","","Jobs, skilled work, seasonal work and employer sponsorship.",[
   "General Work Visa","Skilled Worker Visa","Highly Skilled Worker Visa","Unskilled Worker Visa",
   "Semi-Skilled Worker Visa","Temporary Work Visa","Permanent Employment Route","Seasonal Worker Visa",
   "Employer-Sponsored Work Visa","Contract Worker Visa","Agricultural Worker Visa","Farm Worker Visa",
@@ -41,11 +41,11 @@ CATEGORIES = [
   "Forestry Worker Visa","Seafarer Work Visa","Maritime Worker Visa","Aviation Worker Visa",
   "Airline Crew Visa","Intra-Company Transfer Visa","Graduate Work Visa","Post-Study Work Visa",
   "Working Holiday Visa","Temporary Specialist Worker Visa","International Service Provider Route"]),
- ("E","freelance-remote-work","Freelance & Remote Work","💻","Digital nomads, freelancers and location-independent work.",[
+ ("E","freelance-remote-work","Freelance & Remote Work","","Digital nomads, freelancers and location-independent work.",[
   "Freelancer Visa","Self-Employment Visa","Digital Nomad Visa","Remote Worker Visa",
   "Remote Employment Visa","Independent Contractor Visa","Online Business Owner Visa",
   "Remote Entrepreneur Visa","Location-Independent Worker Visa","Self-Employed Professional Visa"]),
- ("F","student-education","Student & Education","🎓","School, university, research and exchange study.",[
+ ("F","student-education","Student & Education","","School, university, research and exchange study.",[
   "Student Visa","International Student Visa","University Student Visa","College Student Visa",
   "School Student Visa","Primary Education Visa","Secondary Education Visa","Undergraduate Student Visa",
   "Postgraduate Student Visa","Master's Student Visa","PhD Student Visa","Research Student Visa",
@@ -53,73 +53,73 @@ CATEGORIES = [
   "Technical Education Visa","Language Course Visa","Short-Term Study Visa","Long-Term Study Visa",
   "Internship Visa","Academic Visitor Visa","Research Scholar Visa","Student Dependant Visa",
   "Student Guardian Visa","Graduate Trainee Visa","Teaching Assistant Visa"]),
- ("G","family-relationship","Family & Relationship","👨‍👩‍👧","Spouses, partners, children, parents and family reunion.",[
+ ("G","family-relationship","Family & Relationship","‍‍","Spouses, partners, children, parents and family reunion.",[
   "Spouse Visa","Marriage Visa","Fiancé Visa","Fiancée Visa","Partner Visa","Civil Partner Visa",
   "Family Reunion Visa","Family Reunification Visa","Family Visit Visa","Family Settlement Visa",
   "Dependant Visa","Dependant Child Visa","Parent Visa","Adult Dependant Relative Visa","Child Visa",
   "Adopted Child Visa","Family Sponsorship Route","Sponsored Relative Visa","Parent Reunion Visa",
   "Family Migration Route"]),
- ("H","medical","Medical","🏥","Treatment, surgery and medical travel with attendants.",[
+ ("H","medical","Medical","","Treatment, surgery and medical travel with attendants.",[
   "Medical Visa","Medical Treatment Visa","Medical Tourism Visa","Hospital Treatment Visa",
   "Surgery Visa","Emergency Medical Visa","Specialist Treatment Visa","Dental Treatment Visa",
   "Rehabilitation Treatment Visa","Organ Transplant Treatment Visa","Medical Attendant Visa",
   "Patient Companion Visa","Medical Consultation Visa"]),
- ("I","transit","Transit","✈️","Passing through a country en route to somewhere else.",[
+ ("I","transit","Transit","","Passing through a country en route to somewhere else.",[
   "Transit Visa","Airport Transit Visa","Airside Transit Visa","Landside Transit Visa",
   "Seaport Transit Visa","Maritime Transit Visa","Crew Transit Visa","Airport Stopover Visa",
   "Short-Term Transit Visa","Multiple-Transit Visa"]),
- ("J","investment-entrepreneurship","Investment & Entrepreneurship","📈","Investors, founders, startups and business owners.",[
+ ("J","investment-entrepreneurship","Investment & Entrepreneurship","","Investors, founders, startups and business owners.",[
   "Investor Visa","Business Investor Visa","Entrepreneur Visa","Startup Visa","Startup Founder Visa",
   "Business Owner Visa","Company Founder Visa","Company Director Visa","Business Establishment Route",
   "Business Expansion Route","Corporate Investor Visa","Capital Investment Visa",
   "Real Estate Investor Visa","Investment Migration Route","Golden Visa","High-Net-Worth Investor Visa",
   "Venture Capital Investor Visa","Innovation Founder Visa","Business Acquisition Route",
   "Franchise Investor Visa"]),
- ("K","permanent-residence-settlement","Permanent Residence & Settlement","🏠","Long-term residence, settlement and skilled migration.",[
+ ("K","permanent-residence-settlement","Permanent Residence & Settlement","","Long-term residence, settlement and skilled migration.",[
   "Permanent Residency","Permanent Residence Permit","Skilled Migration","Express Entry",
   "Employment-Based Immigration","Family-Based Immigration","Investor Immigration",
   "Entrepreneur Immigration","Provincial Nominee Programme","State Nomination Route",
   "Regional Migration","Long-Term Residence","Settlement Visa","Indefinite Leave to Remain",
   "Returning Resident Visa","Retirement Residence","Points-Based Immigration",
   "Exceptional Talent Immigration","Independent Migration","Long Residence Settlement"]),
- ("L","diplomatic-government","Diplomatic & Government","🏛️","Diplomats, officials and government delegations.",[
+ ("L","diplomatic-government","Diplomatic & Government","","Diplomats, officials and government delegations.",[
   "Diplomatic Visa","Official Visa","Government Official Visa","Government Delegation Visa",
   "Diplomatic Mission Visa","Embassy Staff Visa","Consular Officer Visa",
   "International Organisation Visa","Military Personnel Visa","NATO Personnel Visa",
   "Official Government Business Visa","International Conference Delegate Visa"]),
- ("M","media-arts-entertainment","Media, Arts & Entertainment","🎭","Journalists, artists, performers and athletes.",[
+ ("M","media-arts-entertainment","Media, Arts & Entertainment","","Journalists, artists, performers and athletes.",[
   "Journalist Visa","Media Visa","Reporter Visa","Photographer Visa","Film Production Visa",
   "Television Production Visa","Documentary Filmmaker Visa","Artist Visa","Performing Artist Visa",
   "Musician Visa","Entertainer Visa","Actor Visa","Performer Visa","Professional Athlete Visa",
   "Amateur Athlete Visa","Sports Competition Visa","Coach Visa","Sports Official Visa",
   "Cultural Exchange Visa","Creative Professional Visa"]),
- ("N","research-academic","Research & Academic","🔬","Researchers, scientists, professors and scholars.",[
+ ("N","research-academic","Research & Academic","","Researchers, scientists, professors and scholars.",[
   "Researcher Visa","Scientist Visa","Academic Visa","Professor Visa","Visiting Professor Visa",
   "Scholar Visa","Research Fellow Visa","Laboratory Research Visa","Scientific Exchange Visa",
   "Academic Exchange Visa","University Research Visa","Technical Research Visa","Visiting Academic Visa"]),
- ("O","training-exchange","Training & Exchange","🔄","Training, apprenticeships, youth and professional exchange.",[
+ ("O","training-exchange","Training & Exchange","","Training, apprenticeships, youth and professional exchange.",[
   "Industrial Training Visa","Professional Training Visa","Corporate Training Visa",
   "Exchange Visitor Visa","Youth Exchange Visa","Apprenticeship Visa","Skill Development Visa",
   "Professional Exchange Visa","Educational Exchange Visa","Work Experience Visa",
   "Graduate Trainee Visa","Au Pair Visa"]),
- ("P","volunteer-humanitarian","Volunteer & Humanitarian","🤝","Volunteering, charity, NGO and aid work.",[
+ ("P","volunteer-humanitarian","Volunteer & Humanitarian","","Volunteering, charity, NGO and aid work.",[
   "Volunteer Visa","Charity Worker Visa","NGO Worker Visa","Humanitarian Worker Visa",
   "International Aid Worker Visa","Development Worker Visa","Community Service Visa",
   "Disaster Relief Worker Visa","Social Worker Visa","Humanitarian Mission Visa"]),
- ("Q","maritime-aviation","Maritime & Aviation","⚓","Seafarers, ship and flight crew, offshore workers.",[
+ ("Q","maritime-aviation","Maritime & Aviation","","Seafarers, ship and flight crew, offshore workers.",[
   "Seafarer Visa","Ship Crew Visa","Vessel Crew Visa","Offshore Worker Visa",
   "Flight Attendant Work Route","Pilot Work Route","Ship Joining Visa","Marine Technician Route",
   "Port Worker Route","Offshore Oil Rig Worker Route"]),
- ("R","protection-exceptional","Protection & Exceptional Circumstances","🛡️","Refugee, asylum and humanitarian protection routes.",[
+ ("R","protection-exceptional","Protection & Exceptional Circumstances","","Refugee, asylum and humanitarian protection routes.",[
   "Refugee Protection","Asylum","Humanitarian Protection","Temporary Protected Status",
   "Human Trafficking Victim Visa","Crime Victim Visa","Witness Protection Immigration Route",
   "Stateless Person Residence Route","Emergency Humanitarian Entry","Special Immigration Visa",
   "Domestic Abuse Victim Immigration Route","Protected Person Family Reunification"]),
- ("S","retirement-long-stay","Retirement & Long-Stay","🌴","Retirement, passive income and financially independent residence.",[
+ ("S","retirement-long-stay","Retirement & Long-Stay","","Retirement, passive income and financially independent residence.",[
   "Retirement Visa","Pensioner Visa","Retiree Residence Permit","Financially Independent Person Visa",
   "Self-Sufficient Residence Visa","Non-Lucrative Residence Visa","Long-Term Resident Visa",
   "Private Means Residence Visa","Passive Income Residence Visa","Extended Stay Residence Visa"]),
- ("T","special-professional-household","Special Professional & Household","🧑‍💼","Household staff, consultants and special talent.",[
+ ("T","special-professional-household","Special Professional & Household","‍","Household staff, consultants and special talent.",[
   "Nanny Visa","Domestic Employee Accompanying Employer Visa","Personal Assistant Visa",
   "Private Household Staff Visa","Family Office Employee Route","Professional Consultant Visa",
   "Technical Specialist Visa","Expert Assignment Visa","Short-Term Business Assignment Visa",

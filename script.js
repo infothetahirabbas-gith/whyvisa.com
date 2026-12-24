@@ -30,10 +30,19 @@
 
   // Mobile drawer
   var burger=document.getElementById('burger'),drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim');
-  function closeDrawer(){if(drawer)drawer.classList.remove('open');if(scrim)scrim.classList.remove('open');}
-  if(burger) burger.addEventListener('click',function(){drawer.classList.add('open');scrim.classList.add('open');});
+  function closeDrawer(){if(drawer)drawer.classList.remove('open');if(scrim)scrim.classList.remove('open');if(burger)burger.setAttribute('aria-expanded','false');}
+  if(burger) burger.addEventListener('click',function(){drawer.classList.add('open');scrim.classList.add('open');burger.setAttribute('aria-expanded','true');});
   if(scrim) scrim.addEventListener('click',closeDrawer);
   var dClose=document.getElementById('drawerClose'); if(dClose) dClose.addEventListener('click',closeDrawer);
+  // Drawer submenus: keep aria-expanded in sync (arrow rotates via CSS)
+  if(drawer) drawer.querySelectorAll('details').forEach(function(d){
+    var sum=d.querySelector('summary');
+    if(!sum)return;
+    sum.setAttribute('aria-expanded',d.open?'true':'false');
+    d.addEventListener('toggle',function(){
+      sum.setAttribute('aria-expanded',d.open?'true':'false');
+    });
+  });
 
   // Hero visa search -> destination country page
   var hero=document.getElementById('heroSearch');
@@ -152,11 +161,13 @@
   });
 })();
 
-// Contact form: validates, generates an enquiry reference and opens the
-// visitor email app via mailto. Nothing is sent by the website itself.
+// Contact form: validates, generates an enquiry reference and prepares a
+// ready-to-copy enquiry. Nothing is sent by the website itself, and no
+// direct email address is published or embedded.
 (function(){
   var form=document.getElementById('contactForm');
   if(!form)return;
+  var prepared='';
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var name=document.getElementById('cfName').value.trim();
@@ -164,8 +175,8 @@
     var subject=document.getElementById('cfSubject').value.trim();
     var message=document.getElementById('cfMessage').value.trim();
     var err=document.getElementById('cfError');
-    var note=document.getElementById('cfNote');
-    function fail(msg){err.textContent=msg;err.hidden=false;}
+    var success=document.getElementById('cfSuccess');
+    function fail(msg){err.textContent=msg;err.hidden=false;if(success)success.hidden=true;}
     err.hidden=true;
     if(!name)return fail('Please enter your name.');
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail('Please enter a valid email address.');
@@ -174,12 +185,31 @@
     var now=new Date();
     var stamp=now.getFullYear()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
     var ref='WV-'+stamp+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
-    var body='Enquiry reference: '+ref+'\nName: '+name+'\nEmail: '+email+
-      '\nSubject: '+subject+'\n\n'+message+'\n\nSent from WhyVisa.com contact form.';
-    note.textContent='Your enquiry reference is '+ref+'. Your email app should now open '+
-      'with the message prefilled. Press send there to deliver it.';
-    window.location.href='mailto:info.thetahirabbas@gmail.com?subject='+
-      encodeURIComponent('['+ref+'] '+subject)+'&body='+encodeURIComponent(body);
+    prepared='['+ref+'] '+subject+'\n\nEnquiry reference: '+ref+'\nName: '+name+
+      '\nEmail: '+email+'\nSubject: '+subject+'\n\n'+message+
+      '\n\nPrepared on the WhyVisa.com contact form.';
+    document.getElementById('cfRef').textContent=ref;
+    document.getElementById('cfCopyNote').textContent='';
+    success.hidden=false;
+    success.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  var copyBtn=document.getElementById('cfCopy');
+  if(copyBtn)copyBtn.addEventListener('click',function(){
+    var note=document.getElementById('cfCopyNote');
+    function done(){note.textContent='Enquiry copied. Paste it into your preferred channel to reach us.';}
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=prepared;ta.setAttribute('readonly','');
+      ta.style.position='absolute';ta.style.left='-9999px';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done();}
+      catch(err){note.textContent='Copy did not work in this browser. Please select and copy your enquiry manually.';}
+      document.body.removeChild(ta);
+    }
+    if(!prepared)return;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(prepared).then(done,fallback);
+    }else{fallback();}
   });
 })();
 

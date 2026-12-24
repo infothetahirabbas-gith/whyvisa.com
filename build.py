@@ -133,7 +133,7 @@ def header():
         "".join(f'<a href="/visa-types/{cslug}/">{esc(label)}</a>' for label, cslug in links)
         for group, links in data.MEGA_GROUPS)
     return f"""<header class="site-header"><div class="header-in">
-<button class="icon-btn burger" id="burger" aria-label="Open menu">☰</button>
+<button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
 <a class="logo" href="/" aria-label="WhyVisa.com home">{logo_mark("H")}<span class="logo-text">Why<span>Visa</span><span class="logo-dot">.com</span><small>Visa guidance, simplified</small></span></a>
 <nav class="main-nav" aria-label="Main">
 <a class="nav-link" href="/">Home</a>
@@ -156,11 +156,11 @@ def header():
 <aside class="drawer" id="drawer" aria-label="Mobile menu">
 <button class="icon-btn" id="drawerClose" aria-label="Close menu">✕ Close</button>
 <a href="/">Home</a>
-<details><summary>Countries</summary>{drawer_countries}<a href="/countries/"><strong>View All Countries</strong></a></details>
-<details><summary>Visas</summary>{drawer_types}<a href="/visa-types/"><strong>View All Visa Types</strong></a></details>
-<details><summary>Guide</summary>{guides}</details>
-<details><summary>Immigration</summary>{imm}</details>
-<details><summary>Resources</summary>{res}</details>
+<details><summary aria-expanded="false"><span>Countries</span><span class="drawer-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>{drawer_countries}<a href="/countries/"><strong>View All Countries</strong></a></details>
+<details><summary aria-expanded="false"><span>Visas</span><span class="drawer-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>{drawer_types}<a href="/visa-types/"><strong>View All Visa Types</strong></a></details>
+<details><summary aria-expanded="false"><span>Guide</span><span class="drawer-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>{guides}</details>
+<details><summary aria-expanded="false"><span>Immigration</span><span class="drawer-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>{imm}</details>
+<details><summary aria-expanded="false"><span>Resources</span><span class="drawer-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>{res}</details>
 <a href="/about/">About</a><a href="/contact/">Contact</a>
 <a href="/search/">Search</a>
 </aside>"""
@@ -467,8 +467,8 @@ last-verified date shown. Until an update is verified, use the official links on
 <div class="faq-contact-grid">
 <div class="contact-card">
 <h3>Contact Us</h3>
-<p>Send an enquiry, correction or partnership message. Submitting opens your
-email app with the message prefilled, nothing is sent until you press send there.</p>
+<p>Prepare an enquiry, correction or partnership message. Submitting creates a
+reference and a ready-to-copy message. Nothing is sent by this website.</p>
 <form id="contactForm" novalidate>
 <div><label for="cfName">Your name</label>
 <input id="cfName" name="name" type="text" autocomplete="name" required></div>
@@ -479,9 +479,16 @@ email app with the message prefilled, nothing is sent until you press send there
 <div><label for="cfMessage">Message</label>
 <textarea id="cfMessage" name="message" rows="5" required></textarea></div>
 <p class="form-error" id="cfError" role="alert" hidden></p>
-<button class="btn primary" type="submit">Open Email App to Send</button>
+<button class="btn primary" type="submit">Prepare My Enquiry</button>
 <p class="form-note" id="cfNote">General information only, not legal advice.
 Approval can never be guaranteed.</p>
+<div class="form-success" id="cfSuccess" hidden>
+<p><strong>Your enquiry is ready.</strong> Reference: <span id="cfRef"></span></p>
+<p>This website does not send messages directly and does not publish a direct
+email address. Copy your enquiry and paste it into your preferred channel to reach us.</p>
+<button class="btn primary" type="button" id="cfCopy">Copy Enquiry</button>
+<p class="form-note" id="cfCopyNote" role="status"></p>
+</div>
 </form></div>
 <div class="faq-list">{faq_html}</div>
 </div></div></section>
@@ -917,9 +924,8 @@ def country_cards(names):
 def contact_form_card(heading="Contact Us"):
     return f"""<div class="contact-card">
 <h3>{esc(heading)}</h3>
-<p>Send an enquiry, correction or partnership message. Submitting opens your
-email app with the message prefilled and an enquiry reference added, nothing
-is sent until you press send there.</p>
+<p>Prepare an enquiry, correction or partnership message. Submitting creates a
+reference and a ready-to-copy message. Nothing is sent by this website.</p>
 <form id="contactForm" novalidate>
 <div><label for="cfName">Your name</label>
 <input id="cfName" name="name" type="text" autocomplete="name" required></div>
@@ -930,9 +936,16 @@ is sent until you press send there.</p>
 <div><label for="cfMessage">Message</label>
 <textarea id="cfMessage" name="message" rows="5" required></textarea></div>
 <p class="form-error" id="cfError" role="alert" hidden></p>
-<button class="btn primary" type="submit">Open Email App to Send</button>
+<button class="btn primary" type="submit">Prepare My Enquiry</button>
 <p class="form-note" id="cfNote">General information only, not legal advice.
 Approval can never be guaranteed by anyone.</p>
+<div class="form-success" id="cfSuccess" hidden>
+<p><strong>Your enquiry is ready.</strong> Reference: <span id="cfRef"></span></p>
+<p>This website does not send messages directly and does not publish a direct
+email address. Copy your enquiry and paste it into your preferred channel to reach us.</p>
+<button class="btn primary" type="button" id="cfCopy">Copy Enquiry</button>
+<p class="form-note" id="cfCopyNote" role="status"></p>
+</div>
 </form></div>"""
 
 def build_about():
@@ -1157,8 +1170,8 @@ your purpose, and the exact named route, checked against the official source.</p
 <div class="cta-band">
 <h2>Planning Your Next International Journey?</h2>
 <p>Start with your destination or your purpose, then confirm the current requirements
-on the official immigration authority. Questions, corrections or partnerships:
-<a href="mailto:info.thetahirabbas@gmail.com" style="color:#fff;font-weight:800">info.thetahirabbas@gmail.com</a></p>
+on the official immigration authority. Questions, corrections or partnerships are
+welcome through the contact form.</p>
 <a class="btn gold" href="/visa-types/">Explore Visa Options</a>
 <a class="btn" href="/countries/">Browse Countries</a>
 <a class="btn" href="/contact/">Contact Us</a>
@@ -1170,11 +1183,10 @@ on the official immigration authority. Questions, corrections or partnerships:
         {"@context": "https://schema.org", "@type": "Organization",
          "name": "WhyVisa.com", "url": BASE + "/",
          "logo": BASE + "/android-chrome-512x512.png",
-         "email": "info.thetahirabbas@gmail.com",
          "description": "Worldwide visa information platform: country-specific visa "
                         "requirements, categories, named routes and official resources.",
          "contactPoint": {"@type": "ContactPoint",
-                          "email": "info.thetahirabbas@gmail.com",
+                          "url": BASE + "/contact/",
                           "contactType": "customer support"}}]
     page("/about/", "About WhyVisa.com: Worldwide Visa Information Platform",
          f"About WhyVisa.com: {t['countries']} countries, {t['categories']} visa purpose "
@@ -1187,9 +1199,10 @@ def build_contact():
     t = totals()
     faqs = [
         ("How do I send a message?",
-         "Complete the form on this page. Submitting opens your email app with the message "
-         "prefilled and an enquiry reference added. Nothing is sent until you press send "
-         "in your email app, and you can also email info.thetahirabbas@gmail.com directly."),
+         "Complete the form on this page. Submitting creates an enquiry reference and a "
+         "ready-to-copy message. This website does not send messages directly and does not "
+         "publish a direct email address, so copy your enquiry and paste it into your "
+         "preferred channel to reach us."),
         ("What should a correction message include?",
          "The page URL, the statement you believe is wrong, and the official source that "
          "shows the correct information. See our "
@@ -1217,7 +1230,7 @@ def build_contact():
 <p class="lead">General enquiries, corrections and updates, and partnership messages.
 For your own application, always use the destination country official immigration
 authority, linked from our country pages where verified.</p>
-<p><a class="btn gold" href="mailto:info.thetahirabbas@gmail.com">Email Us Directly</a>
+<p><a class="btn gold" href="#contactForm">Use the Contact Form</a>
 <a class="btn" href="/countries/">Browse Countries</a></p>
 </div></section>
 
@@ -1226,10 +1239,11 @@ authority, linked from our country pages where verified.</p>
 <div class="faq-contact-grid">
 {contact_form_card("Contact Form")}
 <div class="detail-stack">
-<div class="detail-card"><h3>Email</h3>
-<p class="big-mail"><a href="mailto:info.thetahirabbas@gmail.com">info.thetahirabbas@gmail.com</a></p>
-<p>The one published contact address for WhyVisa.com. We do not publish a phone number
-or office address, and we never ask for payment by email.</p></div>
+<div class="detail-card"><h3>Contact form</h3>
+<p>We do not publish a direct email address, phone number or office address.
+Use the form on this page to prepare your enquiry with a reference, then copy it
+and paste it into your preferred channel to reach us. We never ask for payment
+for general information.</p></div>
 <div class="detail-card"><h3>Corrections and updates</h3>
 <p>Send the page URL, what is wrong, and the official source showing the correct
 information. Verified corrections are applied to the page and the catalogue data behind it.</p>
@@ -1248,7 +1262,7 @@ is always the final word.</p></div>
 <div class="split-text">
 <p class="eyebrow">What to expect</p><h2>Honest Response Expectations</h2>
 <ul class="check-list">
-<li>Every message sent to our published email is read by the site team.</li>
+<li>Every enquiry shared with us through your chosen channel is read by the site team.</li>
 <li>Corrections backed by an official source are prioritised, because accuracy comes first.</li>
 <li>We do not promise a fixed reply time, and we would rather reply correctly than quickly.</li>
 <li>We cannot advise on individual applications, check your documents, or influence any decision.</li>
@@ -1288,16 +1302,15 @@ then confirm current requirements on the official immigration authority.</p>
         {"@context": "https://schema.org", "@type": "Organization",
          "name": "WhyVisa.com", "url": BASE + "/",
          "logo": BASE + "/android-chrome-512x512.png",
-         "email": "info.thetahirabbas@gmail.com",
          "contactPoint": {"@type": "ContactPoint",
-                          "email": "info.thetahirabbas@gmail.com",
+                          "url": BASE + "/contact/",
                           "contactType": "customer support"}},
         faq_schema]
     page("/contact/", "Contact WhyVisa.com: Enquiries, Corrections, Partnerships",
          "Contact WhyVisa.com for general enquiries, corrections backed by official "
-         "sources, and partnerships. Email info.thetahirabbas@gmail.com.",
+         "sources, and partnerships through the contact form.",
          body, crumbs=[("Contact", None)], schema=schema, index_type="Page",
-         keywords="contact whyvisa email corrections partnerships")
+         keywords="contact whyvisa form corrections partnerships")
 
 RESOURCE_PAGES = {
  "Latest Visa Updates": {
@@ -1618,7 +1631,7 @@ No invented announcements, ever.</p>
 <div class="cta-band">
 <h2>Planning Your Next International Journey?</h2>
 <p>Explore visa information and understand the requirements before applying.
-Questions or corrections: <a href="mailto:info.thetahirabbas@gmail.com" style="color:#fff;font-weight:800">info.thetahirabbas@gmail.com</a></p>
+Questions or corrections are welcome through the contact form.</p>
 <a class="btn gold" href="/visa-types/">Explore Visa Options</a>
 <a class="btn" href="/countries/">Browse Countries</a>
 <a class="btn" href="/contact/">Contact Us</a>

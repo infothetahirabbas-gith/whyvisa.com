@@ -811,6 +811,9 @@ TOPIC_INTRO = {
                   "residence permit, sponsorship, dependant, settlement and more.",
 }
 def build_topics(section, items, label):
+    if section == "resources":
+        build_resources(items, label)
+        return
     cards = "".join(f'<article class="card"><h3>{esc(t)}</h3>'
                     f'<p>{esc(TOPIC_INTRO.get(t, "Practical, accuracy-first guidance on " + t.lower() + ", with official-source checks at every step."))}</p>'
                     f'<a class="more" href="/{section}/{slugify(t)}/">Read →</a></article>'
@@ -872,41 +875,893 @@ figures for official ones.</p>
              body, crumbs=[(label, f"/{section}/"), (t, None)], schema=[faq_schema],
              index_type=label, keywords=t)
 
+
+# ---------- about / contact / resources (owner perfection round 2026-12-24) ----------
+def totals():
+    entries = sum(len(c[5]) for c in data.CATEGORIES)
+    return {
+        "countries": len(COUNTRIES), "categories": len(data.CATEGORIES),
+        "entries": entries, "formats": len(data.FORMATS), "permits": len(data.PERMITS),
+        "catalogue": entries + len(data.FORMATS) + len(data.PERMITS),
+        "routes": sum(len(v) for v in data.NAMED_ROUTES.values()),
+        "route_countries": len(data.NAMED_ROUTES),
+        "guides": len(data.GUIDES), "immigration": len(data.IMMIGRATION),
+        "resources": len(data.RESOURCES), "official": len(data.OFFICIAL_LINKS),
+    }
+
+def stat_cards(items):
+    return '<div class="stat-grid">' + "".join(
+        f'<div class="stat-card"><b data-count="{n}">{n}</b><span>{esc(label)}</span>'
+        f'<p>{esc(note)}</p></div>' for n, label, note in items) + "</div>"
+
+def split_media(src, alt, srcset=""):
+    ss = f' srcset="{srcset}" sizes="(max-width: 900px) 92vw, 560px"' if srcset else ""
+    return (f'<figure class="split-media"><img src="{src}"{ss} width="1200" height="675" '
+            f'alt="{esc(alt)}" loading="lazy" decoding="async"></figure>')
+
+def country_cards(names):
+    out = ""
+    for n in names:
+        c = BY_NAME[n]
+        routes = (f' and {len(data.NAMED_ROUTES[n])} named routes catalogued.'
+                  if n in data.NAMED_ROUTES else ".")
+        out += (f'<article class="card"><img class="card-img" src="{country_img(c["slug"])}" '
+                f'width="720" height="450" alt="{esc(n)} landmark and cityscape" '
+                f'loading="lazy" decoding="async">'
+                f'<div class="flag"><img src="/assets/images/flags/{c["iso"].lower()}.png" '
+                f'width="112" height="112" alt="Flag of {esc(n)}" loading="lazy" decoding="async"></div>'
+                f'<h3>{esc(n)}</h3><p>{esc(c["region"])}, visa categories{routes}</p>'
+                f'<a class="more" href="/countries/{c["slug"]}/">Explore visas →</a></article>')
+    return f'<div class="cards">{out}</div>'
+
+def contact_form_card(heading="Contact Us"):
+    return f"""<div class="contact-card">
+<h3>{esc(heading)}</h3>
+<p>Send an enquiry, correction or partnership message. Submitting opens your
+email app with the message prefilled and an enquiry reference added, nothing
+is sent until you press send there.</p>
+<form id="contactForm" novalidate>
+<div><label for="cfName">Your name</label>
+<input id="cfName" name="name" type="text" autocomplete="name" required></div>
+<div><label for="cfEmail">Your email</label>
+<input id="cfEmail" name="email" type="email" autocomplete="email" required></div>
+<div><label for="cfSubject">Subject / topic</label>
+<input id="cfSubject" name="subject" type="text" required></div>
+<div><label for="cfMessage">Message</label>
+<textarea id="cfMessage" name="message" rows="5" required></textarea></div>
+<p class="form-error" id="cfError" role="alert" hidden></p>
+<button class="btn primary" type="submit">Open Email App to Send</button>
+<p class="form-note" id="cfNote">General information only, not legal advice.
+Approval can never be guaranteed by anyone.</p>
+</form></div>"""
+
+def build_about():
+    t = totals()
+    regions = "".join(
+        f'<article class="card"><h3>{esc(r)}</h3><p>{len(items)} country pages: '
+        + ", ".join(esc(n) for n, _ in items[:5])
+        + (", and more." if len(items) > 5 else ".")
+        + f'</p><a class="more" href="/countries/">Browse countries →</a></article>'
+        for r, items in data.REGIONS)
+    cats = "".join(
+        f'<a href="/visa-types/{c[1]}/">{c[0]}. {esc(c[2])} ({len(c[5])})</a>'
+        for c in data.CATEGORIES)
+    officials = "".join(
+        f'<a href="{esc(u)}" rel="noopener" target="_blank">{esc(name)}: {esc(label)}</a>'
+        for name, (label, u) in data.OFFICIAL_LINKS.items())
+    route_countries = "".join(
+        f'<a href="/countries/{slugify(n)}/">{esc(n)} ({len(v)} routes)</a>'
+        for n, v in data.NAMED_ROUTES.items())
+    who = [
+        ("Travellers and visitors", "france",
+         "Holiday, family visit and short-stay purposes, with the difference between a visa, "
+         "an eVisa and a travel authorisation explained before you book.",
+         "/visa-types/travel-visitor/"),
+        ("Students", "canada",
+         "Study purposes from school to university and research, plus what to verify about "
+         "course, institution and post-study options on the official route page.",
+         "/visa-types/student-education/"),
+        ("Workers and professionals", "germany",
+         "Employment, skilled work, freelance and remote-work purposes, and why the exact "
+         "named route and sponsor rules are always country-specific.",
+         "/visa-types/employment-work/"),
+        ("Families and partners", "united-kingdom",
+         "Family, partner and dependant purposes, settlement pathways, and the evidence "
+         "official checklists usually ask for.",
+         "/visa-types/family-relationship/"),
+        ("Businesses and investors", "singapore",
+         "Business visits, entrepreneurship and investment purposes, separated clearly from "
+         "permission to work or settle, which are different routes.",
+         "/visa-types/business-commercial/"),
+        ("People planning to settle", "australia",
+         "Permanent residence and settlement concepts, residence permits and citizenship "
+         "pathways, with official-source checks at every step.",
+         "/immigration/permanent-residency/"),
+    ]
+    who_cards = "".join(
+        f'<article class="card"><img class="card-img" src="/assets/images/countries/{img}.webp" '
+        f'width="720" height="450" alt="Destination cityscape for {esc(title.lower())}" '
+        f'loading="lazy" decoding="async"><h3>{esc(title)}</h3><p>{esc(text)}</p>'
+        f'<a class="more" href="{url}">Start here →</a></article>'
+        for title, img, text, url in who)
+    values = [
+        ("Accuracy before speed",
+         "A figure is published only after verification against the official immigration "
+         "authority. Until then the page says so plainly instead of guessing."),
+        ("Country-specific, always",
+         "A purpose category is never presented as available in a country unless a real "
+         "route for that country is catalogued."),
+        ("Official sources first",
+         "Primary references are government immigration authorities, linked directly from "
+         "country pages where verified."),
+        ("Plain language",
+         "Eligibility, documents and process explained clearly, with a glossary for the "
+         "terms immigration systems use."),
+        ("Honest limits",
+         "General information only. We never present guidance as personalised legal advice "
+         "and never promise an outcome."),
+        ("Corrections welcome",
+         "Visa rules change. Verified corrections are applied to the page and to the "
+         "catalogue data behind it."),
+    ]
+    value_cards = "".join(
+        f'<article class="card"><h3>{esc(a)}</h3><p>{esc(b)}</p></article>' for a, b in values)
+    body = f"""
+<section class="hero page-hero about-section" data-section="1">
+<img class="hero-bg" src="/assets/images/hero.webp" srcset="/assets/images/hero-960.webp 960w, /assets/images/hero.webp 1400w" sizes="100vw" width="1400" height="788" alt="Travellers in a modern airport terminal with a world route map" fetchpriority="high" decoding="async">
+<div class="hero-shade" aria-hidden="true"></div>
+<svg class="route-lines" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 340 C 260 120, 520 380, 780 170 S 1120 90, 1240 150"/><path d="M-20 390 C 320 220, 620 420, 900 240 S 1140 170, 1240 210"/></svg>
+<div class="wrap">
+<p class="eyebrow">About WhyVisa.com</p>
+<h1>Visa Guidance, Simplified. Accuracy First, Always.</h1>
+<p class="lead">WhyVisa.com is a worldwide visa information platform that organises
+country-specific visa categories, named routes, guides and official government resources
+by destination and purpose, so you can understand your options before you apply.</p>
+<p><a class="btn gold" href="/countries/">Browse {t['countries']} Countries</a>
+<a class="btn" href="/visa-types/">Explore Visa Options</a></p>
+<div class="hero-stats">
+<div><b data-count="{t['countries']}">{t['countries']}</b><span>countries covered</span></div>
+<div><b data-count="{t['categories']}">{t['categories']}</b><span>visa purpose categories</span></div>
+<div><b data-count="{t['catalogue']}">{t['catalogue']}</b><span>catalogue entries</span></div>
+<div><b data-count="{t['routes']}">{t['routes']}</b><span>named country routes</span></div>
+</div></div></section>
+
+<section class="section about-section" data-section="2"><div class="wrap"><div class="split">
+<div class="split-text">
+<p class="eyebrow">Who we are</p><h2>One Organised Starting Point for Visa Research</h2>
+<p>Visa information is scattered across government websites, each with its own names,
+subclasses and rules. There is no single official worldwide list of every visa, and a route
+that exists in one country may not exist, or may work completely differently, in another.</p>
+<p>WhyVisa.com brings that research into one organised platform: start with your destination
+or your purpose, see the real categories and named routes, then confirm the current rules on
+the official immigration authority before applying or paying anyone.</p>
+<ul class="check-list">
+<li>{t['countries']} country pages organised across {len(data.REGIONS)} world regions.</li>
+<li>{t['categories']} purpose categories, from travel and work to family and settlement.</li>
+<li>{t['guides']} practical guides, {t['immigration']} immigration topics and {t['resources']} resource pages.</li>
+<li>Official authority links on country pages where verified, currently {t['official']} authorities.</li>
+</ul></div>
+{split_media("/assets/images/countries.webp", "City skylines of popular visa destination countries at dusk", "/assets/images/countries-720.webp 720w, /assets/images/countries.webp 1200w")}
+</div></div></section>
+
+<section class="section alt about-section" data-section="3"><div class="wrap"><div class="split reverse">
+<div class="split-text">
+<p class="eyebrow">Our mission</p><h2>Help You Understand Requirements Before You Apply</h2>
+<p>Our mission is to help you find accurate, country-specific visa information: requirements,
+eligibility concepts, application procedures, document checklists and official government
+resources, through a website that is organised, honest about its limits, and easy to navigate
+on any device.</p>
+<p>That means no invented fees, no invented processing times, no invented eligibility rules,
+and no claim that a visa type exists in a country when it does not. If a detail has not been
+verified against the official source, the page says so and points you to that source.</p>
+<p><a class="btn primary" href="/editorial-policy/">Read Our Editorial Policy</a>
+<a class="btn" href="/corrections/">Corrections Policy</a></p>
+</div>
+{split_media("/assets/images/guides.webp", "Person reviewing visa documents and a checklist beside a world map", "/assets/images/guides-720.webp 720w, /assets/images/guides.webp 1200w")}
+</div></div></section>
+
+<section class="section about-section" data-section="4"><div class="wrap">
+<p class="eyebrow">What we cover</p><h2>The Platform in Numbers</h2>
+<p class="lead">Every number below comes from the live catalogue data behind this website,
+the same data that builds the country, category and route pages.</p>
+{stat_cards([
+    (t['countries'], "Countries covered", "Country pages across North America, Europe, the Middle East, Asia, Oceania and Africa."),
+    (t['categories'], "Purpose categories A-T", "From travel and business to medical, religious, retirement and protection purposes."),
+    (t['catalogue'], "Catalogue entries", f"{t['entries']} purpose entries plus {t['formats']} visa formats and {t['permits']} permits and services."),
+    (t['routes'], "Named country routes", f"Real official route names catalogued across {t['route_countries']} countries."),
+])}
+{country_cards(data.POPULAR_COUNTRIES[:4])}
+</div></section>
+
+<section class="section alt about-section" data-section="5"><div class="wrap">
+<p class="eyebrow">How the catalogue works</p><h2>Three Databases, Kept Separate on Purpose</h2>
+<p class="lead">Mixing these up is how visa websites mislead people. We keep them apart so a
+general purpose is never sold as a guaranteed route in your destination.</p>
+<figure class="section-media"><img src="/assets/images/categories.webp" srcset="/assets/images/categories-720.webp 720w, /assets/images/categories.webp 1200w" sizes="(max-width: 820px) 92vw, 1100px" width="1200" height="675" alt="Passport, boarding pass and laptop prepared for a visa application" loading="lazy" decoding="async"></figure>
+<div class="cards">
+<article class="card"><h3>1. Visa Purpose Categories</h3>
+<p>{t['categories']} broad categories (A-T) holding {t['entries']} entries: travel, business,
+work, study, family, medical, investment, settlement and more. These describe purposes,
+not permission in any specific country.</p>
+<a class="more" href="/visa-types/">View all categories →</a></article>
+<article class="card"><h3>2. Country-Specific Named Routes</h3>
+<p>{t['routes']} actual official route names catalogued across {t['route_countries']} countries,
+for example the United Kingdom Skilled Worker route and Australia Subclass 500. This is the
+database that matters legally and commercially.</p>
+<a class="more" href="/countries/">Browse country pages →</a></article>
+<article class="card"><h3>3. Formats, Permits and Services</h3>
+<p>{t['formats']} visa formats and travel authorisations (eVisa, ETA, visa on arrival) plus
+{t['permits']} immigration permits and services such as residence permits and renewals,
+explained as formats, not purposes.</p>
+<a class="more" href="/visa-types/">Formats and permits →</a></article>
+</div>
+<h3 style="margin-top:34px">All {t['categories']} purpose categories</h3>
+<div class="link-grid">{cats}</div>
+<h3 style="margin-top:30px">Countries with catalogued named routes</h3>
+<div class="link-grid">{route_countries}</div>
+</div></section>
+
+<section class="section about-section" data-section="6"><div class="wrap"><div class="split">
+<div class="split-text">
+<p class="eyebrow">How we verify</p><h2>Official Sources, or We Say So Plainly</h2>
+<p>Primary references are official government immigration authorities. Country-specific
+routes are only named where catalogued from official route names, and fees, processing
+times and eligibility rules are published only after verification against the official
+source, with last-verified status shown.</p>
+<ul class="check-list">
+<li>Never invent visa categories, fees, processing times or eligibility.</li>
+<li>Never assume a route exists in every country.</li>
+<li>Distinguish visas, residence permits, work permits, travel authorisations and citizenship routes.</li>
+<li>Apply verified corrections to the page and the catalogue data behind it.</li>
+</ul>
+<p><a class="btn" href="/resources/latest-visa-updates/">How updates are verified</a></p>
+</div>
+{split_media("/assets/images/countries/united-kingdom.webp", "United Kingdom cityscape, one of the destinations with a verified official authority link")}
+</div>
+<h3 style="margin-top:34px">Verified official authorities linked from country pages ({t['official']})</h3>
+<div class="link-grid">{officials}</div>
+</div></section>
+
+<section class="section alt about-section" data-section="7"><div class="wrap">
+<p class="eyebrow">Who WhyVisa helps</p><h2>Built for Every Kind of Journey</h2>
+<p class="lead">Whatever the purpose, the starting point is the same: your destination,
+your purpose, and the exact named route, checked against the official source.</p>
+<div class="cards">{who_cards}</div>
+</div></section>
+
+<section class="section about-section" data-section="8"><div class="wrap"><div class="split reverse">
+<div class="split-text">
+<p class="eyebrow">Honest limits</p><h2>What We Do Not Do</h2>
+<p>Trust matters more than traffic, so our limits are stated on the record:</p>
+<ul class="check-list">
+<li>We are not a government body, embassy or immigration authority.</li>
+<li>We do not decide applications, and approval can never be guaranteed by anyone.</li>
+<li>We do not provide personalised legal advice or act as your immigration adviser.</li>
+<li>We do not publish a fee, timeline or rule until it is verified officially.</li>
+<li>We do not claim a route exists in a country without catalogue support.</li>
+</ul>
+<p>Official decisions rest solely with each country immigration authority. Read our
+<a href="/disclaimer/">Disclaimer</a> and <a href="/terms/">Terms and Conditions</a>.</p>
+</div>
+{split_media("/assets/images/countries/japan.webp", "Japan cityscape representing destination-specific immigration rules")}
+</div></div></section>
+
+<section class="section alt about-section" data-section="9"><div class="wrap">
+<p class="eyebrow">Our values</p><h2>Principles Behind Every Page</h2>
+<div class="cards">{value_cards}</div>
+<h3 style="margin-top:34px">Coverage by region</h3>
+<div class="cards">{regions}</div>
+</div></section>
+
+<section class="section about-section" data-section="10"><div class="wrap">
+<div class="cta-band">
+<h2>Planning Your Next International Journey?</h2>
+<p>Start with your destination or your purpose, then confirm the current requirements
+on the official immigration authority. Questions, corrections or partnerships:
+<a href="mailto:info.thetahirabbas@gmail.com" style="color:#fff;font-weight:800">info.thetahirabbas@gmail.com</a></p>
+<a class="btn gold" href="/visa-types/">Explore Visa Options</a>
+<a class="btn" href="/countries/">Browse Countries</a>
+<a class="btn" href="/contact/">Contact Us</a>
+</div></div></section>"""
+    schema = [
+        {"@context": "https://schema.org", "@type": "AboutPage",
+         "name": "About WhyVisa.com", "url": BASE + "/about/",
+         "description": "About the WhyVisa.com worldwide visa information platform."},
+        {"@context": "https://schema.org", "@type": "Organization",
+         "name": "WhyVisa.com", "url": BASE + "/",
+         "logo": BASE + "/android-chrome-512x512.png",
+         "email": "info.thetahirabbas@gmail.com",
+         "description": "Worldwide visa information platform: country-specific visa "
+                        "requirements, categories, named routes and official resources.",
+         "contactPoint": {"@type": "ContactPoint",
+                          "email": "info.thetahirabbas@gmail.com",
+                          "contactType": "customer support"}}]
+    page("/about/", "About WhyVisa.com: Worldwide Visa Information Platform",
+         f"About WhyVisa.com: {t['countries']} countries, {t['categories']} visa purpose "
+         f"categories, {t['catalogue']} catalogue entries and {t['routes']} named routes, "
+         "verified against official immigration authorities.",
+         body, crumbs=[("About", None)], schema=schema, index_type="Page",
+         keywords="about whyvisa mission verification official sources")
+
+def build_contact():
+    t = totals()
+    faqs = [
+        ("How do I send a message?",
+         "Complete the form on this page. Submitting opens your email app with the message "
+         "prefilled and an enquiry reference added. Nothing is sent until you press send "
+         "in your email app, and you can also email info.thetahirabbas@gmail.com directly."),
+        ("What should a correction message include?",
+         "The page URL, the statement you believe is wrong, and the official source that "
+         "shows the correct information. See our "
+         '<a href="/corrections/">Corrections Policy</a> for how verified corrections are applied.'),
+        ("Can you advise on my individual application?",
+         "No. WhyVisa.com provides general information only, not personalised legal advice, "
+         "and cannot guarantee any visa outcome. For your own case, use the destination "
+         "country official immigration authority, or a qualified adviser in that jurisdiction."),
+        ("Where do I apply for a visa?",
+         'Through the official channel for your destination and route. Start from our '
+         '<a href="/countries/">country pages</a>, which link to the verified official '
+         "authority where available, and never pay a third party before checking the official fee."),
+        ("Do you accept partnership enquiries?",
+         "Yes, use the form with Partnership in the subject. Tell us who you are, what you "
+         "propose, and how it helps travellers get accurate information."),
+    ]
+    faq_html, faq_schema = faq_block(faqs, heading=False)
+    body = f"""
+<section class="hero page-hero contact-section" data-section="1">
+<img class="hero-bg" src="/assets/images/guides.webp" srcset="/assets/images/guides-720.webp 720w, /assets/images/guides.webp 1200w" sizes="100vw" width="1200" height="675" alt="Person reviewing visa documents and a checklist beside a world map" fetchpriority="high" decoding="async">
+<div class="hero-shade" aria-hidden="true"></div>
+<div class="wrap">
+<p class="eyebrow">Contact</p>
+<h1>Contact WhyVisa.com</h1>
+<p class="lead">General enquiries, corrections and updates, and partnership messages.
+For your own application, always use the destination country official immigration
+authority, linked from our country pages where verified.</p>
+<p><a class="btn gold" href="mailto:info.thetahirabbas@gmail.com">Email Us Directly</a>
+<a class="btn" href="/countries/">Browse Countries</a></p>
+</div></section>
+
+<section class="section contact-section" data-section="2"><div class="wrap">
+<p class="eyebrow">Send a message</p><h2>Enquiries, Corrections and Partnerships</h2>
+<div class="faq-contact-grid">
+{contact_form_card("Contact Form")}
+<div class="detail-stack">
+<div class="detail-card"><h3>Email</h3>
+<p class="big-mail"><a href="mailto:info.thetahirabbas@gmail.com">info.thetahirabbas@gmail.com</a></p>
+<p>The one published contact address for WhyVisa.com. We do not publish a phone number
+or office address, and we never ask for payment by email.</p></div>
+<div class="detail-card"><h3>Corrections and updates</h3>
+<p>Send the page URL, what is wrong, and the official source showing the correct
+information. Verified corrections are applied to the page and the catalogue data behind it.</p>
+<p><a class="more" href="/corrections/">Read the Corrections Policy →</a></p></div>
+<div class="detail-card"><h3>Partnerships</h3>
+<p>Put Partnership in the subject and tell us who you are and what you propose.
+We only consider arrangements that help travellers reach accurate, official information.</p></div>
+<div class="detail-card"><h3>Before you write about a visa</h3>
+<p>Check your <a href="/countries/">destination country page</a> and its official authority
+link first. Requirements depend on nationality, purpose and route, and the official source
+is always the final word.</p></div>
+</div>
+</div></div></section>
+
+<section class="section alt contact-section" data-section="3"><div class="wrap"><div class="split">
+<div class="split-text">
+<p class="eyebrow">What to expect</p><h2>Honest Response Expectations</h2>
+<ul class="check-list">
+<li>Every message sent to our published email is read by the site team.</li>
+<li>Corrections backed by an official source are prioritised, because accuracy comes first.</li>
+<li>We do not promise a fixed reply time, and we would rather reply correctly than quickly.</li>
+<li>We cannot advise on individual applications, check your documents, or influence any decision.</li>
+<li>If your question needs an official answer, we will point you to the right authority.</li>
+</ul>
+<p>Never send passport copies, bank details or payment to anyone claiming to act for
+WhyVisa.com. Official fees are paid only through official channels.</p>
+</div>
+{split_media("/assets/images/countries.webp", "City skylines of visa destination countries at dusk", "/assets/images/countries-720.webp 720w, /assets/images/countries.webp 1200w")}
+</div>
+{stat_cards([
+    (t['countries'], "Country pages", "Start research by destination, organised by region."),
+    (t['categories'], "Purpose categories", "Start research by purpose, categories A to T."),
+    (t['routes'], "Named routes", "Real official route names, country by country."),
+    (t['official'], "Official authorities", "Verified government links from country pages."),
+])}
+</div></section>
+
+<section class="section contact-section" data-section="4"><div class="wrap">
+<p class="eyebrow">Quick answers</p><h2>Contact Questions</h2>
+<div class="faq-list" style="max-width:860px">{faq_html}</div>
+</div></section>
+
+<section class="section alt contact-section" data-section="5"><div class="wrap">
+<div class="cta-band">
+<h2>Looking for Visa Information Instead?</h2>
+<p>Explore {t['countries']} country pages and {t['categories']} visa purpose categories,
+then confirm current requirements on the official immigration authority.</p>
+<a class="btn gold" href="/visa-types/">Explore Visa Options</a>
+<a class="btn" href="/countries/">Browse Countries</a>
+<a class="btn" href="/about/">About WhyVisa.com</a>
+</div></div></section>"""
+    schema = [
+        {"@context": "https://schema.org", "@type": "ContactPage",
+         "name": "Contact WhyVisa.com", "url": BASE + "/contact/",
+         "description": "Contact WhyVisa.com for enquiries, corrections and partnerships."},
+        {"@context": "https://schema.org", "@type": "Organization",
+         "name": "WhyVisa.com", "url": BASE + "/",
+         "logo": BASE + "/android-chrome-512x512.png",
+         "email": "info.thetahirabbas@gmail.com",
+         "contactPoint": {"@type": "ContactPoint",
+                          "email": "info.thetahirabbas@gmail.com",
+                          "contactType": "customer support"}},
+        faq_schema]
+    page("/contact/", "Contact WhyVisa.com: Enquiries, Corrections, Partnerships",
+         "Contact WhyVisa.com for general enquiries, corrections backed by official "
+         "sources, and partnerships. Email info.thetahirabbas@gmail.com.",
+         body, crumbs=[("Contact", None)], schema=schema, index_type="Page",
+         keywords="contact whyvisa email corrections partnerships")
+
+RESOURCE_PAGES = {
+ "Latest Visa Updates": {
+  "img": "/assets/images/guides.webp", "alt": "Person reviewing visa documents and a checklist beside a world map",
+  "intro": "How WhyVisa.com verifies visa updates against official immigration authorities before publishing, with the country, category, publication date and last-verified date shown on every update.",
+  "points": [("Official source first", "An update is only published after it is checked against the destination country official immigration authority, never from rumour or social media."),
+             ("Dated and labelled", "Every update carries its country, visa category, publication date and last-verified date, so stale news is easy to spot."),
+             ("No invented news", "If a change has not been verified, we say so plainly and link you to the official source instead of guessing."),
+             ("Corrections applied", "When rules change again, verified corrections update the page and the catalogue data behind it.")],
+  "table": ("What to check on any visa update", ["Check", "Why it matters", "Where to confirm"],
+    [["Country and route named", "Rules are national and route-specific", "Destination country page"],
+     ["Official source linked", "Only the authority can confirm a change", "Government immigration website"],
+     ["Publication and verified dates", "Old news may no longer apply", "Date shown on the update"],
+     ["Who it applies to", "Nationality and residence change requirements", "Official eligibility guidance"]]),
+  "steps": ["Find your destination country page.", "Open the verified official authority link.", "Check the route page for current rules and dates.", "Apply only through the official channel."],
+  "faqs": [("Where are the latest updates listed?", "Verified updates are reflected on the relevant country and category pages with last-verified status. Until an update is verified, use the official links on each country page."),
+           ("How often do visa rules change?", "Often, and without a fixed pattern. That is why every requirement, fee and timeline must be confirmed on the official source close to your application date.")]},
+ "Immigration News": {
+  "img": "/assets/images/countries.webp", "alt": "City skylines of popular visa destination countries at dusk",
+  "intro": "Our policy for immigration news: official sources first, no invented announcements, and corrections when rules change.",
+  "points": [("No invented announcements", "We never publish a policy change that has not been announced or confirmed by the responsible government authority."),
+             ("News versus rules", "A headline is not a rule. What matters is the official route page, legislation or authority guidance behind it."),
+             ("Country by country", "Immigration news in one country says nothing about another. Each system is national."),
+             ("Corrections policy", "If reporting turns out to be wrong or outdated, verified corrections are applied openly.")],
+  "table": ("Reading immigration news safely", ["Signal", "Safer interpretation", "Action"],
+    [["Government announcement", "Likely real, details may follow", "Read the official release"],
+     ["Media report only", "Unconfirmed until authority publishes", "Wait for official guidance"],
+     ["Agent or social claim", "Treat as marketing until proven", "Check the authority website"],
+     ["Old article recirculated", "May describe rules that changed", "Check dates and current route page"]]),
+  "steps": ["Note the country and route in the story.", "Find the official authority announcement.", "Compare with the current route requirements.", "Do not pay anyone based on a headline."],
+  "faqs": [("Do you publish daily immigration news?", "We publish verified information, not volume. Accuracy and official sourcing come before speed, so an unverified story is never presented as fact."),
+           ("Can news change my existing application?", "Sometimes transitional rules apply. Only the deciding authority can confirm how a change affects an application already submitted.")]},
+ "Country Guides": {
+  "img": "/assets/images/countries/united-states.webp", "alt": "United States cityscape representing country visa guides",
+  "intro": "Country-by-country visa guidance for 47 destinations: purpose categories, named routes where catalogued, and verified official authority links.",
+  "points": [("Start with destination", "Requirements depend first on where you are going, then on nationality and purpose."),
+             ("Named routes per country", "73 real official route names are catalogued across 12 countries, listed on their country pages."),
+             ("Regions organised", "North America, Europe, the Middle East, Asia, Oceania and Africa, with a filterable directory."),
+             ("Official links verified", "12 government immigration authorities are linked directly where verified. No guessed URLs.")],
+  "table": ("What every country guide covers", ["Section", "What you learn", "Next step"],
+    [["Purpose categories", "Which purposes exist as categories", "Open the category page"],
+     ["Named routes", "Real route names for that country", "Check eligibility officially"],
+     ["Official authority", "Where rules are published", "Confirm fees and timelines there"],
+     ["Related guides", "Process, documents, interviews", "Prepare before applying"]]),
+  "steps": ["Choose your destination country.", "Choose your purpose category.", "Identify the exact named route.", "Confirm current rules officially."],
+  "faqs": [("My country is not listed. What now?", "The catalogue covers 47 countries and grows over time. For an unlisted destination, go directly to that country official immigration authority."),
+           ("Does a country page list every route?", "It lists catalogued named routes and purpose categories. The official authority remains the complete and final source.")]},
+ "Visa Comparison": {
+  "img": "/assets/images/categories.webp", "alt": "Passport, boarding pass and laptop prepared for comparing visa routes",
+  "intro": "How to compare visa routes fairly: purpose, eligibility, validity, work and study rights, dependants, extension and settlement, using official route pages, not marketing claims.",
+  "points": [("Compare like with like", "A visitor visa and a work route solve different problems. Compare routes built for the same purpose."),
+             ("Eligibility first", "The best route is the one you actually qualify for, evidenced the way the authority requires."),
+             ("Rights and conditions", "Work, study, dependants, extension and settlement rights differ sharply between routes."),
+             ("Total picture", "Official fees are only part of cost. Consider validity, conditions and what happens when the visa ends.")],
+  "table": ("Route comparison checklist", ["Criterion", "Question to answer", "Official source"],
+    [["Purpose", "Does this route match my real purpose?", "Route description page"],
+     ["Eligibility", "Do I meet every criterion with evidence?", "Official eligibility list"],
+     ["Validity and stay", "Entry window versus length of stay?", "Visa conditions guidance"],
+     ["Work and study rights", "What is permitted, and for whom?", "Route conditions"],
+     ["Dependants", "Can family join, under what rules?", "Dependant guidance"],
+     ["Extension and settlement", "Can it be extended or lead to residence?", "Extension and settlement pages"]]),
+  "steps": ["List routes for your purpose and destination.", "Score each against official eligibility.", "Compare rights, validity and dependants.", "Confirm current fees and timelines officially."],
+  "faqs": [("Which visa is easiest to get?", "There is no universal answer. The right route is the one matching your purpose and evidence. Anyone promising an easy guaranteed route should be treated with caution."),
+           ("Can I switch routes inside the country?", "Switching rules are route and country specific. Check the official guidance before travelling on a route that does not match your purpose.")]},
+ "Document Checklists": {
+  "img": "/assets/images/guides.webp", "alt": "Visa documents and a checklist prepared for an application",
+  "intro": "General document preparation checklists for visa applications, with the official route checklist always controlling what you must submit.",
+  "points": [("Official list controls", "General checklists help you prepare, but the destination authority document list is the only binding one."),
+             ("Evidence quality matters", "Clear, consistent, verifiable documents beat large bundles of weak evidence."),
+             ("Translations and formats", "Many authorities set language, translation and file format rules. Follow them exactly."),
+             ("Keep copies", "Keep copies of everything submitted, plus receipts and reference numbers.")],
+  "checklist": ["Valid passport with required validity and blank pages", "Completed application form for the exact route", "Photographs meeting official specifications", "Evidence of purpose: itinerary, invitation, enrolment or employment as relevant", "Financial evidence in the format the authority requires", "Employment, study or business records where relevant", "Family and relationship evidence where relevant", "Translations by an accepted translator where required", "Fee payment method accepted by the official channel", "Copies of every document submitted"],
+  "steps": ["Open the official checklist for your route.", "Tick items off as you prepare them.", "Check names and dates match across documents.", "Submit exactly what is asked, in the required format."],
+  "faqs": [("Are these checklists complete for my route?", "No general checklist can be. Use this to prepare, then follow the official document list for your destination, nationality and route."),
+           ("Should I submit extra documents?", "Submit what the authority asks for, well organised. Extra irrelevant material rarely helps and can obscure the evidence that matters.")]},
+ "Frequently Asked Questions": {
+  "img": "/assets/images/hero.webp", "alt": "Travellers in a modern airport terminal with a world route map",
+  "intro": "Clear answers to the visa questions people ask most: categories, eVisas, documents, refusals, validity, and how to verify requirements officially.",
+  "points": [("No worldwide list", "Each country runs its own immigration system, names and subclasses."),
+             ("Purpose is not permission", "A category describes a purpose. Permission comes from a named route in a country."),
+             ("Official figures only", "Fees and timelines are confirmed on government sources, never guessed."),
+             ("No guaranteed outcomes", "Decisions rest solely with the destination immigration authority.")],
+  "table": ("Quick answers at a glance", ["Question", "Short answer", "Read more"],
+    [["One worldwide visa list?", "No, systems are national", "Visa Types catalogue"],
+     ["Visa versus eVisa versus ETA?", "Permission, electronic issue, travel authorisation", "Formats and permits"],
+     ["Visa guarantees entry?", "No, border officer decides", "Country pages"],
+     ["Where to verify fees?", "Official authority only", "Visa Fees guide"]]),
+  "steps": ["Find your destination country page.", "Match your purpose to a category.", "Read the named route guidance.", "Confirm everything officially before applying."],
+  "faqs": [("What documents are generally needed?", "A valid passport, completed form, photographs, purpose evidence and supporting records where relevant. The exact list is set by the official authority for your route."),
+           ("What if my application is refused?", "Read the refusal notice first. It usually explains reasons and whether appeal, review or a fresh application is available, with deadlines set by that country."),
+           ("Should I apply early?", "As early as the destination allows for your route, while respecting any earliest application window. Avoid non-refundable bookings before a decision where possible.")]},
+ "Travel Resources": {
+  "img": "/assets/images/countries/france.webp", "alt": "France cityscape representing travel preparation resources",
+  "intro": "Practical travel preparation resources: documents, insurance guidance, official links and checklists to use alongside your visa research.",
+  "points": [("Documents ready", "Passport validity, copies and digital backups prepared before you travel."),
+             ("Insurance understood", "Know what travel insurance covers and what some routes require, from official guidance."),
+             ("Official links saved", "Keep your destination authority and embassy information reachable offline."),
+             ("Conditions respected", "Know your visa validity, length of stay and conditions before departure.")],
+  "table": ("Before you travel", ["Area", "Prepare", "Why"],
+    [["Passport and visa", "Validity, blank pages, entry conditions", "Boarding and border checks"],
+     ["Documents", "Copies of key evidence and bookings", "Questions at the border"],
+     ["Money and payment", "Accepted payment methods and proof of funds if required", "Entry requirements"],
+     ["Insurance", "Cover matching trip and route requirements", "Medical and disruption risk"],
+     ["Official contacts", "Authority and embassy details saved", "Help if plans change"]]),
+  "steps": ["Confirm visa validity and length of stay.", "Prepare documents and copies.", "Check insurance and entry requirements.", "Save official contacts before departure."],
+  "faqs": [("Does travel insurance replace a visa?", "No. Insurance and immigration permission are separate. Some routes require insurance evidence, but it never substitutes for the correct visa."),
+           ("What should I carry at the border?", "Your passport and visa, plus documents supporting your purpose, stay and onward plans, ready to explain your trip honestly.")]},
+ "Visa Glossary": {
+  "img": "/assets/images/categories.webp", "alt": "Passport and documents beside a laptop for visa terminology",
+  "intro": "Plain-language definitions of common immigration terms: visa, eVisa, ETA, residence permit, sponsorship, dependant, settlement and more.",
+  "points": [("Visa", "Permission to travel to a country for a stated purpose, usually requested before travel."),
+             ("eVisa", "A visa issued electronically and linked to your passport, instead of a sticker."),
+             ("ETA / eTA", "Electronic travel authorisation, usually for visa-exempt travellers, not a visa."),
+             ("Residence permit", "Permission to live in a country for a period, often after arrival on a long-stay route."),
+             ("Sponsorship", "Support from an employer, institution or person that some routes require, with duties attached."),
+             ("Dependant", "A partner or child who may join or accompany a main applicant under route rules."),
+             ("Settlement", "Permission to live in a country permanently, often called permanent residence."),
+             ("Validity versus stay", "Validity is the entry window. Length of stay is how long you may remain after entry.")],
+  "table": ("More terms explained", ["Term", "Plain meaning", "Watch out for"],
+    [["Visa on arrival", "Visa issued at the border for eligible nationalities", "Eligibility and payment rules vary"],
+     ["Multiple entry", "Enter more than once during validity", "Each stay still has a limit"],
+     ["Biometrics", "Fingerprints and photo taken for identity", "Appointment rules are official"],
+     ["Administrative review", "Asking the authority to recheck a decision error", "Deadlines are strict"],
+     ["Overstay", "Remaining beyond permitted stay", "Serious future consequences"],
+     ["Naturalisation", "Becoming a citizen through application", "Separate from settlement"]]),
+  "steps": ["Find the term in your route guidance.", "Read the plain meaning here.", "Check how your destination defines it.", "Follow the official definition if they differ."],
+  "faqs": [("Are these definitions legally binding?", "No. They are plain-language explanations. The legal meaning is set by each country immigration law and official guidance."),
+           ("What is the difference between a visa and a permit?", "A visa generally allows travel for a purpose. A permit usually authorises residence, work or study for a period, often inside the country.")]},
+}
+
+def resource_cards(items, filterable=False):
+    out = ""
+    for t in items:
+        info = RESOURCE_PAGES[t]
+        attr = ' data-res-card' if filterable else ""
+        out += (f'<article class="card"{attr}><img class="card-img" src="{info["img"]}" '
+                f'width="720" height="450" alt="{esc(info["alt"])}" loading="lazy" decoding="async">'
+                f'<h3>{esc(t)}</h3><p>{esc(info["intro"])}</p>'
+                f'<a class="more" href="/resources/{slugify(t)}/">Open resource →</a></article>')
+    return f'<div class="cards">{out}</div>'
+
+def build_resources(items, label):
+    t = totals()
+    goals = [
+        ("Visit and travel", "/visa-types/travel-visitor/", "Holidays, family visits and short stays."),
+        ("Study abroad", "/visa-types/student-education/", "School, university and research purposes."),
+        ("Work abroad", "/visa-types/employment-work/", "Employment and skilled work routes."),
+        ("Join family", "/visa-types/family-relationship/", "Partner, family and dependant purposes."),
+        ("Business and invest", "/visa-types/business-commercial/", "Business visits and entrepreneurship."),
+        ("Settle permanently", "/immigration/permanent-residency/", "Residence and settlement pathways."),
+    ]
+    goal_cards = "".join(
+        f'<article class="card"><h3>{esc(a)}</h3><p>{esc(c)}</p>'
+        f'<a class="more" href="{u}">Explore →</a></article>' for a, u, c in goals)
+    cats = "".join(f'<a href="/visa-types/{c[1]}/">{c[0]}. {esc(c[2])} ({len(c[5])})</a>'
+                   for c in data.CATEGORIES)
+    guides = "".join(f'<a href="/guides/{slugify(g)}/">{esc(g)}</a>' for g in data.GUIDES)
+    imm = "".join(f'<article class="card"><h3>{esc(g)}</h3>'
+                  f'<p>Practical, accuracy-first guidance on {esc(g.lower())}, with official-source checks.</p>'
+                  f'<a class="more" href="/immigration/{slugify(g)}/">Read →</a></article>'
+                  for g in data.IMMIGRATION[:6])
+    officials = "".join(
+        f'<a href="{esc(u)}" rel="noopener" target="_blank">{esc(n)}: {esc(l)}</a>'
+        for n, (l, u) in data.OFFICIAL_LINKS.items())
+    glossary = "".join(
+        f'<article class="card"><h3>{esc(a)}</h3><p>{esc(b)}</p></article>'
+        for a, b in RESOURCE_PAGES["Visa Glossary"]["points"][:4])
+    hub_faqs = [
+        ("Which resource should I start with?",
+         'Start with your <a href="/countries/">destination country page</a>, then use '
+         '<a href="/resources/document-checklists/">Document Checklists</a> to prepare and '
+         '<a href="/resources/visa-glossary/">Visa Glossary</a> for unfamiliar terms.'),
+        ("Are fees and processing times listed here?",
+         "Only where verified against the official authority. Otherwise resources explain "
+         "how to find the current official figure, because amounts differ by nationality, "
+         "route and application centre."),
+        ("How are updates verified?",
+         'Against official immigration authorities before publishing, with country, category '
+         'and dates shown. See <a href="/resources/latest-visa-updates/">Latest Visa Updates</a>.'),
+        ("Can resources guarantee my visa?",
+         "No. Resources are general information to help you prepare. Decisions rest solely "
+         "with the destination immigration authority."),
+    ]
+    faq_html, faq_schema = faq_block(hub_faqs, heading=False)
+    body = f"""
+<section class="hero page-hero resources-section" data-section="1">
+<img class="hero-bg" src="/assets/images/guides.webp" srcset="/assets/images/guides-720.webp 720w, /assets/images/guides.webp 1200w" sizes="100vw" width="1200" height="675" alt="Person reviewing visa documents and a checklist beside a world map" fetchpriority="high" decoding="async">
+<div class="hero-shade" aria-hidden="true"></div>
+<svg class="route-lines" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 340 C 260 120, 520 380, 780 170 S 1120 90, 1240 150"/><path d="M-20 390 C 320 220, 620 420, 900 240 S 1140 170, 1240 210"/></svg>
+<div class="wrap">
+<p class="eyebrow">Resources</p>
+<h1>Visa Resources: Checklists, Comparisons, Glossary and Updates</h1>
+<p class="lead">Everything you need to prepare with confidence: {len(items)} resource pages,
+{t['guides']} guides, {t['countries']} country pages and {t['categories']} purpose categories,
+all accuracy-first with official-source guidance.</p>
+<p><a class="btn gold" href="/resources/document-checklists/">Document Checklists</a>
+<a class="btn" href="/countries/">Browse Countries</a></p>
+<div class="hero-stats">
+<div><b data-count="{len(items)}">{len(items)}</b><span>resource pages</span></div>
+<div><b data-count="{t['guides']}">{t['guides']}</b><span>practical guides</span></div>
+<div><b data-count="{t['countries']}">{t['countries']}</b><span>country pages</span></div>
+<div><b data-count="{t['routes']}">{t['routes']}</b><span>named routes</span></div>
+</div></div></section>
+
+<section class="section resources-section" data-section="2"><div class="wrap">
+<p class="eyebrow">Find a resource</p><h2>All {len(items)} Resources</h2>
+<div class="search-card" style="margin:0 0 26px"><label for="resFilter">Filter resources</label>
+<input type="search" id="resFilter" placeholder="Type checklist, glossary, updates, comparison..." aria-label="Filter resources">
+<p class="form-note" id="resCount" style="margin-top:10px">Showing {len(items)} of {len(items)} resources.</p></div>
+{resource_cards(items, filterable=True)}
+</div></section>
+
+<section class="section alt resources-section" data-section="3"><div class="wrap">
+<p class="eyebrow">Start by goal</p><h2>What Are You Trying to Do?</h2>
+<div class="cards">{goal_cards}</div>
+</div></section>
+
+<section class="section resources-section" data-section="4"><div class="wrap">
+<p class="eyebrow">Popular destinations</p><h2>Country Guides People Start With</h2>
+{country_cards(data.POPULAR_COUNTRIES)}
+<p><a class="btn" href="/countries/">View all {t['countries']} countries</a>
+<a class="btn" href="/resources/country-guides/">Country Guides resource</a></p>
+</div></section>
+
+<section class="section alt resources-section" data-section="5"><div class="wrap">
+<p class="eyebrow">Purpose categories</p><h2>All {t['categories']} Visa Categories (A-T)</h2>
+<figure class="section-media"><img src="/assets/images/categories.webp" srcset="/assets/images/categories-720.webp 720w, /assets/images/categories.webp 1200w" sizes="(max-width: 820px) 92vw, 1100px" width="1200" height="675" alt="Passport, boarding pass and laptop prepared for a visa application" loading="lazy" decoding="async"></figure>
+<div class="link-grid">{cats}</div>
+</div></section>
+
+<section class="section resources-section" data-section="6"><div class="wrap"><div class="split">
+<div class="split-text">
+<p class="eyebrow">Prepare documents</p><h2>Document Checklists</h2>
+<p>General preparation checklists for passport, forms, photographs, purpose evidence and
+supporting records, with an interactive tick-off list. The official route checklist always
+controls what you must submit.</p>
+<ul class="check-list"><li>Passport and form first.</li><li>Purpose evidence matched to the route.</li>
+<li>Translations and formats exactly as required.</li><li>Copies of everything kept safely.</li></ul>
+<p><a class="btn primary" href="/resources/document-checklists/">Open Checklists</a></p>
+</div>
+{split_media("/assets/images/guides.webp", "Visa documents and a checklist prepared for an application", "/assets/images/guides-720.webp 720w, /assets/images/guides.webp 1200w")}
+</div></div></section>
+
+<section class="section alt resources-section" data-section="7"><div class="wrap">
+<p class="eyebrow">Choose well</p><h2>Compare Visa Routes Fairly</h2>
+<div class="table-wrap"><table><thead><tr><th>Criterion</th><th>Question</th><th>Official source</th></tr></thead>
+<tbody>
+<tr><td>Purpose</td><td>Does the route match your real purpose?</td><td>Route description</td></tr>
+<tr><td>Eligibility</td><td>Do you meet every criterion with evidence?</td><td>Official eligibility list</td></tr>
+<tr><td>Rights</td><td>Work, study and dependant conditions?</td><td>Route conditions</td></tr>
+<tr><td>Future</td><td>Extension or settlement pathway?</td><td>Extension guidance</td></tr>
+</tbody></table></div>
+<p style="margin-top:18px"><a class="btn" href="/resources/visa-comparison/">Full Comparison Resource</a></p>
+</div></section>
+
+<section class="section resources-section" data-section="8"><div class="wrap">
+<p class="eyebrow">Plain language</p><h2>Visa Glossary Highlights</h2>
+<div class="cards">{glossary}</div>
+<p><a class="btn" href="/resources/visa-glossary/">Full Glossary</a></p>
+</div></section>
+
+<section class="section alt resources-section" data-section="9"><div class="wrap">
+<p class="eyebrow">Learn before you apply</p><h2>All {t['guides']} Practical Guides</h2>
+<figure class="section-media"><img src="/assets/images/countries.webp" srcset="/assets/images/countries-720.webp 720w, /assets/images/countries.webp 1200w" sizes="(max-width: 820px) 92vw, 1100px" width="1200" height="675" alt="City skylines of popular visa destination countries at dusk" loading="lazy" decoding="async"></figure>
+<div class="link-grid">{guides}</div>
+</div></section>
+
+<section class="section resources-section" data-section="10"><div class="wrap">
+<p class="eyebrow">Longer journeys</p><h2>Immigration Pathways</h2>
+<div class="cards">{imm}</div>
+<p><a class="btn" href="/immigration/">All {t['immigration']} immigration topics</a></p>
+</div></section>
+
+<section class="section alt resources-section" data-section="11"><div class="wrap">
+<p class="eyebrow">Official sources</p><h2>Verified Government Authorities ({t['official']})</h2>
+<p class="lead">Primary references are official immigration authorities. These are linked
+directly from country pages where verified, with no guessed URLs.</p>
+<div class="link-grid">{officials}</div>
+</div></section>
+
+<section class="section resources-section" data-section="12"><div class="wrap">
+<p class="eyebrow">How it works</p><h2>From Research to Official Application</h2>
+<div class="steps">
+<div class="step"><h3>Choose Destination</h3><p>Start with the country page for where you want to go.</p></div>
+<div class="step"><h3>Choose Purpose</h3><p>Match your goal to a purpose category A to T.</p></div>
+<div class="step"><h3>Find Named Route</h3><p>Identify the exact official route for that country.</p></div>
+<div class="step"><h3>Prepare Documents</h3><p>Use checklists, then follow the official list exactly.</p></div>
+<div class="step"><h3>Apply Officially</h3><p>Apply and pay only through official channels.</p></div>
+</div></div></section>
+
+<section class="section alt resources-section" data-section="13"><div class="wrap"><div class="split reverse">
+<div class="split-text">
+<p class="eyebrow">Updates and news</p><h2>Verified Before Published</h2>
+<p>Visa rules change often, so updates and immigration news are only published after
+checking the official immigration authority, with country, category and dates shown.
+No invented announcements, ever.</p>
+<p><a class="btn primary" href="/resources/latest-visa-updates/">Latest Visa Updates</a>
+<a class="btn" href="/resources/immigration-news/">Immigration News Policy</a></p>
+</div>
+{split_media("/assets/images/countries/canada.webp", "Canada cityscape representing verified immigration updates")}
+</div></div></section>
+
+<section class="section resources-section" data-section="14"><div class="wrap">
+<p class="eyebrow">Accuracy first</p><h2>Our Verification Promise</h2>
+<div class="note blue"><p><strong>No invented fees, times or rules.</strong> {VERIFY}</p></div>
+<div class="cards" style="margin-top:22px">
+<article class="card"><h3>Editorial Policy</h3><p>How information is researched and verified against official authorities.</p><a class="more" href="/editorial-policy/">Read policy →</a></article>
+<article class="card"><h3>Corrections Policy</h3><p>How to report an error and how verified corrections are applied.</p><a class="more" href="/corrections/">Read policy →</a></article>
+<article class="card"><h3>Disclaimer</h3><p>General information only, not legal advice, decisions rest with authorities.</p><a class="more" href="/disclaimer/">Read disclaimer →</a></article>
+</div></div></section>
+
+<section class="section alt resources-section" data-section="15"><div class="wrap">
+<p class="eyebrow">Questions</p><h2>Resource Questions</h2>
+<div class="faq-list" style="max-width:860px">{faq_html}</div>
+</div></section>
+
+<section class="section resources-section" data-section="16"><div class="wrap">
+<div class="cta-band">
+<h2>Planning Your Next International Journey?</h2>
+<p>Explore visa information and understand the requirements before applying.
+Questions or corrections: <a href="mailto:info.thetahirabbas@gmail.com" style="color:#fff;font-weight:800">info.thetahirabbas@gmail.com</a></p>
+<a class="btn gold" href="/visa-types/">Explore Visa Options</a>
+<a class="btn" href="/countries/">Browse Countries</a>
+<a class="btn" href="/contact/">Contact Us</a>
+</div></div></section>"""
+    page("/resources/", "Visa Resources: Checklists, Glossary, Updates | WhyVisa.com",
+         f"Visa resources hub: {len(items)} resource pages, document checklists, route "
+         f"comparison, glossary, verified updates, {t['guides']} guides and official links.",
+         body, crumbs=[("Resources", None)], schema=[faq_schema],
+         index_type="Resources", keywords="visa resources checklists glossary updates comparison")
+
+    for name in items:
+        info = RESOURCE_PAGES[name]
+        points = "".join(
+            f'<article class="card"><h3>{esc(a)}</h3><p>{esc(b)}</p></article>'
+            for a, b in info["points"])
+        if "checklist" in info:
+            lis = "".join(
+                f'<label class="check-item"><input type="checkbox" data-check> '
+                f'<span>{esc(x)}</span></label>' for x in info["checklist"])
+            detail = (f'<p class="form-note" id="checkProgress">0 of {len(info["checklist"])} prepared.</p>'
+                      f'<div class="check-grid">{lis}</div>'
+                      '<div class="note" style="margin-top:18px"><p>The official document list '
+                      'for your destination, nationality and route always controls. This general '
+                      'checklist is for preparation only.</p></div>')
+        else:
+            head, cols, rows = info["table"]
+            trs = "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>" for r in rows)
+            detail = (f'<h3>{esc(head)}</h3><div class="table-wrap"><table><thead><tr>'
+                      + "".join(f"<th>{esc(c)}</th>" for c in cols)
+                      + f"</tr></thead><tbody>{trs}</tbody></table></div>")
+        steps = "".join(
+            f'<div class="step"><h3>Step {i}</h3><p>{esc(s)}</p></div>'
+            for i, s in enumerate(info["steps"], 1))
+        related = "".join(f'<a href="/resources/{slugify(o)}/">{esc(o)}</a>'
+                          for o in items if o != name)
+        guide_links = "".join(f'<a href="/guides/{slugify(g)}/">{esc(g)}</a>'
+                              for g in data.GUIDES[:6])
+        faqs = list(info["faqs"]) + [
+            ("Does this work the same in every country?",
+             "No. Immigration law is national: names, criteria and procedures differ by "
+             "country and route. Use this resource for the general picture, then confirm "
+             "specifics officially for your destination."),
+            ("Where can I verify the current rules?",
+             'On the destination country official immigration authority, linked from our '
+             '<a href="/countries/">country pages</a> where verified.'),
+            ("Can WhyVisa.com guarantee an outcome?",
+             "No. We provide general information only, not personalised legal advice, and "
+             "decisions rest with the immigration authority."),
+        ]
+        faq_html, faq_schema = faq_block(faqs, heading=False)
+        body = f"""
+<section class="hero page-hero resources-section" data-section="1">
+<img class="hero-bg" src="{info['img']}" width="1200" height="675" alt="{esc(info['alt'])}" fetchpriority="high" decoding="async">
+<div class="hero-shade" aria-hidden="true"></div>
+<div class="wrap">
+<p class="eyebrow">Resources</p><h1>{esc(name)}</h1>
+<p class="lead">{esc(info['intro'])}</p>
+<p><a class="btn gold" href="/countries/">Browse Countries</a>
+<a class="btn" href="/resources/">All Resources</a></p>
+</div></section>
+
+<section class="section resources-section" data-section="2"><div class="wrap">
+<p class="eyebrow">Overview</p><h2>What Matters Most</h2>
+<div class="cards">{points}</div>
+</div></section>
+
+<section class="section alt resources-section" data-section="3"><div class="wrap">
+<p class="eyebrow">Detail</p><h2>{esc(name)} in Detail</h2>
+{detail}
+<div class="note" style="margin-top:22px"><p>{VERIFY}</p></div>
+</div></section>
+
+<section class="section resources-section" data-section="4"><div class="wrap">
+<p class="eyebrow">Process</p><h2>How to Use This Resource</h2>
+<div class="steps">{steps}</div>
+</div></section>
+
+<section class="section alt resources-section" data-section="5"><div class="wrap">
+<p class="eyebrow">Destinations</p><h2>Start With Your Country</h2>
+{country_cards(data.POPULAR_COUNTRIES[:4])}
+<p><a class="btn" href="/countries/">View all {t['countries']} countries</a>
+<a class="btn" href="/visa-types/">Browse {t['categories']} visa categories</a></p>
+</div></section>
+
+<section class="section resources-section" data-section="6"><div class="wrap">
+<p class="eyebrow">Guides</p><h2>Related Practical Guides</h2>
+<div class="link-grid">{guide_links}</div>
+<h3 style="margin-top:30px">Other resources</h3>
+<div class="link-grid">{related}</div>
+</div></section>
+
+<section class="section alt resources-section" data-section="7"><div class="wrap">
+<p class="eyebrow">Questions</p><h2>{esc(name)} Questions</h2>
+<div class="faq-list" style="max-width:860px">{faq_html}</div>
+</div></section>
+
+<section class="section resources-section" data-section="8"><div class="wrap">
+<div class="cta-band">
+<h2>Planning Your Next International Journey?</h2>
+<p>Explore visa information and understand the requirements before applying.</p>
+<a class="btn gold" href="/visa-types/">Explore Visa Options</a>
+<a class="btn" href="/countries/">Browse Countries</a>
+<a class="btn" href="/contact/">Contact Us</a>
+</div></div></section>"""
+        page(f"/resources/{slugify(name)}/", f"{name}: Visa Resource Guide | WhyVisa.com",
+             f"{name}: {info['intro']}",
+             body, crumbs=[("Resources", "/resources/"), (name, None)],
+             schema=[faq_schema], index_type="Resources", keywords=name)
+
 # ---------- static pages ----------
 def build_static():
     def simple(url, title, desc, h1, paras, crumbs_label):
-        body = (f'<section class="section"><div class="wrap"><h1>{esc(h1)}</h1>' +
-                "".join(f"<p>{p}</p>" for p in paras) + "</div></section>")
+        related_pages = [("About", "/about/"), ("Contact", "/contact/"),
+                         ("Editorial Policy", "/editorial-policy/"),
+                         ("Privacy Policy", "/privacy-policy/"),
+                         ("Terms & Conditions", "/terms/"),
+                         ("Disclaimer", "/disclaimer/"),
+                         ("Corrections Policy", "/corrections/"),
+                         ("Resources", "/resources/")]
+        related = "".join(f'<a href="{u}">{esc(t2)}</a>'
+                          for t2, u in related_pages if u != url)
+        imgs = {"/editorial-policy/": ("/assets/images/guides.webp", "Person reviewing visa documents and a checklist beside a world map"),
+                "/privacy-policy/": ("/assets/images/categories.webp", "Passport, boarding pass and laptop prepared for a visa application"),
+                "/terms/": ("/assets/images/countries.webp", "City skylines of popular visa destination countries at dusk"),
+                "/disclaimer/": ("/assets/images/countries/united-kingdom.webp", "United Kingdom cityscape representing official immigration decisions"),
+                "/corrections/": ("/assets/images/countries/canada.webp", "Canada cityscape representing verified corrections")}
+        img, alt = imgs.get(url, ("/assets/images/hero.webp", "Travellers in a modern airport terminal"))
+        body = f"""
+<section class="hero page-hero"><img class="hero-bg" src="{img}" width="1200" height="675"
+ alt="{esc(alt)}" fetchpriority="high" decoding="async"><div class="hero-shade" aria-hidden="true"></div>
+<div class="wrap"><p class="eyebrow">WhyVisa.com</p><h1>{esc(h1)}</h1>
+<p class="lead">{esc(desc)}</p></div></section>
+<section class="section"><div class="wrap">
+<div class="prose-card">{''.join(f"<p>{x}</p>" for x in paras)}
+<p><a class="btn primary" href="/countries/">Browse Countries</a>
+<a class="btn" href="/contact/">Contact Us</a></p></div>
+<h2 style="margin-top:38px">Related pages</h2>
+<div class="link-grid">{related}</div>
+</div></section>"""
         page(url, title, desc, body, crumbs=[(crumbs_label, None)],
              index_type="Page", keywords=h1)
-    simple("/about/", "About | WhyVisa.com", "About the WhyVisa.com worldwide visa information platform.",
-           "About WhyVisa.com", [
-            "WhyVisa.com is a worldwide visa information platform. Our mission is to help you find "
-            "accurate, country-specific visa information, requirements, eligibility, application "
-            "procedures, document checklists and official government resources, through an "
-            "organised, easy-to-navigate website.",
-            f"The platform is built on a master catalogue of {len(data.CATEGORIES)} visa purpose "
-            f"categories, {sum(len(v) for v in data.NAMED_ROUTES.values())} country-specific named "
-            f"routes and {len(data.FORMATS) + len(data.PERMITS)} visa formats, authorisations, "
-            f"permits and services, covering {len(COUNTRIES)} countries.",
-            "Accuracy rules: never invent visa categories, fees, processing times or eligibility; "
-            "never assume a route exists in every country; verify against official immigration "
-            "authorities; show last-verified status; never guarantee approval; never present "
-            "general information as personalised legal advice.",
-            'See our <a href="/editorial-policy/">Editorial Policy</a> and '
-            '<a href="/corrections/">Corrections Policy</a>, or <a href="/contact/">contact us</a>.'],
-           "About")
-    simple("/contact/", "Contact | WhyVisa.com", "Contact WhyVisa.com: general enquiries, corrections and partnerships.",
-           "Contact", [
-            "Use this page for general enquiries, corrections &amp; updates, and partnership "
-            "enquiries. A contact form is being added; until it is live, please note that "
-            "WhyVisa.com cannot advise on individual applications or guarantee any visa outcome.",
-            "For a correction, tell us the page URL, what is wrong, and the official source that "
-            "shows the correct information, see our "
-            '<a href="/corrections/">Corrections Policy</a>.',
-            "For your own application, always use the destination country's official immigration "
-            'authority, linked from our <a href="/countries/">country pages</a> where verified.'],
-           "Contact")
+    build_about()
+    build_contact()
     simple("/editorial-policy/", "Editorial Policy | WhyVisa.com",
            "How WhyVisa.com researches and verifies visa information.",
            "Editorial & Verification Policy", [
@@ -920,7 +1775,7 @@ def build_static():
             "are distinguished clearly. Outdated information is corrected under the "
             '<a href="/corrections/">Corrections Policy</a>.'],
            "Editorial Policy")
-    simple("/privacy-policy/", "Privacy Policy | WhyVisa.com", "WhyVisa.com privacy policy.",
+    simple("/privacy-policy/", "Privacy Policy | WhyVisa.com", "WhyVisa.com privacy policy: what this information website collects, search privacy, and how policy changes are announced.",
            "Privacy Policy", [
             "WhyVisa.com is an information website. We do not sell personal data. Search terms "
             "entered on this site are processed in your browser against a static index.",
@@ -928,7 +1783,7 @@ def build_static():
             "them, what they collect and how to opt out, before they go live.",
             "For privacy questions, see <a href=\"/contact/\">Contact</a>."],
            "Privacy Policy")
-    simple("/terms/", "Terms & Conditions | WhyVisa.com", "WhyVisa.com terms and conditions.",
+    simple("/terms/", "Terms & Conditions | WhyVisa.com", "WhyVisa.com terms and conditions: general information only, not legal advice, verify requirements with official authorities.",
            "Terms & Conditions", [
             "Content on WhyVisa.com is general information about visa categories, routes and "
             "procedures. It is not legal advice and does not create an adviser-client relationship.",
@@ -938,7 +1793,7 @@ def build_static():
             "WhyVisa.com does not guarantee visa approval, processing speed or the availability "
             "of any route."],
            "Terms & Conditions")
-    simple("/disclaimer/", "Disclaimer | WhyVisa.com", "WhyVisa.com disclaimer.",
+    simple("/disclaimer/", "Disclaimer | WhyVisa.com", "WhyVisa.com disclaimer: general visa information only, not a government body or adviser, official decisions rest with authorities.",
            "Disclaimer", [
             "WhyVisa.com provides general visa and immigration information only. It is not a "
             "government body, law firm or immigration adviser, and nothing here is personalised "

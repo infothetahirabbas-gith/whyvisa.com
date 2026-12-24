@@ -95,7 +95,7 @@
 (function(){
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js');
-  var items=document.querySelectorAll('.card,.step,.link-grid a,.section-media,.note,.cta-band');
+  var items=document.querySelectorAll('.card,.step,.link-grid a,.section-media,.note,.cta-band,.stat-card,.split-media,.detail-card,.prose-card');
   if(reduced||!('IntersectionObserver' in window)){
     items.forEach(function(el){el.classList.add('reveal','in');});
   }else{
@@ -181,4 +181,38 @@
     window.location.href='mailto:info.thetahirabbas@gmail.com?subject='+
       encodeURIComponent('['+ref+'] '+subject)+'&body='+encodeURIComponent(body);
   });
+})();
+
+// Resources hub filter: live text filter over resource cards with count.
+(function(){
+  var input=document.getElementById('resFilter');
+  if(!input)return;
+  var cards=document.querySelectorAll('[data-res-card]');
+  var count=document.getElementById('resCount');
+  input.addEventListener('input',function(){
+    var q=input.value.trim().toLowerCase(),shown=0;
+    cards.forEach(function(card){
+      var hit=!q||card.textContent.toLowerCase().indexOf(q)>-1;
+      card.style.display=hit?'':'none';
+      if(hit)shown++;
+    });
+    if(count)count.textContent='Showing '+shown+' of '+cards.length+' resources.';
+  });
+})();
+
+// Interactive document checklist: tick items, progress count updates.
+(function(){
+  var boxes=document.querySelectorAll('[data-check]');
+  if(!boxes.length)return;
+  var progress=document.getElementById('checkProgress');
+  function update(){
+    var done=0;
+    boxes.forEach(function(b){
+      b.closest('.check-item').classList.toggle('done',b.checked);
+      if(b.checked)done++;
+    });
+    if(progress)progress.textContent=done+' of '+boxes.length+' prepared.';
+  }
+  boxes.forEach(function(b){b.addEventListener('change',update);});
+  update();
 })();

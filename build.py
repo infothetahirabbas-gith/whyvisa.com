@@ -9,7 +9,7 @@ Accuracy rules enforced here: no invented fees, processing times or eligibility
 rules; a route is only named for a country when data.NAMED_ROUTES lists it;
 official links only from data.OFFICIAL_LINKS.
 """
-import html, json, pathlib, re, shutil, sys, unicodedata
+import hashlib, html, json, pathlib, re, shutil, sys, unicodedata
 import data
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -19,6 +19,22 @@ GENERATED_DIRS = ["countries", "visa-types", "guides", "immigration", "resources
                   "disclaimer", "corrections", "search"]
 pages = []          # (url_path, title)
 search_index = []
+
+def asset_version(name):
+    """Short content hash for cache-busting static asset URLs.
+
+    styles.css/script.js are served with Cache-Control max-age=3600, so a
+    plain URL can leave visitors on stale CSS/JS for up to an hour after a
+    deploy. Versioning the URL by content hash makes every change a new URL
+    that browsers fetch fresh, while unchanged assets stay cached.
+    """
+    p = ROOT / name
+    if not p.is_file():
+        return "0"
+    return hashlib.md5(p.read_bytes()).hexdigest()[:10]
+
+CSS_V = asset_version("styles.css")
+JS_V = asset_version("script.js")
 
 def slugify(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
@@ -239,13 +255,13 @@ def page(url, title, desc, body, crumbs=None, schema=None, index_type=None, keyw
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{BASE}/assets/images/hero.webp">
-<link rel="stylesheet" href="/styles.css">{schema_html}
+<link rel="stylesheet" href="/styles.css?v={CSS_V}">{schema_html}
 </head><body>
 {header()}
 {crumb_html}
 <main>{body}</main>
 {footer()}
-<script src="/script.js" defer></script>
+<script src="/script.js?v={JS_V}" defer></script>
 </body></html>"""
     out = ROOT / url.strip("/") / "index.html" if url != "/" else ROOT / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -327,6 +343,35 @@ def build_home():
          "A visa is permission to travel for a stated purpose; an eVisa is that permission issued "
          "electronically; an ETA/eTA is a travel authorisation, usually for visa-exempt "
          "travellers. See <a href=\"/visa-types/\">Visa Types</a> for formats and permits."),
+        ("What documents are generally needed for a visa application?",
+         "Requirements differ by country and route, but applications commonly ask for a valid "
+         "passport, a completed application form, photographs, evidence of the purpose of travel, "
+         "and supporting documents such as finances, employment or study records where relevant. "
+         "Always follow the exact document list on the official authority website for your route."),
+        ("What can I do if my visa application is refused?",
+         "Read the refusal notice carefully first, as it usually explains the reasons and whether "
+         "an appeal, administrative review or fresh application is available. Options and deadlines "
+         "vary by country, so check the official guidance in the notice before applying again, and "
+         "address the stated reasons with evidence rather than resubmitting the same application."),
+        ("What is the difference between visa validity and length of stay?",
+         "Validity is the period during which you may enter the country, while length of stay is "
+         "how long you may remain after each entry. A visa can be valid for entry over a long "
+         "period yet allow only a shorter stay each time, so check both on your visa and entry "
+         "stamp or official record."),
+        ("Should I apply early, and how early is too early?",
+         "Apply as early as the destination allows for your route, because appointment availability "
+         "and processing can vary. Some countries only accept applications within a set window "
+         "before travel, so confirm the earliest application date on the official source and avoid "
+         "booking non-refundable travel before a decision where possible."),
+        ("How do I check the official requirements for my nationality?",
+         "Start from the destination country page here, then confirm on the official immigration "
+         "authority website linked from it. Requirements depend on your nationality, residence, "
+         "purpose and travel history, so use the official eligibility checker or guidance for your "
+         "exact situation before applying."),
+        ("Does holding a visa guarantee entry to the country?",
+         "No. A visa generally allows you to travel to the border and request entry, but the final "
+         "decision is made by the border or immigration officer on arrival. Carry the documents "
+         "that support your purpose of travel and be ready to explain your plans honestly."),
     ]
     faq_html, faq_schema = faq_block(faqs, heading=False)
     body = f"""

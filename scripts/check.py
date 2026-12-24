@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """QA gate for WhyVisa.com: page count, unique titles, broken internal links,
 catalogue counts, and no fabricated fee/time patterns. Exit 1 on any failure."""
-import pathlib, re, sys
+import json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import data
@@ -99,6 +99,60 @@ for f in seo_fail[:20]:
     print("  SEO", f)
 if seo_fail:
     fail.append("seo/emoji checks failed")
+
+# 25 Dec upgrade gates: short URLs, combos, articles, redirects, assets, no email
+upgrade_fail=[]
+for p in html_files:
+    text=p.read_text(encoding="utf-8"); rel=p.relative_to(ROOT)
+    for old in re.findall(r'href="/visa-types/([a-z-]+)/', text):
+        if old not in [c[1] for c in data.CATEGORIES[:10]]:
+            upgrade_fail.append(f"old visa-types link {old}: {rel}")
+    for slug in re.findall(r'href="/countries/([a-z-]+)/', text):
+        if slug not in data.COUNTRY_CODES.values() and slug not in ("visas",):
+            upgrade_fail.append(f"old country link {slug}: {rel}")
+    if "info.thetahirabbas" in text or "mailto:" in text: upgrade_fail.append(f"public email: {rel}")
+    for src in re.findall(r'src="(/assets/[^"]+)"', text):
+        if not (ROOT/src.strip("/")).is_file(): upgrade_fail.append(f"missing asset {src}: {rel}")
+codes=list(data.COUNTRY_CODES.values())
+if len(codes)!=47 or len(set(codes))!=47: upgrade_fail.append("country codes not 47 unique")
+for code in codes:
+    if not (ROOT/"countries"/code/"index.html").is_file(): upgrade_fail.append(f"missing country page /countries/{code}/")
+for v in data.VISA_PAGES:
+    if not (ROOT/"visas"/v[0]/"index.html").is_file(): upgrade_fail.append(f"missing visa page {v[0]}")
+combos={(data.COUNTRY_CODES[c],vs) for c,routes in data.ROUTE_VISA_SLUGS.items() for vs in routes.values()}
+for code,vs in combos:
+    if not (ROOT/"countries"/code/"visas"/vs/"index.html").is_file(): upgrade_fail.append(f"missing combo /countries/{code}/visas/{vs}/")
+arts=[f for f in (ROOT/"content"/"articles").glob("*.md") if not f.name.startswith("_")]
+vc=json.loads((ROOT/"vercel.json").read_text()) if (ROOT/"vercel.json").is_file() else {}
+redirects=vc.get("redirects",[])
+for cat in data.CATEGORIES[:10]:
+    if not (ROOT/"visa-types"/cat[1]/"index.html").is_file(): upgrade_fail.append(f"missing explore {cat[1]}")
+for g in data.GUIDES:
+    import unicodedata as _u
+    gs=re.sub(r"[^a-z0-9]+","-",_u.normalize("NFKD",g).encode("ascii","ignore").decode().lower()).strip("-")
+    if not (ROOT/"guides"/gs/"index.html").is_file(): upgrade_fail.append(f"missing guide {gs}")
+
+# Content completeness: published articles must carry every essential field
+for f in sorted((ROOT/"content"/"articles").glob("*.md")):
+    if f.name.startswith("_"): continue
+    txt=f.read_text(encoding="utf-8")
+    if "status: published" not in txt: continue
+    for field in ("title:","slug:","image:","excerpt:","countries:","category:",
+                  "related_visa:","author:","published:","updated:","seo_title:",
+                  "meta_description:","focus_keyword:","alt:","sources:","tags:",
+                  "subcategory:","article_type:","guide_category:","parent_type:"):
+        if field not in txt: upgrade_fail.append(f"article {f.name} missing {field}")
+    if "## " not in txt: upgrade_fail.append(f"article {f.name} missing content headings")
+for hub in ("countries","visa-types","guides","articles","visa-news","immigration-updates","about","contact"):
+    if not (ROOT/hub/"index.html").is_file(): upgrade_fail.append(f"missing hub /{hub}/")
+for code in codes:
+    if not (ROOT/"countries"/code/"index.html").is_file(): upgrade_fail.append(f"missing canonical country {code}")
+    if not (ROOT/"countries"/code/"visas"/"index.html").is_file(): upgrade_fail.append(f"missing country visas index {code}")
+print(f"Upgrade: country codes {len(codes)} visa pages {len(data.VISA_PAGES)} combos {len(combos)} article files {len(arts)} redirects {len(redirects)} failures {len(upgrade_fail)}")
+for f in upgrade_fail[:20]: print("  UPGRADE",f)
+if upgrade_fail: fail.append("upgrade checks failed")
+for needle in ("/countries/uk/","/countries/usa/","/countries/uae/","/countries/pk/","/visas/tourist-visa/","/articles/","/visa-news/","/immigration-updates/"):
+    if needle not in sitemap: fail.append(f"sitemap missing {needle}")
 print(f"HTML files: {len(html_files)}  Unique titles: {len(titles)}")
 print(f"Countries: {countries}  Categories: {len(data.CATEGORIES)}  Entries: {entries}  "
       f"Formats: {len(data.FORMATS)}  Permits: {len(data.PERMITS)}  Named routes: {routes}")

@@ -245,3 +245,117 @@ MEGA_GROUPS = [
 
 POPULAR_COUNTRIES = ["United Kingdom","United States","Canada","Australia","Germany",
  "Saudi Arabia","United Arab Emirates","Japan"]
+
+
+# ---------- 25 Dec 2026 upgrade: centralized URL / relationship maps ----------
+# Short country URL codes: /<code>/ . Unique, predefined. uk/usa/uae are the
+# familiar forms; the rest follow ISO-style two-letter codes (lowercase).
+COUNTRY_CODES = {
+ "United States":"usa","Canada":"ca","Mexico":"mx",
+ "United Kingdom":"uk","Germany":"de","France":"fr","Italy":"it","Spain":"es",
+ "Portugal":"pt","Netherlands":"nl","Switzerland":"ch","Sweden":"se","Norway":"no",
+ "Denmark":"dk","Ireland":"ie","Poland":"pl","Greece":"gr","Austria":"at",
+ "Saudi Arabia":"sa","United Arab Emirates":"uae","Qatar":"qa","Oman":"om",
+ "Kuwait":"kw","Bahrain":"bh","Jordan":"jo","Turkey":"tr",
+ "Pakistan":"pk","India":"in","China":"cn","Japan":"jp","South Korea":"kr",
+ "Singapore":"sg","Malaysia":"my","Thailand":"th","Indonesia":"id",
+ "Philippines":"ph","Vietnam":"vn",
+ "Australia":"au","New Zealand":"nz","Fiji":"fj",
+ "South Africa":"za","Egypt":"eg","Morocco":"ma","Kenya":"ke","Nigeria":"ng",
+ "Ghana":"gh","Tanzania":"tz",
+}
+
+# Primary visa page slug per catalogue category (old slug -> /visas/<slug>/)
+CATEGORY_VISA_SLUGS = {
+ "travel-visitor":"tourist-visa","business-commercial":"business-visa",
+ "religious-pilgrimage":"religious-visa","employment-work":"work-visa",
+ "freelance-remote-work":"freelance-visa","student-education":"student-visa",
+ "family-relationship":"family-visa","medical":"medical-visa","transit":"transit-visa",
+ "investment-entrepreneurship":"investor-visa",
+ "permanent-residence-settlement":"permanent-residence-visa",
+ "diplomatic-government":"diplomatic-visa","media-arts-entertainment":"media-visa",
+ "research-academic":"research-visa","training-exchange":"training-visa",
+ "volunteer-humanitarian":"volunteer-visa","maritime-aviation":"maritime-visa",
+ "protection-exceptional":"protection-visa","retirement-long-stay":"retirement-visa",
+ "special-professional-household":"special-professional-visa",
+}
+
+# Dedicated visa pages: (slug, title, category old-slug, catalogue entry or "", blurb)
+# First 20 are the category pages; the rest are high-demand type pages drawn
+# from catalogue entries. Adding a row here creates the page automatically.
+VISA_PAGES = [
+ ("tourist-visa","Tourist Visa","travel-visitor","Tourist Visa","Holidays, sightseeing and short leisure stays."),
+ ("business-visa","Business Visa","business-commercial","Business Visa","Meetings, conferences, trade and commercial visits."),
+ ("religious-visa","Religious Visa","religious-pilgrimage","Religious Pilgrimage Visa","Pilgrimage, religious travel and religious work."),
+ ("work-visa","Work Visa","employment-work","General Work Visa","Jobs, skilled work and employer sponsorship."),
+ ("freelance-visa","Freelance Visa","freelance-remote-work","Freelancer Visa","Freelancers, remote workers and digital nomads."),
+ ("student-visa","Student Visa","student-education","Student Visa","School, college, university and exchange study."),
+ ("family-visa","Family Visa","family-relationship","Family Reunion Visa","Spouses, partners, children, parents and reunion."),
+ ("medical-visa","Medical Visa","medical","Medical Visa","Treatment, surgery and medical travel."),
+ ("transit-visa","Transit Visa","transit","Transit Visa","Passing through a country en route elsewhere."),
+ ("investor-visa","Investor Visa","investment-entrepreneurship","Investor Visa","Investors, founders, startups and business owners."),
+ ("permanent-residence-visa","Permanent Residence Visa","permanent-residence-settlement","Permanent Residency","Settlement and long-term residence pathways."),
+ ("diplomatic-visa","Diplomatic Visa","diplomatic-government","Diplomatic Visa","Diplomats, officials and government delegations."),
+ ("media-visa","Media Visa","media-arts-entertainment","Journalist Visa","Journalists, artists, performers and athletes."),
+ ("research-visa","Research Visa","research-academic","Researcher Visa","Researchers, scientists, professors and scholars."),
+ ("training-visa","Training Visa","training-exchange","Professional Training Visa","Training, apprenticeships and exchange programmes."),
+ ("volunteer-visa","Volunteer Visa","volunteer-humanitarian","Volunteer Visa","Volunteering, charity, NGO and aid work."),
+ ("maritime-visa","Maritime Visa","maritime-aviation","Seafarer Visa","Seafarers, ship crew, flight crew and offshore workers."),
+ ("protection-visa","Protection Visa","protection-exceptional","Humanitarian Protection","Refugee, asylum and humanitarian protection."),
+ ("retirement-visa","Retirement Visa","retirement-long-stay","Retirement Visa","Retirement, passive income and long stays."),
+ ("special-professional-visa","Special Professional Visa","special-professional-household","Special Talent Visa","Household staff, consultants and special talent."),
+ ("visit-visa","Visit Visa","travel-visitor","General Visitor Visa","General visits for tourism, family and friends."),
+ ("family-visit-visa","Family Visit Visa","travel-visitor","Family Visit Visa","Visiting family members abroad for a short stay."),
+ ("spouse-visa","Spouse Visa","family-relationship","Spouse Visa","Joining a spouse or partner abroad."),
+ ("umrah-visa","Umrah Visa","religious-pilgrimage","Umrah Visa","Umrah pilgrimage travel to Saudi Arabia."),
+ ("hajj-visa","Hajj Visa","religious-pilgrimage","Hajj Visa","Hajj pilgrimage travel to Saudi Arabia."),
+ ("digital-nomad-visa","Digital Nomad Visa","freelance-remote-work","Digital Nomad Visa","Living abroad while working remotely online."),
+ ("golden-visa","Golden Visa","investment-entrepreneurship","Golden Visa","Long-term residence linked to investment."),
+ ("skilled-worker-visa","Skilled Worker Visa","employment-work","Skilled Worker Visa","Skilled jobs with employer sponsorship."),
+]
+
+# Combo basis: named route -> visa page slug. A /<code>/<visa-slug>/ combo page
+# is generated ONLY where at least one catalogued named route maps to that
+# visa slug for that country. Routes absent here (e.g. Portugal D9, whose
+# purpose is not asserted in our catalogue) get a route page but no combo.
+ROUTE_VISA_SLUGS = {
+ "United States":{"H-1B":"work-visa","H-2A":"work-visa","H-2B":"work-visa","L-1":"work-visa",
+  "O-1":"work-visa","P-1":"work-visa","R-1":"religious-visa","F-1":"student-visa",
+  "M-1":"student-visa","J-1":"training-visa","E-1":"business-visa","E-2":"investor-visa"},
+ "United Kingdom":{"Skilled Worker":"skilled-worker-visa","Health and Care Worker":"work-visa",
+  "Global Talent":"work-visa","Innovator Founder":"investor-visa","Graduate":"work-visa",
+  "Youth Mobility":"work-visa","High Potential Individual":"work-visa"},
+ "Canada":{"Express Entry":"permanent-residence-visa","Provincial Nominee":"permanent-residence-visa",
+  "IEC":"work-visa","Start-up Visa":"investor-visa","Study Permit":"student-visa","PGWP":"work-visa"},
+ "Australia":{"Subclass 189":"permanent-residence-visa","Subclass 190":"permanent-residence-visa",
+  "Subclass 482":"work-visa","Subclass 485":"work-visa","Subclass 491":"permanent-residence-visa",
+  "Subclass 500":"student-visa","Subclass 600":"tourist-visa","Subclass 820":"spouse-visa"},
+ "New Zealand":{"Accredited Employer Work Visa":"work-visa","Working Holiday":"work-visa",
+  "Skilled Migrant Category":"permanent-residence-visa","Active Investor Plus":"investor-visa"},
+ "Germany":{"EU Blue Card":"skilled-worker-visa","Opportunity Card":"work-visa",
+  "Skilled Immigration":"work-visa","Student Residence":"student-visa"},
+ "United Arab Emirates":{"Employment Residence":"work-visa","Green Visa":"retirement-visa",
+  "Golden Visa":"golden-visa","Job Exploration Entry Permit":"work-visa"},
+ "Saudi Arabia":{"Work Visa":"work-visa","Family Visit":"family-visit-visa",
+  "Business Visit":"business-visa","Tourist eVisa":"tourist-visa","Umrah":"umrah-visa",
+  "Hajj":"hajj-visa"},
+ "Japan":{"Specified Skilled Worker":"skilled-worker-visa",
+  "Highly Skilled Professional":"skilled-worker-visa",
+  "Technical Intern Training":"training-visa","Student":"student-visa"},
+ "Singapore":{"Employment Pass":"work-visa","S Pass":"work-visa","Work Permit":"work-visa",
+  "EntrePass":"investor-visa","Student's Pass":"student-visa"},
+ "Portugal":{"D1":"work-visa","D2":"investor-visa","D3":"skilled-worker-visa",
+  "D4":"student-visa","D6":"family-visa","D7":"retirement-visa","D8":"digital-nomad-visa"},
+ "France":{"Talent Passport":"work-visa","Student":"student-visa","Visitor":"visit-visa",
+  "Seasonal Worker":"work-visa","Working Holiday":"work-visa"},
+}
+
+# Authors and tags registry (articles reference these by slug/name).
+AUTHORS = {"whyvisa-team":{"name":"WhyVisa Team",
+  "bio":"The WhyVisa.com editorial team. We organise visa categories, named routes and "
+        "official resources, and never publish fees, times or eligibility until verified "
+        "against the official immigration authority."}}
+TAGS = ["application process","requirements","documents","fees","processing times",
+ "interview","refusal","appeal","extension","renewal","status tracking","travel insurance",
+ "immigration","official sources","checklist"]
+LAST_REVIEWED = "25 December 2026"

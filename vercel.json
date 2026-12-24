@@ -2,6 +2,1638 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/visas/",
+      "destination": "/visa-types/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-states/",
+      "destination": "/countries/usa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/",
+      "destination": "/countries/usa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-states/h-1b/",
+      "destination": "/countries/usa/h-1b/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/h-1b/",
+      "destination": "/countries/usa/h-1b/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-states/h-2a/",
+      "destination": "/countries/usa/h-2a/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/h-2a/",
+      "destination": "/countries/usa/h-2a/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-states/h-2b/",
+      "destination": "/countries/usa/h-2b/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/h-2b/",
+      "destination": "/countries/usa/h-2b/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-states/l-1/",
+      "destination": "/countries/usa/l-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/l-1/",
+      "destination": "/countries/usa/l-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-states/o-1/",
+      "destination": "/countries/usa/o-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/o-1/",
+      "destination": "/countries/usa/o-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-states/p-1/",
+      "destination": "/countries/usa/p-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/p-1/",
+      "destination": "/countries/usa/p-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-states/r-1/",
+      "destination": "/countries/usa/r-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/r-1/",
+      "destination": "/countries/usa/r-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-states/f-1/",
+      "destination": "/countries/usa/f-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/f-1/",
+      "destination": "/countries/usa/f-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-states/m-1/",
+      "destination": "/countries/usa/m-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/m-1/",
+      "destination": "/countries/usa/m-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-states/j-1/",
+      "destination": "/countries/usa/j-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/j-1/",
+      "destination": "/countries/usa/j-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-states/e-1/",
+      "destination": "/countries/usa/e-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/e-1/",
+      "destination": "/countries/usa/e-1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-states/e-2/",
+      "destination": "/countries/usa/e-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/e-2/",
+      "destination": "/countries/usa/e-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/canada/",
+      "destination": "/countries/ca/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ca/",
+      "destination": "/countries/ca/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/canada/express-entry/",
+      "destination": "/countries/ca/express-entry/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ca/express-entry/",
+      "destination": "/countries/ca/express-entry/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/canada/provincial-nominee/",
+      "destination": "/countries/ca/provincial-nominee/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ca/provincial-nominee/",
+      "destination": "/countries/ca/provincial-nominee/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/canada/iec/",
+      "destination": "/countries/ca/iec/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ca/iec/",
+      "destination": "/countries/ca/iec/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/canada/start-up-visa/",
+      "destination": "/countries/ca/start-up-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ca/start-up-visa/",
+      "destination": "/countries/ca/start-up-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/canada/study-permit/",
+      "destination": "/countries/ca/study-permit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ca/study-permit/",
+      "destination": "/countries/ca/study-permit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/canada/pgwp/",
+      "destination": "/countries/ca/pgwp/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ca/pgwp/",
+      "destination": "/countries/ca/pgwp/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/mexico/",
+      "destination": "/countries/mx/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mx/",
+      "destination": "/countries/mx/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-kingdom/",
+      "destination": "/countries/uk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uk/",
+      "destination": "/countries/uk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-kingdom/skilled-worker/",
+      "destination": "/countries/uk/skilled-worker/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uk/skilled-worker/",
+      "destination": "/countries/uk/skilled-worker/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-kingdom/health-and-care-worker/",
+      "destination": "/countries/uk/health-and-care-worker/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uk/health-and-care-worker/",
+      "destination": "/countries/uk/health-and-care-worker/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-kingdom/global-talent/",
+      "destination": "/countries/uk/global-talent/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uk/global-talent/",
+      "destination": "/countries/uk/global-talent/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-kingdom/innovator-founder/",
+      "destination": "/countries/uk/innovator-founder/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uk/innovator-founder/",
+      "destination": "/countries/uk/innovator-founder/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-kingdom/graduate/",
+      "destination": "/countries/uk/graduate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uk/graduate/",
+      "destination": "/countries/uk/graduate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-kingdom/youth-mobility/",
+      "destination": "/countries/uk/youth-mobility/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uk/youth-mobility/",
+      "destination": "/countries/uk/youth-mobility/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-kingdom/high-potential-individual/",
+      "destination": "/countries/uk/high-potential-individual/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uk/high-potential-individual/",
+      "destination": "/countries/uk/high-potential-individual/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/germany/",
+      "destination": "/countries/de/",
+      "statusCode": 301
+    },
+    {
+      "source": "/de/",
+      "destination": "/countries/de/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/germany/eu-blue-card/",
+      "destination": "/countries/de/eu-blue-card/",
+      "statusCode": 301
+    },
+    {
+      "source": "/de/eu-blue-card/",
+      "destination": "/countries/de/eu-blue-card/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/germany/opportunity-card/",
+      "destination": "/countries/de/opportunity-card/",
+      "statusCode": 301
+    },
+    {
+      "source": "/de/opportunity-card/",
+      "destination": "/countries/de/opportunity-card/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/germany/skilled-immigration/",
+      "destination": "/countries/de/skilled-immigration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/de/skilled-immigration/",
+      "destination": "/countries/de/skilled-immigration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/germany/student-residence/",
+      "destination": "/countries/de/student-residence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/de/student-residence/",
+      "destination": "/countries/de/student-residence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/france/",
+      "destination": "/countries/fr/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/",
+      "destination": "/countries/fr/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/france/talent-passport/",
+      "destination": "/countries/fr/talent-passport/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/talent-passport/",
+      "destination": "/countries/fr/talent-passport/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/france/student/",
+      "destination": "/countries/fr/student/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/student/",
+      "destination": "/countries/fr/student/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/france/visitor/",
+      "destination": "/countries/fr/visitor/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/visitor/",
+      "destination": "/countries/fr/visitor/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/france/seasonal-worker/",
+      "destination": "/countries/fr/seasonal-worker/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/seasonal-worker/",
+      "destination": "/countries/fr/seasonal-worker/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/france/working-holiday/",
+      "destination": "/countries/fr/working-holiday/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/working-holiday/",
+      "destination": "/countries/fr/working-holiday/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/italy/",
+      "destination": "/countries/it/",
+      "statusCode": 301
+    },
+    {
+      "source": "/it/",
+      "destination": "/countries/it/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/spain/",
+      "destination": "/countries/es/",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/",
+      "destination": "/countries/es/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/portugal/",
+      "destination": "/countries/pt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/",
+      "destination": "/countries/pt/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/portugal/d1/",
+      "destination": "/countries/pt/d1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/d1/",
+      "destination": "/countries/pt/d1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/portugal/d2/",
+      "destination": "/countries/pt/d2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/d2/",
+      "destination": "/countries/pt/d2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/portugal/d3/",
+      "destination": "/countries/pt/d3/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/d3/",
+      "destination": "/countries/pt/d3/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/portugal/d4/",
+      "destination": "/countries/pt/d4/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/d4/",
+      "destination": "/countries/pt/d4/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/portugal/d6/",
+      "destination": "/countries/pt/d6/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/d6/",
+      "destination": "/countries/pt/d6/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/portugal/d7/",
+      "destination": "/countries/pt/d7/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/d7/",
+      "destination": "/countries/pt/d7/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/portugal/d8/",
+      "destination": "/countries/pt/d8/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/d8/",
+      "destination": "/countries/pt/d8/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/portugal/d9/",
+      "destination": "/countries/pt/d9/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/d9/",
+      "destination": "/countries/pt/d9/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/netherlands/",
+      "destination": "/countries/nl/",
+      "statusCode": 301
+    },
+    {
+      "source": "/nl/",
+      "destination": "/countries/nl/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/switzerland/",
+      "destination": "/countries/ch/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ch/",
+      "destination": "/countries/ch/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/sweden/",
+      "destination": "/countries/se/",
+      "statusCode": 301
+    },
+    {
+      "source": "/se/",
+      "destination": "/countries/se/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/norway/",
+      "destination": "/countries/no/",
+      "statusCode": 301
+    },
+    {
+      "source": "/no/",
+      "destination": "/countries/no/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/denmark/",
+      "destination": "/countries/dk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/dk/",
+      "destination": "/countries/dk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/ireland/",
+      "destination": "/countries/ie/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ie/",
+      "destination": "/countries/ie/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/poland/",
+      "destination": "/countries/pl/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pl/",
+      "destination": "/countries/pl/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/greece/",
+      "destination": "/countries/gr/",
+      "statusCode": 301
+    },
+    {
+      "source": "/gr/",
+      "destination": "/countries/gr/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/austria/",
+      "destination": "/countries/at/",
+      "statusCode": 301
+    },
+    {
+      "source": "/at/",
+      "destination": "/countries/at/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/saudi-arabia/",
+      "destination": "/countries/sa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sa/",
+      "destination": "/countries/sa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/saudi-arabia/work-visa/",
+      "destination": "/countries/sa/work-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sa/work-visa/",
+      "destination": "/countries/sa/work-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/saudi-arabia/family-visit/",
+      "destination": "/countries/sa/family-visit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sa/family-visit/",
+      "destination": "/countries/sa/family-visit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/saudi-arabia/business-visit/",
+      "destination": "/countries/sa/business-visit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sa/business-visit/",
+      "destination": "/countries/sa/business-visit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/saudi-arabia/tourist-evisa/",
+      "destination": "/countries/sa/tourist-evisa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sa/tourist-evisa/",
+      "destination": "/countries/sa/tourist-evisa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/saudi-arabia/umrah/",
+      "destination": "/countries/sa/umrah/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sa/umrah/",
+      "destination": "/countries/sa/umrah/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/saudi-arabia/hajj/",
+      "destination": "/countries/sa/hajj/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sa/hajj/",
+      "destination": "/countries/sa/hajj/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-arab-emirates/",
+      "destination": "/countries/uae/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uae/",
+      "destination": "/countries/uae/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-arab-emirates/employment-residence/",
+      "destination": "/countries/uae/employment-residence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uae/employment-residence/",
+      "destination": "/countries/uae/employment-residence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-arab-emirates/green-visa/",
+      "destination": "/countries/uae/green-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uae/green-visa/",
+      "destination": "/countries/uae/green-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-arab-emirates/golden-visa/",
+      "destination": "/countries/uae/golden-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uae/golden-visa/",
+      "destination": "/countries/uae/golden-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-arab-emirates/job-exploration-entry-permit/",
+      "destination": "/countries/uae/job-exploration-entry-permit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uae/job-exploration-entry-permit/",
+      "destination": "/countries/uae/job-exploration-entry-permit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/qatar/",
+      "destination": "/countries/qa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/qa/",
+      "destination": "/countries/qa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/oman/",
+      "destination": "/countries/om/",
+      "statusCode": 301
+    },
+    {
+      "source": "/om/",
+      "destination": "/countries/om/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/kuwait/",
+      "destination": "/countries/kw/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kw/",
+      "destination": "/countries/kw/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/bahrain/",
+      "destination": "/countries/bh/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bh/",
+      "destination": "/countries/bh/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/jordan/",
+      "destination": "/countries/jo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/jo/",
+      "destination": "/countries/jo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/turkey/",
+      "destination": "/countries/tr/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tr/",
+      "destination": "/countries/tr/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/pakistan/",
+      "destination": "/countries/pk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pk/",
+      "destination": "/countries/pk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/india/",
+      "destination": "/countries/in/",
+      "statusCode": 301
+    },
+    {
+      "source": "/in/",
+      "destination": "/countries/in/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/china/",
+      "destination": "/countries/cn/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cn/",
+      "destination": "/countries/cn/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/japan/",
+      "destination": "/countries/jp/",
+      "statusCode": 301
+    },
+    {
+      "source": "/jp/",
+      "destination": "/countries/jp/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/japan/specified-skilled-worker/",
+      "destination": "/countries/jp/specified-skilled-worker/",
+      "statusCode": 301
+    },
+    {
+      "source": "/jp/specified-skilled-worker/",
+      "destination": "/countries/jp/specified-skilled-worker/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/japan/highly-skilled-professional/",
+      "destination": "/countries/jp/highly-skilled-professional/",
+      "statusCode": 301
+    },
+    {
+      "source": "/jp/highly-skilled-professional/",
+      "destination": "/countries/jp/highly-skilled-professional/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/japan/technical-intern-training/",
+      "destination": "/countries/jp/technical-intern-training/",
+      "statusCode": 301
+    },
+    {
+      "source": "/jp/technical-intern-training/",
+      "destination": "/countries/jp/technical-intern-training/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/japan/student/",
+      "destination": "/countries/jp/student/",
+      "statusCode": 301
+    },
+    {
+      "source": "/jp/student/",
+      "destination": "/countries/jp/student/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/south-korea/",
+      "destination": "/countries/kr/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kr/",
+      "destination": "/countries/kr/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/singapore/",
+      "destination": "/countries/sg/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sg/",
+      "destination": "/countries/sg/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/singapore/employment-pass/",
+      "destination": "/countries/sg/employment-pass/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sg/employment-pass/",
+      "destination": "/countries/sg/employment-pass/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/singapore/s-pass/",
+      "destination": "/countries/sg/s-pass/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sg/s-pass/",
+      "destination": "/countries/sg/s-pass/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/singapore/work-permit/",
+      "destination": "/countries/sg/work-permit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sg/work-permit/",
+      "destination": "/countries/sg/work-permit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/singapore/entrepass/",
+      "destination": "/countries/sg/entrepass/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sg/entrepass/",
+      "destination": "/countries/sg/entrepass/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/singapore/student-s-pass/",
+      "destination": "/countries/sg/student-s-pass/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sg/student-s-pass/",
+      "destination": "/countries/sg/student-s-pass/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/malaysia/",
+      "destination": "/countries/my/",
+      "statusCode": 301
+    },
+    {
+      "source": "/my/",
+      "destination": "/countries/my/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/thailand/",
+      "destination": "/countries/th/",
+      "statusCode": 301
+    },
+    {
+      "source": "/th/",
+      "destination": "/countries/th/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/indonesia/",
+      "destination": "/countries/id/",
+      "statusCode": 301
+    },
+    {
+      "source": "/id/",
+      "destination": "/countries/id/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/philippines/",
+      "destination": "/countries/ph/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ph/",
+      "destination": "/countries/ph/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/vietnam/",
+      "destination": "/countries/vn/",
+      "statusCode": 301
+    },
+    {
+      "source": "/vn/",
+      "destination": "/countries/vn/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/australia/",
+      "destination": "/countries/au/",
+      "statusCode": 301
+    },
+    {
+      "source": "/au/",
+      "destination": "/countries/au/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/australia/subclass-189/",
+      "destination": "/countries/au/subclass-189/",
+      "statusCode": 301
+    },
+    {
+      "source": "/au/subclass-189/",
+      "destination": "/countries/au/subclass-189/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/australia/subclass-190/",
+      "destination": "/countries/au/subclass-190/",
+      "statusCode": 301
+    },
+    {
+      "source": "/au/subclass-190/",
+      "destination": "/countries/au/subclass-190/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/australia/subclass-482/",
+      "destination": "/countries/au/subclass-482/",
+      "statusCode": 301
+    },
+    {
+      "source": "/au/subclass-482/",
+      "destination": "/countries/au/subclass-482/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/australia/subclass-485/",
+      "destination": "/countries/au/subclass-485/",
+      "statusCode": 301
+    },
+    {
+      "source": "/au/subclass-485/",
+      "destination": "/countries/au/subclass-485/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/australia/subclass-491/",
+      "destination": "/countries/au/subclass-491/",
+      "statusCode": 301
+    },
+    {
+      "source": "/au/subclass-491/",
+      "destination": "/countries/au/subclass-491/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/australia/subclass-500/",
+      "destination": "/countries/au/subclass-500/",
+      "statusCode": 301
+    },
+    {
+      "source": "/au/subclass-500/",
+      "destination": "/countries/au/subclass-500/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/australia/subclass-600/",
+      "destination": "/countries/au/subclass-600/",
+      "statusCode": 301
+    },
+    {
+      "source": "/au/subclass-600/",
+      "destination": "/countries/au/subclass-600/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/australia/subclass-820/",
+      "destination": "/countries/au/subclass-820/",
+      "statusCode": 301
+    },
+    {
+      "source": "/au/subclass-820/",
+      "destination": "/countries/au/subclass-820/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/new-zealand/",
+      "destination": "/countries/nz/",
+      "statusCode": 301
+    },
+    {
+      "source": "/nz/",
+      "destination": "/countries/nz/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/new-zealand/accredited-employer-work-visa/",
+      "destination": "/countries/nz/accredited-employer-work-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/nz/accredited-employer-work-visa/",
+      "destination": "/countries/nz/accredited-employer-work-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/new-zealand/working-holiday/",
+      "destination": "/countries/nz/working-holiday/",
+      "statusCode": 301
+    },
+    {
+      "source": "/nz/working-holiday/",
+      "destination": "/countries/nz/working-holiday/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/new-zealand/skilled-migrant-category/",
+      "destination": "/countries/nz/skilled-migrant-category/",
+      "statusCode": 301
+    },
+    {
+      "source": "/nz/skilled-migrant-category/",
+      "destination": "/countries/nz/skilled-migrant-category/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/new-zealand/active-investor-plus/",
+      "destination": "/countries/nz/active-investor-plus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/nz/active-investor-plus/",
+      "destination": "/countries/nz/active-investor-plus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/fiji/",
+      "destination": "/countries/fj/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fj/",
+      "destination": "/countries/fj/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/south-africa/",
+      "destination": "/countries/za/",
+      "statusCode": 301
+    },
+    {
+      "source": "/za/",
+      "destination": "/countries/za/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/egypt/",
+      "destination": "/countries/eg/",
+      "statusCode": 301
+    },
+    {
+      "source": "/eg/",
+      "destination": "/countries/eg/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/morocco/",
+      "destination": "/countries/ma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ma/",
+      "destination": "/countries/ma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/kenya/",
+      "destination": "/countries/ke/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ke/",
+      "destination": "/countries/ke/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/nigeria/",
+      "destination": "/countries/ng/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ng/",
+      "destination": "/countries/ng/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/ghana/",
+      "destination": "/countries/gh/",
+      "statusCode": 301
+    },
+    {
+      "source": "/gh/",
+      "destination": "/countries/gh/",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/tanzania/",
+      "destination": "/countries/tz/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tz/",
+      "destination": "/countries/tz/",
+      "statusCode": 301
+    },
+    {
+      "source": "/au/permanent-residence-visa/",
+      "destination": "/countries/au/visas/permanent-residence-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/au/spouse-visa/",
+      "destination": "/countries/au/visas/spouse-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/au/student-visa/",
+      "destination": "/countries/au/visas/student-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/au/tourist-visa/",
+      "destination": "/countries/au/visas/tourist-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/au/work-visa/",
+      "destination": "/countries/au/visas/work-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ca/investor-visa/",
+      "destination": "/countries/ca/visas/investor-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ca/permanent-residence-visa/",
+      "destination": "/countries/ca/visas/permanent-residence-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ca/student-visa/",
+      "destination": "/countries/ca/visas/student-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ca/work-visa/",
+      "destination": "/countries/ca/visas/work-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/de/skilled-worker-visa/",
+      "destination": "/countries/de/visas/skilled-worker-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/de/student-visa/",
+      "destination": "/countries/de/visas/student-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/de/work-visa/",
+      "destination": "/countries/de/visas/work-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/student-visa/",
+      "destination": "/countries/fr/visas/student-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/visit-visa/",
+      "destination": "/countries/fr/visas/visit-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/work-visa/",
+      "destination": "/countries/fr/visas/work-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/jp/skilled-worker-visa/",
+      "destination": "/countries/jp/visas/skilled-worker-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/jp/student-visa/",
+      "destination": "/countries/jp/visas/student-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/jp/training-visa/",
+      "destination": "/countries/jp/visas/training-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/nz/investor-visa/",
+      "destination": "/countries/nz/visas/investor-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/nz/permanent-residence-visa/",
+      "destination": "/countries/nz/visas/permanent-residence-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/nz/work-visa/",
+      "destination": "/countries/nz/visas/work-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/digital-nomad-visa/",
+      "destination": "/countries/pt/visas/digital-nomad-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/family-visa/",
+      "destination": "/countries/pt/visas/family-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/investor-visa/",
+      "destination": "/countries/pt/visas/investor-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/retirement-visa/",
+      "destination": "/countries/pt/visas/retirement-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/skilled-worker-visa/",
+      "destination": "/countries/pt/visas/skilled-worker-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/student-visa/",
+      "destination": "/countries/pt/visas/student-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/work-visa/",
+      "destination": "/countries/pt/visas/work-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sa/business-visa/",
+      "destination": "/countries/sa/visas/business-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sa/family-visit-visa/",
+      "destination": "/countries/sa/visas/family-visit-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sa/hajj-visa/",
+      "destination": "/countries/sa/visas/hajj-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sa/tourist-visa/",
+      "destination": "/countries/sa/visas/tourist-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sa/umrah-visa/",
+      "destination": "/countries/sa/visas/umrah-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sa/work-visa/",
+      "destination": "/countries/sa/visas/work-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sg/investor-visa/",
+      "destination": "/countries/sg/visas/investor-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sg/student-visa/",
+      "destination": "/countries/sg/visas/student-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sg/work-visa/",
+      "destination": "/countries/sg/visas/work-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uae/golden-visa/",
+      "destination": "/countries/uae/visas/golden-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uae/retirement-visa/",
+      "destination": "/countries/uae/visas/retirement-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uae/work-visa/",
+      "destination": "/countries/uae/visas/work-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uk/investor-visa/",
+      "destination": "/countries/uk/visas/investor-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uk/skilled-worker-visa/",
+      "destination": "/countries/uk/visas/skilled-worker-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uk/work-visa/",
+      "destination": "/countries/uk/visas/work-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/business-visa/",
+      "destination": "/countries/usa/visas/business-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/investor-visa/",
+      "destination": "/countries/usa/visas/investor-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/religious-visa/",
+      "destination": "/countries/usa/visas/religious-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/student-visa/",
+      "destination": "/countries/usa/visas/student-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/training-visa/",
+      "destination": "/countries/usa/visas/training-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/work-visa/",
+      "destination": "/countries/usa/visas/work-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/visa-types/permanent-residence-settlement/",
+      "destination": "/visas/permanent-residence-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/visa-types/diplomatic-government/",
+      "destination": "/visas/diplomatic-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/visa-types/media-arts-entertainment/",
+      "destination": "/visas/media-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/visa-types/research-academic/",
+      "destination": "/visas/research-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/visa-types/training-exchange/",
+      "destination": "/visas/training-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/visa-types/volunteer-humanitarian/",
+      "destination": "/visas/volunteer-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/visa-types/maritime-aviation/",
+      "destination": "/visas/maritime-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/visa-types/protection-exceptional/",
+      "destination": "/visas/protection-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/visa-types/retirement-long-stay/",
+      "destination": "/visas/retirement-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/visa-types/special-professional-household/",
+      "destination": "/visas/special-professional-visa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/australia-permanent-residence-immigration-guide/",
+      "destination": "/guides/immigration-guide/australia-permanent-residence-immigration-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/au/permanent-residence-visa/australia-permanent-residence-immigration-guide/",
+      "destination": "/guides/immigration-guide/australia-permanent-residence-immigration-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/australia-tourist-visa-documents/",
+      "destination": "/guides/required-documents/australia-tourist-visa-documents/",
+      "statusCode": 301
+    },
+    {
+      "source": "/au/tourist-visa/australia-tourist-visa-documents/",
+      "destination": "/guides/required-documents/australia-tourist-visa-documents/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/canada-permanent-residence-appeal-review/",
+      "destination": "/guides/visa-appeal-process/canada-permanent-residence-appeal-review/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ca/permanent-residence-visa/canada-permanent-residence-appeal-review/",
+      "destination": "/guides/visa-appeal-process/canada-permanent-residence-appeal-review/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/canada-student-visa-requirements/",
+      "destination": "/guides/visa-requirements/canada-student-visa-requirements/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ca/student-visa/canada-student-visa-requirements/",
+      "destination": "/guides/visa-requirements/canada-student-visa-requirements/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/france-visit-visa-travel-insurance/",
+      "destination": "/guides/travel-insurance-guide/france-visit-visa-travel-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/visit-visa/france-visit-visa-travel-insurance/",
+      "destination": "/guides/travel-insurance-guide/france-visit-visa-travel-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/germany-work-visa-processing-times/",
+      "destination": "/guides/visa-processing-times/germany-work-visa-processing-times/",
+      "statusCode": 301
+    },
+    {
+      "source": "/de/work-visa/germany-work-visa-processing-times/",
+      "destination": "/guides/visa-processing-times/germany-work-visa-processing-times/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/new-zealand-work-visa-status-tracking/",
+      "destination": "/guides/visa-status-tracking/new-zealand-work-visa-status-tracking/",
+      "statusCode": 301
+    },
+    {
+      "source": "/nz/work-visa/new-zealand-work-visa-status-tracking/",
+      "destination": "/guides/visa-status-tracking/new-zealand-work-visa-status-tracking/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/singapore-work-visa-renewal/",
+      "destination": "/guides/visa-renewal/singapore-work-visa-renewal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sg/work-visa/singapore-work-visa-renewal/",
+      "destination": "/guides/visa-renewal/singapore-work-visa-renewal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/uae-work-visa-extension-renewal/",
+      "destination": "/guides/visa-extension/uae-work-visa-extension-renewal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uae/work-visa/uae-work-visa-extension-renewal/",
+      "destination": "/guides/visa-extension/uae-work-visa-extension-renewal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/uk-skilled-worker-visa-application-process/",
+      "destination": "/guides/visa-application-process/uk-skilled-worker-visa-application-process/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uk/skilled-worker-visa/uk-skilled-worker-visa-application-process/",
+      "destination": "/guides/visa-application-process/uk-skilled-worker-visa-application-process/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/uk-work-visa-rejection-reasons/",
+      "destination": "/guides/visa-rejection-reasons/uk-work-visa-rejection-reasons/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uk/work-visa/uk-work-visa-rejection-reasons/",
+      "destination": "/guides/visa-rejection-reasons/uk-work-visa-rejection-reasons/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/usa-student-visa-fees-official-check/",
+      "destination": "/guides/visa-fees/usa-student-visa-fees-official-check/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/student-visa/usa-student-visa-fees-official-check/",
+      "destination": "/guides/visa-fees/usa-student-visa-fees-official-check/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/usa-work-visa-interview-preparation/",
+      "destination": "/guides/visa-interview-preparation/usa-work-visa-interview-preparation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/work-visa/usa-work-visa-interview-preparation/",
+      "destination": "/guides/visa-interview-preparation/usa-work-visa-interview-preparation/",
+      "statusCode": 301
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

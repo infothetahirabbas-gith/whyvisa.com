@@ -9,14 +9,15 @@ Accuracy rules enforced here: no invented fees, processing times or eligibility
 rules; a route is only named for a country when data.NAMED_ROUTES lists it;
 official links only from data.OFFICIAL_LINKS.
 """
-import hashlib, html, json, pathlib, re, shutil, sys, unicodedata
+import datetime, hashlib, html, json, pathlib, re, shutil, sys, unicodedata
 import data
 
 ROOT = pathlib.Path(__file__).resolve().parent
 BASE = "https://whyvisa.com"
-GENERATED_DIRS = ["countries", "visa-types", "guides", "immigration", "resources",
-                  "about", "contact", "editorial-policy", "privacy-policy", "terms",
-                  "disclaimer", "corrections", "search"]
+GENERATED_DIRS = ["countries", "visa-types", "visas", "articles", "guides",
+                  "immigration", "resources", "visa-news", "immigration-updates",
+                  "about", "contact", "editorial-policy",
+                  "privacy-policy", "terms", "disclaimer", "corrections", "search"]
 pages = []          # (url_path, title)
 search_index = []
 
@@ -43,12 +44,134 @@ def slugify(s):
 def flag(iso):
     return ""  # no emojis/flags (owner order 2026-12-24); ISO code shown on cards
 
-COUNTRIES = []  # dicts: name, iso, region, slug
+COUNTRIES = []  # dicts: name, iso, region, slug (legacy), code (short URL), url
 for region, items in data.REGIONS:
     for name, iso in items:
-        COUNTRIES.append({"name": name, "iso": iso, "region": region, "slug": slugify(name)})
+        code = data.COUNTRY_CODES[name]
+        COUNTRIES.append({"name": name, "iso": iso, "region": region,
+                          "slug": slugify(name), "code": code,
+                          "url": f"/countries/{code}/"})
 BY_NAME = {c["name"]: c for c in COUNTRIES}
+BY_CODE = {c["code"]: c for c in COUNTRIES}
 CAT = {c[1]: c for c in data.CATEGORIES}
+VISA_BY_SLUG = {v[0]: v for v in data.VISA_PAGES}
+EXPLORE_SLUGS = [c[1] for c in data.CATEGORIES[:10]]  # A-J keep /visa-types/<slug>/
+# Combo pages: only where a catalogued named route maps to the visa slug.
+COMBOS = {}  # (code, visa_slug) -> {"country": c, "visa": v, "routes": [...]}
+for _cname, _routes in data.ROUTE_VISA_SLUGS.items():
+    for _route, _vslug in _routes.items():
+        _c = BY_NAME[_cname]
+        COMBOS.setdefault((_c["code"], _vslug),
+                          {"country": _c, "visa": VISA_BY_SLUG[_vslug], "routes": []}
+                          )["routes"].append(_route)
+
+def country_url(name): return BY_NAME[name]["url"]
+def visa_url(vslug): return f"/visas/{vslug}/"
+def combo_url(code, vslug): return f"/countries/{code}/visas/{vslug}/"
+
+# ---------- article publishing system (content/articles/*.md) ----------
+def _parse_frontmatter(text):
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+    if not m: return {}, text
+    meta = {}
+    for line in m.group(1).splitlines():
+        if ":" not in line: continue
+        k, v = line.split(":", 1); k, v = k.strip(), v.strip()
+        if v.startswith("[") and v.endswith("]"):
+            meta[k] = [x.strip() for x in v[1:-1].split(",") if x.strip()]
+        else:
+            meta[k] = v
+    return meta, m.group(2)
+
+def load_articles():
+    """Published articles only: draft excluded, scheduled (future date)
+    excluded until a build runs on or after the published date."""
+    today = datetime.date.today()
+    arts = []
+    adir = ROOT / "content" / "articles"
+    for f in sorted(adir.glob("*.md")) if adir.is_dir() else []:
+        if f.name.startswith("_"): continue
+        meta, body_md = _parse_frontmatter(f.read_text(encoding="utf-8"))
+        if meta.get("status", "draft") != "published": continue
+        try:
+            pub = datetime.date.fromisoformat(meta.get("published", ""))
+        except ValueError:
+            continue
+        if pub > today: continue  # scheduled
+        codes = meta.get("countries", [])
+        if isinstance(codes, str): codes = [codes]
+        codes = [c for c in codes if c and c != "global"]
+        # Global articles: countries empty or [global], or scope: global.
+        # URL /articles/<slug>/; shown on category, latest and archives,
+        # not on a single country or combo page.
+        meta["global"] = (not codes) or meta.get("scope") == "global"
+        meta["countries"] = [] if meta["global"] else codes
+        meta["body_md"] = body_md
+        # ONE canonical by primary parent (hub and spoke architecture):
+        # news -> /visa-news/<slug>/, category-led ->
+        # /visa-types/<category>/articles/<slug>/, country-led ->
+        # /countries/<code>/articles/<slug>/, guide-led (default for seeded
+        # guide articles) -> /guides/<guide>/<slug>/.
+        parent = meta.get("parent_type", "")
+        if meta.get("article_type") in ("News", "Update") or parent == "news":
+            meta["url"] = f"/visa-news/{meta['slug']}/"
+        elif parent == "category":
+            old = {v: k for k, v in data.CATEGORY_VISA_SLUGS.items()}.get(
+                meta.get("category", ""), "travel-visitor")
+            meta["url"] = f"/visa-types/{old}/articles/{meta['slug']}/"
+        elif parent == "country" and codes:
+            meta["url"] = f"/countries/{codes[0]}/articles/{meta['slug']}/"
+        elif meta.get("guide_category"):
+            meta["url"] = f"/guides/{meta['guide_category']}/{meta['slug']}/"
+        else:
+            meta["url"] = f"/articles/{meta['slug']}/"
+        meta["words"] = len(re.findall(r"\S+", body_md))
+        arts.append(meta)
+    arts.sort(key=lambda a: a.get("published", ""), reverse=True)
+    return arts
+
+ARTICLES = load_articles()
+GUIDE_ARTICLE_URL = {slugify(a["guide"]): a["url"] for a in ARTICLES if a.get("guide")}
+
+def rewrite_urls(doc):
+    """Central internal-link migration to the 25 Dec URL structure, so every
+    template (header, footer, cards, prose) emits short country URLs,
+    /visas/<slug>/ category URLs and article URLs for converted guides."""
+    for c in COUNTRIES:  # legacy long slug -> canonical short code hub
+        doc = re.sub(rf"/countries/{c['slug']}/([a-z0-9-]+)/",
+                     rf"/countries/{c['code']}/\1/", doc)
+        doc = doc.replace(f"/countries/{c['slug']}/", f"/countries/{c['code']}/")
+    for (code, vslug) in COMBOS:  # combo canonical
+        doc = doc.replace(f'href="/{code}/{vslug}/"',
+                          f'href="/countries/{code}/visas/{vslug}/"')
+    for c in COUNTRIES:  # short style -> canonical country hub / route
+        doc = re.sub(rf'href="/{c["code"]}/([a-z0-9-]+)/"',
+                     rf'href="/countries/{c["code"]}/\1/"', doc)
+        doc = doc.replace(f'href="/{c["code"]}/"', f'href="/countries/{c["code"]}/"')
+    for old, new in data.CATEGORY_VISA_SLUGS.items():
+        if old in EXPLORE_SLUGS: continue  # 10 Explore categories keep URLs
+        doc = doc.replace(f"/visa-types/{old}/", f"/visas/{new}/")
+    doc = doc.replace('"/visa-types/"', '"/visas/"').replace("(/visa-types/)", "(/visas/)")
+    doc = doc.replace('href="/visa-types/#', 'href="/visas/#')
+    doc = doc.replace('href="/visas/"', 'href="/visa-types/"')
+    return doc  # guide URLs unchanged (dynamic guide listings)
+
+def official_link_html(name):
+    official = data.OFFICIAL_LINKS.get(name)
+    if official:
+        return (f'<a href="{official[1]}" rel="noopener" target="_blank">'
+                f'{html.escape(official[0])} ↗</a>')
+    return f"{html.escape(name)}'s official immigration authority (no verified URL published)"
+
+def fees_times_html(name):
+    return (f'<div class="note"><p><strong>Fees and processing times: check the official '
+            f'authority.</strong> WhyVisa.com does not publish an amount or timeline for '
+            f'{html.escape(name)} until it has been verified against the official immigration '
+            f'authority. Official source: {official_link_html(name)}. '
+            f'Last reviewed by WhyVisa: {data.LAST_REVIEWED}. '
+            f'Fee amount and processing time: not published here until officially verified, '
+            f'confirm the current figure before applying or paying anyone.</p></div>')
+
 
 def esc(s): return html.escape(str(s), quote=True)
 
@@ -149,7 +272,7 @@ def header():
 <a class="btn primary header-cta" href="/visa-types/">Explore Visa Options</a>
 </div>
 <div class="header-search" id="headerSearch"><form action="/search/" method="get" role="search">
-<input type="search" name="q" placeholder="Search countries, visa types, guides…" aria-label="Search WhyVisa.com">
+<input type="search" name="q" id="headerSearchInput" placeholder="Search countries, visa types, guides…" aria-label="Search WhyVisa.com" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchSuggest"><button class="btn" type="button" id="searchClear" aria-label="Clear search">Clear</button><div id="searchSuggest" class="search-suggest" role="listbox" hidden></div>
 <button class="btn primary" type="submit">Search</button></form></div>
 </header>
 <div class="scrim" id="scrim"></div>
@@ -191,13 +314,20 @@ def footer():
   ("Terms &amp; Conditions", "/terms/"), ("Disclaimer", "/disclaimer/"),
   ("Corrections Policy", "/corrections/")])}
 </div>
+<div class="newsletter"><h4>Visa Updates Newsletter</h4>
+<p>Prepare a newsletter signup enquiry. This website does not send or store
+subscriptions directly and does not publish a direct email address.</p>
+<form id="newsletterForm"><label for="nlEmail">Your email</label>
+<input id="nlEmail" type="email" autocomplete="email" placeholder="you@example.com">
+<button class="btn gold" type="submit">Prepare Signup</button>
+<p class="form-note" id="nlNote" role="status"></p></form></div>
 <div class="bottom-bar"><span>© <span id="year"></span> WhyVisa.com: Visa guidance, simplified. General information only, not legal advice.</span>
 <span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms &amp; Conditions</a> · <a href="/disclaimer/">Disclaimer</a></span></div>
 </div></footer>
 <button id="toTop" aria-label="Back to top">↑</button>"""
 
 def page(url, title, desc, body, crumbs=None, schema=None, index_type=None, keywords="",
-         noindex=False):
+         noindex=False, og_type="website", og_image="/assets/images/hero.webp"):
     """url like /countries/canada/ ; writes <url>index.html"""
     canonical = BASE + url
     # On-page SEO: keep titles/descriptions in sensible SERP lengths, unique per page.
@@ -250,11 +380,11 @@ def page(url, title, desc, body, crumbs=None, schema=None, index_type=None, keyw
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:site_name" content="WhyVisa.com">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="{canonical}"><meta property="og:type" content="website">
-<meta property="og:image" content="{BASE}/assets/images/hero.webp">
+<meta property="og:url" content="{canonical}"><meta property="og:type" content="{og_type}">
+<meta property="og:image" content="{BASE}{og_image}">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{BASE}/assets/images/hero.webp">
+<meta name="twitter:image" content="{BASE}{og_image}">
 <link rel="stylesheet" href="/styles.css?v={CSS_V}">{schema_html}
 </head><body>
 {header()}
@@ -263,6 +393,7 @@ def page(url, title, desc, body, crumbs=None, schema=None, index_type=None, keyw
 {footer()}
 <script src="/script.js?v={JS_V}" defer></script>
 </body></html>"""
+    doc = rewrite_urls(doc)
     out = ROOT / url.strip("/") / "index.html" if url != "/" else ROOT / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc, encoding="utf-8")
@@ -289,13 +420,76 @@ VERIFY = ("Fees, processing times and eligibility change and differ by nationali
           "verified against the official immigration authority, always confirm the current "
           "amount and timeline on the official source before applying or paying anyone.")
 
+# ---------- article cards / sections ----------
+def article_card(a):
+    place = "Global" if a.get("global") else BY_CODE[a["countries"][0]]["name"]
+    code = "global" if a.get("global") else a["countries"][0]
+    return (f'<article class="card article-card" data-country="{code}" '
+            f'data-category="{esc(a.get("category",""))}" data-visa="{esc(a.get("related_visa",""))}" '
+            f'data-topic="{esc((a.get("tags") or [""])[0] if isinstance(a.get("tags"), list) else a.get("tags",""))}" '
+            f'data-date="{esc(a.get("published",""))}" data-title="{esc(a["title"].lower())}">'
+            f'<img class="card-img article-thumb" src="{esc(a["image"])}" width="720" height="450" '
+            f'alt="{esc(a.get("alt", a["title"]))}" loading="lazy" decoding="async">'
+            f'<p class="article-meta">{esc(place)} · {esc(a.get("published",""))}</p>'
+            f'<h3>{esc(a["title"])}</h3><p>{esc(a.get("excerpt",""))}</p>'
+            f'<a class="more" href="{a["url"]}">Read More →</a></article>')
+
+def articles_for(country_code=None, visa_slug=None, category=None, exclude=None, limit=8):
+    out = []
+    for a in ARTICLES:
+        if exclude and a["slug"] == exclude: continue
+        if country_code and country_code not in a["countries"]: continue
+        if visa_slug and a.get("related_visa") != visa_slug and a.get("category") != visa_slug: continue
+        if category and a.get("category") != category and a.get("related_visa") != category: continue
+        out.append(a)
+    return out[:limit]
+
+def article_section(title, arts, view_all):
+    if not arts: return ""  # hide empty sections
+    cards = "".join(article_card(a) for a in arts)
+    return (f'<h2>{esc(title)}</h2><div class="article-grid">{cards}</div>'
+            f'<p><a class="btn" href="{view_all}">View All Articles</a></p>')
+
+def md_to_html(md):
+    """Small Markdown subset: ##/### headings (with ids), lists, paragraphs,
+    **bold**, [text](url). Returns (html, [(level, text, id)])."""
+    out, toc, para, items = [], [], [], []
+    def inline(t):
+        t = esc(t)
+        t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
+        return re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    def flush():
+        if para: out.append(f"<p>{inline(' '.join(para))}</p>"); para.clear()
+        if items:
+            out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>")
+            items.clear()
+    for line in md.splitlines():
+        line = line.rstrip()
+        m = re.match(r"^(#{2,3})\s+(.*)$", line)
+        if m:
+            flush(); level, text = len(m.group(1)), m.group(2).strip()
+            hid = slugify(text); toc.append((level, text, hid))
+            out.append(f'<h{level} id="{hid}">{inline(text)}</h{level}>')
+        elif line.startswith("- "):
+            if para: flush()
+            items.append(line[2:])
+        elif line.strip():
+            if items: flush()
+            para.append(line.strip())
+        else:
+            flush()
+    flush()
+    return "\n".join(out), toc
+
 # ---------- homepage ----------
 def build_home():
     total_entries = sum(len(c[5]) for c in data.CATEGORIES)
-    nat_opts = "".join(f'<option value="{c["slug"]}">{esc(c["name"])}</option>'
+    nat_opts = "".join(f'<option value="{c["code"]}">{esc(c["name"])}</option>'
                        for c in COUNTRIES)
-    purpose_opts = "".join(f'<option value="{c[1]}">{esc(c[2])}</option>'
-                           for c in data.CATEGORIES)
+    purpose_opts = "".join(
+        f'<option value="{data.CATEGORY_VISA_SLUGS[c[1]]}">{esc(c[2])}</option>'
+        for c in data.CATEGORIES)
+    combo_keys = ",".join(f"{code}:{v}" for code, v in sorted(COMBOS))
     popular = "".join(
         f'<article class="card"><img class="card-img" src="{country_img(BY_NAME[n]["slug"])}" '
         f'width="720" height="450" alt="{esc(n)} landmark and cityscape" loading="lazy" decoding="async">'
@@ -385,7 +579,7 @@ def build_home():
 <p class="lead">Explore visa requirements, eligibility criteria, application processes, fees and
 immigration information for countries worldwide, organised by destination and purpose, with
 official government references.</p>
-<div class="search-card"><form id="heroSearch">
+<div class="search-card"><form id="heroSearch" data-combos="{combo_keys}">
 <div class="search-grid">
 <div><label for="nationality">Select Your Nationality</label>
 <select id="nationality"><option value="">Any nationality</option>{nat_opts}<option value="other">Other</option></select></div>
@@ -462,6 +656,28 @@ last-verified date shown. Until an update is verified, use the official links on
 <article class="card"><h3>Comprehensive Visa Guides</h3><p>{total_entries} purpose entries across {len(data.CATEGORIES)} categories, plus formats and permits.</p></article>
 </div></div></section>
 
+<section class="section"><div class="wrap">
+<p class="eyebrow">Latest articles</p>
+{article_section("Latest Visa Articles", ARTICLES[:8], "/articles/")}
+</div></section>
+
+<section class="section alt"><div class="wrap">
+<p class="eyebrow">Editors picks</p>
+{article_section("Featured Articles", [a for a in ARTICLES if str(a.get("featured")).lower() == "true"][:4], "/articles/")}
+<h2>Country Guides and Resources</h2>
+<div class="link-grid"><a href="/resources/country-guides/">Country Guides</a>
+<a href="/resources/document-checklists/">Document Checklists</a>
+<a href="/resources/visa-comparison/">Visa Comparison</a>
+<a href="/resources/visa-glossary/">Visa Glossary</a>
+<a href="/visa-news/">Visa News</a>
+<a href="/immigration-updates/">Immigration Updates</a></div>
+<div class="cta-band"><h2>Visa Updates, Verified First</h2>
+<p>News and immigration updates appear only after checking official authorities.
+No invented announcements, ever.</p>
+<a class="btn gold" href="/visa-news/">Visa News</a>
+<a class="btn" href="/articles/">Latest Articles</a></div>
+</div></section>
+
 <section class="section alt"><div class="wrap">
 <p class="eyebrow">Questions and contact</p><h2>Frequently Asked Questions</h2>
 <div class="faq-contact-grid">
@@ -509,6 +725,43 @@ email address. Copy your enquiry and paste it into your preferred channel to rea
          "Worldwide visa information: country-specific requirements, eligibility, application "
          "processes and official government resources for 47 countries and 20 visa categories.",
          body, schema=schema, index_type="Homepage", keywords="visa countries categories")
+
+def country_purpose_html(c):
+    """Tourist/student/work/business/family/immigration sections per country.
+    Links to the combo page only where catalogued routes support it;
+    otherwise to the visa category page with an official-check note."""
+    name, code = c["name"], c["code"]
+    purposes = [("Tourist and visitor", "tourist-visa",
+                 "Holidays, sightseeing and short visits."),
+                ("Student and education", "student-visa",
+                 "School, college, university and exchange study."),
+                ("Work and employment", "work-visa",
+                 "Jobs, skilled work and employer sponsorship."),
+                ("Business and investment", "business-visa",
+                 "Meetings, trade, founders and investors."),
+                ("Family and relationships", "family-visa",
+                 "Spouses, partners, children, parents and reunion."),
+                ("Immigration and settlement", "permanent-residence-visa",
+                 "Long-term residence and settlement pathways.")]
+    cards = ""
+    for label, vslug, blurb in purposes:
+        combo = COMBOS.get((code, vslug))
+        if combo:
+            routes = ", ".join(combo["routes"])
+            cards += (f'<article class="card"><h3>{esc(name)} {esc(label)}</h3>'
+                      f'<p>{esc(blurb)} Catalogued named routes: {esc(routes)}.</p>'
+                      f'<a class="more" href="/{code}/{vslug}/">Explore →</a></article>')
+        else:
+            cards += (f'<article class="card"><h3>{esc(name)} {esc(label)}</h3>'
+                      f'<p>{esc(blurb)} No named route is catalogued for {esc(name)} in this '
+                      f'purpose yet, check the official authority before assuming a route '
+                      f'exists.</p><a class="more" href="/visas/{vslug}/">'
+                      f'{esc(VISA_BY_SLUG[vslug][1])} guide →</a></article>')
+    return (f"<h2>{esc(name)} visas by purpose</h2>"
+            f"<p>Tourist, student, work, business, family and immigration information for "
+            f"{esc(name)}, linked to a country-specific page only where catalogued named "
+            f"routes support it.</p>"
+            f'<div class="cards">{cards}</div>')
 
 # ---------- countries ----------
 def build_countries():
@@ -617,8 +870,38 @@ route, see <a href="/resources/document-checklists/">Document Checklists</a> and
 <li>Apply through the official channel (online portal, embassy/consulate or authorised centre).</li>
 <li>Attend biometrics/interview if required, then track the decision officially.</li></ol>
 <p>See the <a href="/guides/visa-application-process/">Visa Application Process guide</a>.</p>
-<h2>Visa fees</h2><p>{VERIFY}</p>
-<h2>Processing times</h2><p>{VERIFY}</p>
+<h2>Visa fees and processing times</h2>
+{fees_times_html(name)}
+{country_purpose_html(c)}
+<h2>{esc(name)} eligibility overview</h2>
+<p>Eligibility is route-specific: nationality, purpose, sponsorship, funds,
+qualifications, health and character where they apply. Confirm the official
+criteria for your exact route before applying.</p>
+<h2>{esc(name)} visa validity and conditions</h2>
+<p>Validity, entry type, work or study rights, extension and dependant rules are
+set by the route. A visa does not guarantee entry; the border officer decides
+admission. Verify conditions on the official source: {official_link_html(name)}.</p>
+<h2>Common {esc(name)} rejection reasons</h2>
+<p>Incomplete evidence, unclear purpose, insufficient funds or ties, and
+inconsistencies are common themes. Refusal and review rights come from the
+official authority.</p>
+<h2>Tips for {esc(name)} applicants</h2>
+<ul><li>Use only the official checklist for your exact route.</li>
+<li>Confirm the official fee before paying any third party.</li>
+<li>Keep dates and history consistent across documents.</li></ul>
+<h2>Official {esc(name)} sources</h2>
+<p>{official_link_html(name)}. Last reviewed by WhyVisa: {data.LAST_REVIEWED}.
+Changeable information must be confirmed on the official source.</p>
+<h2>Related countries</h2>
+<div class="link-grid">{''.join(f'<a href="/countries/{o["code"]}/">{esc(o["name"])}</a>' for o in COUNTRIES if o["region"] == c["region"] and o["code"] != c["code"])}</div>
+<p><a class="btn primary" href="/countries/{c['code']}/visas/">All {esc(name)} Visa Options</a>
+<a class="btn" href="{f"/articles/country/{c['code']}/" if articles_for(country_code=c['code']) else '/articles/'}">{esc(name)} Articles</a></p>
+<h2>Latest {esc(name)} updates</h2>
+<p>Updates are published only after checking the official immigration authority, with
+publication and last-reviewed dates shown. Official source: {official_link_html(name)}.
+Last reviewed by WhyVisa: {data.LAST_REVIEWED}.</p>
+{article_section(f"Latest {name} Articles", articles_for(country_code=c["code"]),
+                 f"/articles/country/{c['code']}/")}
 <h2>Related guides</h2>
 <div class="link-grid">
 <a href="/guides/visa-interview-preparation/">Visa Interview Preparation</a>
@@ -628,11 +911,12 @@ route, see <a href="/resources/document-checklists/">Document Checklists</a> and
 </div>
 {faq_html}
 </div></section>"""
-        page(f"/countries/{slug}/", f"{name} Visa Information: Requirements and Routes | WhyVisa.com",
+        page(f"/countries/{c['code']}/", f"{name} Visa Information: Requirements and Routes | WhyVisa.com",
              f"{name} visa information: purpose categories, named routes, requirements, documents, "
              f"application process and official government resources.",
              body, crumbs=[("Countries", "/countries/"), (name, None)], schema=[faq_schema],
-             index_type="Country", keywords=f"{name} {c['region']} visa")
+             index_type="Country", keywords=f"{name} {c['region']} visa {c['code']}",
+             og_image=country_img(slug))
         for r in routes:
             build_route(c, r)
 
@@ -695,15 +979,18 @@ def build_route(c, route):
 <div class="note blue"><p><strong>Last verified:</strong> catalogue entry, current rules, fees
 and processing times pending official verification. Official source: {official_html}.</p></div>
 {body_sections}
-<p><a class="btn" href="/countries/{slug}/">← All {esc(name)} visa information</a>
-<a class="btn" href="/visa-types/">Browse visa categories</a></p>
+<p><a class="btn" href="/{c['code']}/">← All {esc(name)} visa information</a>
+<a class="btn" href="/visas/">Browse visa categories</a></p>
+{fees_times_html(name)}
+{article_section(f"Latest {name} Articles", articles_for(country_code=c["code"]),
+                 f"/articles/country/{c['code']}/")}
 {faq_html}
 </div></section>"""
-    page(f"/countries/{slug}/{slugify(route)}/",
+    page(f"/countries/{c['code']}/{slugify(route)}/",
          f"{name} {route} Visa: Guide and Official Source | WhyVisa.com",
          f"{name} {route}: overview, eligibility checks, documents, process and official source. "
          f"Fees and times verified only against the official authority.",
-         body, crumbs=[("Countries", "/countries/"), (name, f"/countries/{slug}/"), (route, None)],
+         body, crumbs=[("Countries", "/countries/"), (name, f"/countries/{c['code']}/"), (route, None)],
          schema=[faq_schema], index_type="Named route", keywords=f"{name} {route} visa")
 
 # ---------- visa types ----------
@@ -759,46 +1046,15 @@ exist only in particular countries; never treat them as universally available.</
         search_index.append({"title": f, "url": f"/visa-types/#{slugify(f)}",
                              "type": "Format / permit", "keywords": f})
 
-    for cat in data.CATEGORIES:
-        letter, cslug, name, icon, blurb, entries = cat
-        entry_cards = "".join(
-            f'<article class="card entry" id="{slugify(e)}"><h3>{esc(e)}</h3>'
-            f"<p>{entry_blurb(e, cat)}</p></article>" for e in entries)
-        others = "".join(f'<a href="/visa-types/{o[1]}/">{o[3]} {esc(o[2])}</a>'
-                         for o in data.CATEGORIES if o[1] != cslug)
-        faqs = [
-            (f"Does every country offer {name} visas?",
-             "No. Purpose categories are worldwide descriptions; actual routes, names and "
-             "eligibility are set country by country. Check your destination's country page "
-             "and official authority."),
-            (f"How do I find the exact {name} route for my destination?",
-             'Open the <a href="/countries/">country page</a> for your destination. Where named '
-             "routes are catalogued they are listed there; otherwise the page points you to the "
-             "official immigration authority."),
-            ("What will it cost and how long will it take?", VERIFY),
-        ]
-        faq_html, faq_schema = faq_block(faqs)
-        body = f"""<section class="section"><div class="wrap">
-<p class="eyebrow">Category {letter} · {len(entries)} entries</p>
-<h1>{esc(name)} Visas</h1>
-<p class="lead">{esc(blurb)} Every catalogue entry in this category is listed below with a short
-explanation. Availability is country-specific, a listed entry is not a promise that your
-destination offers it under that name.</p>
-<div class="entry-list">{entry_cards}</div>
-<h2>Find your destination</h2>
-<p><a class="btn primary" href="/countries/">Browse {len(COUNTRIES)} country pages</a></p>
-<h2>Other visa categories</h2><div class="link-grid">{others}</div>
-{faq_html}
-</div></section>"""
-        page(f"/visa-types/{cslug}/", f"{name} Visas: All {len(entries)} Types | WhyVisa.com",
-             f"{name} visa category: {blurb} All {len(entries)} catalogue entries explained, "
-             f"with country-specific availability guidance.",
-             body, crumbs=[("Visa Types", "/visa-types/"), (name, None)],
-             schema=[faq_schema], index_type="Visa category",
-             keywords=f"{name} " + " ".join(entries[:6]))
-        for e in entries:
-            search_index.append({"title": e, "url": f"/visa-types/{cslug}/#{slugify(e)}",
-                                 "type": f"Category {letter}, {name}", "keywords": e})
+    for cat in data.CATEGORIES[:10]:
+        build_explore_category(cat)
+    for v in data.VISA_PAGES:
+        build_visa_page(v)
+        cat = CAT[v[2]]
+        for e in cat[5]:
+            if data.CATEGORY_VISA_SLUGS[cat[1]] == v[0]:
+                search_index.append({"title": e, "url": f"/visas/{v[0]}/#{slugify(e)}",
+                                     "type": f"Category {cat[0]}, {cat[2]}", "keywords": e})
 
 # ---------- guides / immigration / resources ----------
 TOPIC_INTRO = {
@@ -818,6 +1074,9 @@ TOPIC_INTRO = {
                   "residence permit, sponsorship, dependant, settlement and more.",
 }
 def build_topics(section, items, label):
+    if section == "guides":
+        build_guides()
+        return
     if section == "resources":
         build_resources(items, label)
         return
@@ -1741,6 +2000,555 @@ Questions or corrections are welcome through the contact form.</p>
              body, crumbs=[("Resources", "/resources/"), (name, None)],
              schema=[faq_schema], index_type="Resources", keywords=name)
 
+
+# ---------- visa category/type pages, combos, articles (25 Dec upgrade) ----------
+def build_visa_page(v):
+    vslug, title, cslug, entry, blurb = v
+    cat = CAT[cslug]
+    letter, _, cat_name, _, cat_blurb, entries = cat
+    is_primary = data.CATEGORY_VISA_SLUGS[cslug] == vslug
+    entry_cards = "".join(
+        f'<article class="card entry" id="{slugify(e)}"><h3>{esc(e)}</h3>'
+        f"<p>{entry_blurb(e, cat)}</p></article>" for e in entries) if is_primary else ""
+    cat_arts = articles_for(visa_slug=vslug, limit=100)
+    featured = [a for a in cat_arts if str(a.get("featured")).lower() == "true"]
+    featured_html = article_section(f"Featured {title} Articles", featured[:4],
+                                    f"/articles/category/{vslug}/")
+    latest_html = article_section(f"Latest {title} Articles", cat_arts[:8],
+                                  f"/articles/category/{vslug}/")
+    popular_pool = [a for a in sorted(cat_arts, key=lambda x: (
+        str(x.get("featured")).lower() == "true", x.get("published", "")), reverse=True)
+        if a not in featured[:4]]
+    popular_html = article_section(f"Popular {title} Articles", popular_pool[:4],
+                                   f"/articles/category/{vslug}/")
+    related_cats = "".join(
+        f'<a href="/visas/{o[0]}/">{esc(o[1])}</a>' for o in data.VISA_PAGES
+        if o[0] != vslug and (o[2] == cslug or
+        data.CATEGORY_VISA_SLUGS[o[2]] == o[0]))[:1200]
+    combo_links = "".join(
+        f'<a href="/{code}/{vslug}/">{esc(combo["country"]["name"])} {esc(title)}</a>'
+        for (code, vs), combo in sorted(COMBOS.items()) if vs == vslug)
+    others = "".join(f'<a href="/visas/{o[0]}/">{esc(o[1])}</a>'
+                     for o in data.VISA_PAGES if o[0] != vslug)
+    faqs = [
+        (f"Does every country offer a {title}?",
+         "No. Visa names and availability are set country by country. Country-specific pages "
+         "on WhyVisa.com exist only where catalogued named routes support them; otherwise "
+         "check the destination official immigration authority."),
+        (f"How much does a {title} cost and how long does it take?", VERIFY),
+        (f"Who can apply for a {title}?",
+         "Eligibility depends on the destination route: nationality, purpose, sponsorship, "
+         "funds, qualifications and other official criteria. Confirm on the official source "
+         "for your destination before applying."),
+    ]
+    faq_html, faq_schema = faq_block(faqs)
+    sections = f"""
+<h2>What is a {esc(title)}?</h2>
+<p>{esc(blurb)} A {esc(title.lower())} is a purpose description in the {esc(cat_name)}
+category (Category {letter}) of our worldwide catalogue. {esc(cat_blurb)} The exact route
+name, subclass and rules differ by country, and some countries run several routes for this
+purpose while others have none with this name.</p>
+<h2>Who can apply?</h2>
+<p>Applicants whose nationality and purpose match a route the destination actually offers.
+Start from your destination <a href="/countries/">country page</a>, check its catalogued
+named routes, then confirm eligibility on the official immigration authority.</p>
+<h2>Eligibility and requirements</h2>
+<ul><li>A genuine purpose that matches the route conditions.</li>
+<li>A valid passport and identity documents.</li>
+<li>Funds, sponsorship, enrolment or employment evidence where the route requires it.</li>
+<li>Health and character requirements for longer stays, where they apply.</li>
+<li>An intention to comply with validity and conditions.</li></ul>
+<p>These are general headings, not a substitute for the official criteria for your route.</p>
+<h2>Required documents</h2>
+<p>Prepare documents only against the official checklist for your destination route.
+General document groups are explained in our
+<a href="/resources/document-checklists/">Document Checklists</a> resource.</p>
+<h2>Application process</h2>
+<ol><li>Confirm whether your nationality needs a visa for this purpose.</li>
+<li>Identify the exact named route on the official authority website.</li>
+<li>Prepare documents against the official checklist.</li>
+<li>Apply through the official channel and attend biometrics or interview if required.</li>
+<li>Track the decision through the official service.</li></ol>
+<h2>Fees and processing times</h2>
+<div class="note"><p><strong>Check the official authority.</strong> Fees and processing
+times differ by destination, nationality and centre, and WhyVisa.com publishes no amount
+or timeline until verified against the official source. Last reviewed by WhyVisa:
+{data.LAST_REVIEWED}.</p></div>
+<h2>Validity and conditions</h2>
+<p>Validity period, entry type, work or study rights, extension options and dependant
+rules are set by the destination route. Confirm them officially before travel; a visa
+also does not guarantee entry, the border officer decides admission.</p>
+<h2>Common rejection reasons</h2>
+<p>Incomplete evidence, unclear purpose, insufficient funds or ties, and inconsistencies
+are common themes worldwide. A refusal and any appeal or review rights come from the
+official authority.</p>
+<h2>Tips before you apply</h2>
+<ul><li>Use only the official checklist for your exact route.</li>
+<li>Keep dates, employment history and travel plans consistent.</li>
+<li>Confirm the official fee before paying any third party.</li>
+<li>Apply in good time without booking non-refundable travel first.</li></ul>"""
+    body = f"""<section class="hero page-hero"><img class="hero-bg" src="/assets/images/categories.webp"
+width="1200" height="675" alt="Passport, boarding pass and laptop prepared for a {esc(title.lower())} application"
+fetchpriority="high" decoding="async"><div class="hero-shade" aria-hidden="true"></div>
+<div class="wrap"><p class="eyebrow">Visas · Category {letter} {esc(cat_name)}</p>
+<h1>{esc(title)}</h1>
+<p class="lead">{esc(blurb)} Country availability, eligibility, documents, process and
+official-source checks, without invented fees or times.</p></div></section>
+<section class="section"><div class="wrap">
+{featured_html}
+{latest_html}
+{popular_html}
+<h2>{esc(title)} Guides</h2>
+{sections}
+{('<h2>All ' + esc(cat_name) + ' catalogue entries</h2><div class="entry-list">' + entry_cards + '</div>') if entry_cards else ''}
+<h2>{esc(title)} by Country</h2>
+<p>Country-specific pages exist only where catalogued named routes support them.</p>
+{('<div class="link-grid">' + combo_links + '</div>') if combo_links else '<p>No country-specific pages are catalogued for this category yet. Start from the <a href="/countries/">country directory</a> and check the official authority.</p>'}
+<h2>Related guides</h2>
+<div class="link-grid"><a href="/guides/">All Visa Guides</a>
+<a href="/resources/document-checklists/">Document Checklists</a>
+<a href="/resources/visa-glossary/">Visa Glossary</a>
+<a href="/articles/">Latest Articles</a></div>
+<h2>Related categories</h2><div class="link-grid">{related_cats}</div>
+<h2>Other visa categories</h2><div class="link-grid">{others}</div>
+{faq_html}
+<div class="cta-band"><h2>Find Your {esc(title)} Route</h2>
+<p>Choose your destination, check its catalogued named routes, then verify
+requirements on the official immigration authority.</p>
+<a class="btn gold" href="/countries/">Browse Countries</a>
+<a class="btn" href="{f'/articles/category/{vslug}/' if cat_arts else '/articles/'}">All {esc(title)} Articles</a></div>
+</div></section>"""
+    page(f"/visas/{vslug}/", f"{title}: Requirements, Process and Countries | WhyVisa.com",
+         f"{title} guide: {blurb} Eligibility, documents, process, validity and "
+         f"country-specific pages where named routes are catalogued.",
+         body, crumbs=[("Visas", "/visas/"), (title, None)], schema=[faq_schema],
+         index_type="Visa category", keywords=f"{title} {cat_name} " + " ".join(entries[:5]))
+
+def build_combos():
+    for (code, vslug), combo in sorted(COMBOS.items()):
+        c, v, routes = combo["country"], combo["visa"], combo["routes"]
+        name, title = c["name"], v[1]
+        route_cards = "".join(
+            f'<article class="card"><h3>{esc(name)} {esc(r)}</h3>'
+            f'<p>Catalogued named route for {esc(name)}. Verify current status, eligibility, '
+            f'fees and processing on the official authority.</p>'
+            f'<a class="more" href="/{code}/{slugify(r)}/">Route guide →</a></article>'
+            for r in routes)
+        faqs = [
+            (f"Which {title} routes does {name} offer?",
+             f"Catalogued named routes for this purpose: {esc(', '.join(routes))}. Route "
+             f"status changes, verify each route is open on the official source: "
+             f"{official_link_html(name)}."),
+            (f"How much is the {name} {title} and how long does it take?", VERIFY),
+            ("Can approval be guaranteed?",
+             "No. Decisions rest solely with the immigration authority. General information "
+             "only, not personalised legal advice."),
+        ]
+        faq_html, faq_schema = faq_block(faqs)
+        body = f"""<section class="section"><div class="wrap">
+<div class="country-hero">
+<img src="{country_img(c['slug'])}" width="720" height="360" alt="{esc(name)} landmark and cityscape" fetchpriority="high" decoding="async">
+<div class="country-hero-shade" aria-hidden="true"></div>
+<div class="country-hero-text">
+<p class="eyebrow">{esc(name)} · {esc(title)}</p>
+<h1>{esc(name)} {esc(title)}</h1>
+<p class="lead">{esc(v[4])} Country-specific routes, requirements and official checks
+for {esc(name)}.</p>
+</div></div>
+<p>Official source: {official_link_html(name)}. Last reviewed by WhyVisa: {data.LAST_REVIEWED}.</p>
+<h2>Catalogued {esc(name)} routes for this purpose</h2>
+<p>This page exists because our country-specific database records named {esc(name)} routes
+for this purpose. It is a catalogue, not a guarantee a route is open today.</p>
+<div class="cards">{route_cards}</div>
+<h2>Eligibility and documents</h2>
+<p>Eligibility and the document checklist are route-specific and set by {esc(name)}. Use
+the route guides above and the official checklist; general document groups are explained
+in <a href="/resources/document-checklists/">Document Checklists</a>.</p>
+<h2>Application process</h2>
+<ol><li>Confirm the exact route is open for your nationality and purpose.</li>
+<li>Check eligibility against the official criteria.</li>
+<li>Prepare documents to the official checklist.</li>
+<li>Apply through the official channel; attend biometrics or interview if required.</li>
+<li>Track the decision officially and comply with conditions if granted.</li></ol>
+<h2>Fees and processing times</h2>
+{fees_times_html(name)}
+{article_section(f"Latest {name} {title} Articles",
+                 [a for a in ARTICLES if code in a["countries"]
+                  and (a.get("related_visa") == vslug or a.get("category") == vslug)],
+                 f"/articles/country/{code}/")}
+<p><a class="btn" href="/{code}/">All {esc(name)} visa information</a>
+<a class="btn" href="/visas/{vslug}/">{esc(title)} worldwide</a></p>
+{faq_html}
+</div></section>"""
+        page(f"/countries/{code}/visas/{vslug}/", f"{name} {title}: Routes and Requirements | WhyVisa.com",
+             f"{name} {title}: catalogued named routes ({', '.join(routes)}), eligibility "
+             f"checks, documents, process and official source.",
+             body, crumbs=[("Countries", "/countries/"), (name, f"/countries/{code}/"),
+                           ("Visas", f"/countries/{code}/visas/"), (title, None)],
+             schema=[faq_schema], index_type="Country visa",
+             keywords=f"{name} {title} {' '.join(routes)}", og_image=country_img(c["slug"]))
+
+def archive_body(title, lead, arts, default_country="", default_category=""):
+    country_opts = ('<option value="">All countries</option>'
+                    '<option value="global">Global articles</option>') + "".join(
+        f'<option value="{c["code"]}"{" selected" if c["code"] == default_country else ""}>'
+        f'{esc(c["name"])}</option>' for c in COUNTRIES)
+    cat_opts = '<option value="">All categories</option>' + "".join(
+        f'<option value="{v[0]}"{" selected" if v[0] == default_category else ""}>'
+        f'{esc(v[1])}</option>' for v in data.VISA_PAGES)
+    topics = sorted({t for a in ARTICLES for t in
+                     (a.get("tags") if isinstance(a.get("tags"), list) else [])})
+    topic_opts = '<option value="">All topics</option>' + "".join(
+        f'<option value="{esc(t)}">{esc(t)}</option>' for t in topics)
+    cards = "".join(article_card(a) for a in arts)
+    return f"""<section class="section"><div class="wrap">
+<p class="eyebrow">Articles</p><h1>{esc(title)}</h1>
+<p class="lead">{esc(lead)}</p>
+<div class="archive-tools">
+<input type="search" id="artSearch" placeholder="Search articles…" aria-label="Search articles">
+<select id="artCountry" aria-label="Filter by country">{country_opts}</select>
+<select id="artCategory" aria-label="Filter by category">{cat_opts}</select>
+<select id="artTopic" aria-label="Filter by topic">{topic_opts}</select>
+<select id="artSort" aria-label="Sort articles">
+<option value="new">Newest first</option><option value="old">Oldest first</option>
+<option value="title">Title A to Z</option></select>
+</div>
+<p id="artCount" role="status"></p>
+<div class="article-grid" id="articleGrid">{cards}</div>
+<p><button class="btn primary" id="artMore" type="button">Load More Articles</button></p>
+</div></section>"""
+
+def build_articles():
+    for a in ARTICLES:
+        c = None if a.get("global") else BY_CODE[a["countries"][0]]
+        v = VISA_BY_SLUG[a["related_visa"]]
+        author = data.AUTHORS.get(a.get("author", "whyvisa-team"), data.AUTHORS["whyvisa-team"])
+        body_html, toc = md_to_html(a["body_md"])
+        # split FAQs out of body for schema (real FAQs only)
+        faqs = []
+        faq_part = a["body_md"].split("## Frequently asked questions", 1)
+        if len(faq_part) == 2:
+            for q, ans in re.findall(r"###\s+(.+)\n\n(.+?)(?=\n###|\Z)", faq_part[1], re.S):
+                faqs.append((q.strip(), esc(ans.strip())))
+        toc_html = ""
+        if toc:
+            toc_html = ('<nav class="toc" aria-label="Table of contents"><h2>Contents</h2><ul>'
+                        + "".join(f'<li class="toc-l{lv}"><a href="#{hid}">{esc(t)}</a></li>'
+                                  for lv, t, hid in toc) + "</ul></nav>")
+        sources = a.get("sources", [])
+        if isinstance(sources, str): sources = [sources]
+        src_html = ""
+        if sources:
+            links = ""
+            for src in sources:
+                if "|" in src:
+                    nm, url = src.split("|", 1)
+                    links += (f'<li><a href="{esc(url.strip())}" rel="noopener" '
+                              f'target="_blank">{esc(nm.strip())} ↗</a></li>')
+            src_html = f"<h2>Official sources</h2><ul>{links}</ul>"
+        share_url = BASE + a["url"]
+        from urllib.parse import quote
+        su, st = quote(share_url, safe=""), quote(a["title"], safe="")
+        share = (f'<div class="share"><span>Share:</span>'
+                 f'<a href="https://twitter.com/intent/tweet?url={su}&text={st}" rel="noopener" target="_blank">X</a>'
+                 f'<a href="https://www.facebook.com/sharer/sharer.php?u={su}" rel="noopener" target="_blank">Facebook</a>'
+                 f'<a href="https://wa.me/?text={st}%20{su}" rel="noopener" target="_blank">WhatsApp</a>'
+                 f'<a href="https://www.linkedin.com/sharing/share-offsite/?url={su}" rel="noopener" target="_blank">LinkedIn</a></div>')
+        related = (articles_for(visa_slug=a["related_visa"], exclude=a["slug"], limit=4)
+                   if a.get("global") else
+                   articles_for(country_code=c["code"], exclude=a["slug"], limit=4) or
+                   articles_for(visa_slug=a["related_visa"], exclude=a["slug"], limit=4))
+        schema = [{"@context": "https://schema.org",
+                   "@type": "NewsArticle" if a.get("article_type") == "News" else "BlogPosting",
+                   "headline": a["title"], "description": a.get("meta_description", ""),
+                   "image": BASE + a["image"], "datePublished": a.get("published", ""),
+                   "dateModified": a.get("updated", a.get("published", "")),
+                   "author": {"@type": "Organization", "name": author["name"]},
+                   "publisher": {"@type": "Organization", "name": "WhyVisa.com",
+                                 "logo": {"@type": "ImageObject",
+                                          "url": BASE + "/android-chrome-512x512.png"}},
+                   "mainEntityOfPage": share_url,
+                   "keywords": ", ".join(a.get("keywords", [])) if isinstance(a.get("keywords"), list) else a.get("keywords", "")}]
+        if faqs:
+            schema.append({"@context": "https://schema.org", "@type": "FAQPage",
+                           "mainEntity": [{"@type": "Question", "name": q,
+                                            "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                                           for q, ans in faqs]})
+        mins = max(1, round(a["words"] / 200))
+        body = f"""<section class="section"><div class="wrap article-wrap">
+<p class="eyebrow">{'<span>Global article</span>' if a.get("global") else f'<a href="/{c["code"]}/">{esc(c["name"])}</a>'} ·
+<a href="/visas/{v[0]}/">{esc(v[1])}</a></p>
+<h1>{esc(a['title'])}</h1>
+<p class="lead">{esc(a.get('excerpt',''))}</p>
+<p class="article-byline">By {esc(author['name'])} · Published {esc(a.get('published',''))}
+· Updated {esc(a.get('updated',''))} · {mins} min read</p>
+<figure class="section-media"><img src="{esc(a['image'])}" width="1200" height="675"
+alt="{esc(a.get('alt', a['title']))}" fetchpriority="high" decoding="async"></figure>
+<div class="article-layout"><aside class="article-sidebar">{toc_html}
+<div class="toc"><h2>Popular Articles</h2><ul>{''.join(f'<li><a href="{x["url"]}">{esc(x["title"])}</a></li>' for x in ARTICLES[:4] if x["slug"] != a["slug"])}</ul></div>
+<div class="toc"><h2>Newsletter</h2><p>Verified visa updates only. Prepare a signup
+enquiry in the footer; nothing is sent or stored by this website.</p></div></aside>
+<div class="article-body">{body_html}</div></div>
+{src_html}
+{share}
+<p>{'' if a.get("global") else f'<a class="btn" href="/{c["code"]}/">{esc(c["name"])} visa information</a>'}
+<a class="btn" href="/visas/{v[0]}/">{esc(v[1])} worldwide</a>
+<a class="btn" href="/articles/">All articles</a></p>
+{article_section("Related Articles", related, "/articles/")}
+</div></section>"""
+        page(a["url"], a.get("seo_title") or f"{a['title']} | WhyVisa.com",
+             a.get("meta_description") or a.get("excerpt", ""), body,
+             crumbs=([("Articles", "/articles/"), (v[1], f"/visas/{v[0]}/"),
+                      (a["title"], None)] if a.get("global") else
+                     [("Articles", "/articles/"), (c["name"], f"/{c['code']}/"),
+                      (v[1], f"/{c['code']}/{v[0]}/" if (c["code"], v[0]) in COMBOS else f"/visas/{v[0]}/"),
+                      (a["title"], None)]),
+             schema=schema, index_type="Article",
+             keywords=f"{a.get('focus_keyword','')} {'Global' if a.get('global') else c['name']} {v[1]}",
+             og_type="article", og_image=a["image"])
+    # archives: all, by country (only countries with articles), by category
+    page("/articles/", "Visa Articles and Guides | WhyVisa.com",
+         "Latest WhyVisa.com visa articles by country and category, with official-source "
+         "checks and no invented fees or times.",
+         archive_body("Visa Articles", "Country and category articles, newest first. "
+                      "Filter by country, category or topic.", ARTICLES),
+         crumbs=[("Articles", None)], index_type="Articles", keywords="visa articles guides")
+    for code in sorted({a["countries"][0] for a in ARTICLES if not a.get("global")}):
+        c = BY_CODE[code]
+        arts = [a for a in ARTICLES if code in a["countries"]]
+        page(f"/articles/country/{code}/", f"{c['name']} Visa Articles | WhyVisa.com",
+             f"Latest {c['name']} visa articles and guides on WhyVisa.com.",
+             archive_body(f"{c['name']} Visa Articles",
+                          f"Articles about {c['name']} visas, newest first.", arts,
+                          default_country=code),
+             crumbs=[("Articles", "/articles/"), (c["name"], None)],
+             index_type="Articles", keywords=f"{c['name']} visa articles")
+    for vslug in sorted({a.get("category", "") for a in ARTICLES} |
+                        {a.get("related_visa", "") for a in ARTICLES}):
+        if vslug not in VISA_BY_SLUG: continue
+        v = VISA_BY_SLUG[vslug]
+        arts = articles_for(visa_slug=vslug, limit=100)
+        page(f"/articles/category/{vslug}/", f"{v[1]} Articles | WhyVisa.com",
+             f"Latest {v[1].lower()} articles and guides on WhyVisa.com.",
+             archive_body(f"{v[1]} Articles", f"Articles about {v[1].lower()}s, newest first.",
+                          arts, default_category=vslug),
+             crumbs=[("Articles", "/articles/"), (v[1], None)],
+             index_type="Articles", keywords=f"{v[1]} articles")
+
+
+def listing_search(placeholder):
+    return (f'<div class="archive-tools" style="grid-template-columns:1fr">'
+            f'<input type="search" class="listing-search" placeholder="{esc(placeholder)}" '
+            f'aria-label="Search articles on this page"></div>')
+
+def build_explore_category(cat):
+    """10 Explore categories (A-J): original name, description, count and
+    /visa-types/<slug>/ URL unchanged; 9-section blog archive layout."""
+    letter, cslug, name, icon, blurb, entries = cat
+    vslug = data.CATEGORY_VISA_SLUGS[cslug]
+    arts = articles_for(visa_slug=vslug, limit=100)
+    featured = [a for a in arts if str(a.get("featured")).lower() == "true"]
+    news = [a for a in arts if a.get("article_type") in ("News", "Update")]
+    country_arts = [a for a in arts if not a.get("global")]
+    popular = [a for a in sorted(arts, key=lambda x: (
+        str(x.get("featured")).lower() == "true", x.get("published", "")), reverse=True)
+        if a not in featured[:4]][:4]
+    topics = "".join(f'<span class="pill">{esc(e)}</span> ' for e in entries[:14])
+    guide_links = "".join(
+        f'<a href="/guides/{slugify(g)}/">{esc(g)} '
+        f'({sum(1 for a in ARTICLES if a.get("guide") == g)} articles)</a>'
+        for g in data.GUIDES[:6])
+    related = "".join(f'<a href="/visa-types/{o[1]}/">{esc(o[2])}</a>'
+                      for o in data.CATEGORIES[:10] if o[1] != cslug)
+    related += f'<a href="/visas/{vslug}/">{esc(VISA_BY_SLUG[vslug][1])} dedicated page</a>'
+    faqs = [
+        (f"Does every country offer {name} visas?",
+         "No. Purpose categories are worldwide descriptions; actual routes, names and "
+         "eligibility are set country by country. Check your destination country page "
+         "and official authority."),
+        ("What will it cost and how long will it take?", VERIFY),
+        (f"Where are the latest {name} articles?",
+         "In the featured and latest sections on this page, published through our "
+         "article system with official sources. Categories with no articles yet hide "
+         "those sections rather than showing dummy content."),
+    ]
+    faq_html, faq_schema = faq_block(faqs)
+    body = f"""<section class="hero page-hero"><img class="hero-bg" src="/assets/images/categories.webp"
+width="1200" height="675" alt="Passport, boarding pass and laptop prepared for a visa application"
+fetchpriority="high" decoding="async"><div class="hero-shade" aria-hidden="true"></div>
+<div class="wrap"><p class="eyebrow">Explore Categories · Category {letter}</p>
+<h1>{esc(name)}</h1><p class="lead">{esc(blurb)}</p>
+<p class="lead">{len(entries)} catalogue entries · {len(arts)} published articles</p>
+{listing_search(f"Search {name} articles…")}</div></section>
+<section class="section"><div class="wrap">
+{article_section(f"Featured {name} Articles", featured[:4], f"/articles/category/{vslug}/")}
+{article_section(f"Latest {name} Articles", arts[:8], f"/articles/category/{vslug}/")}
+{article_section(f"Latest {name} News", news[:4], f"/articles/category/{vslug}/")}
+{article_section(f"Popular {name} Articles", popular, f"/articles/category/{vslug}/")}
+<h2>Popular Guides</h2><div class="link-grid">{guide_links}</div>
+<h2>Topics in {esc(name)}</h2><p>{topics}</p>
+<div class="entry-list">{''.join(f'<article class="card entry" id="{slugify(e)}"><h3>{esc(e)}</h3><p>{entry_blurb(e, cat)}</p></article>' for e in entries)}</div>
+{article_section(f"Country-Specific {name} Articles", country_arts[:8],
+                 f"/articles/category/{vslug}/")}
+<h2>{esc(name)} by Country</h2>
+<div class="link-grid">{''.join(f'<a href="/countries/{code}/visas/{vslug}/">{esc(combo["country"]["name"])} {esc(VISA_BY_SLUG[vslug][1])}</a>' for (code, vs), combo in sorted(COMBOS.items()) if vs == vslug) or '<a href="/countries/">Browse Countries</a>'}</div>
+<h2>Related Categories</h2><div class="link-grid">{related}</div>
+{faq_html}
+<div class="cta-band"><h2>Explore {esc(name)} by Destination</h2>
+<p>Choose your country, check its catalogued routes, then verify officially.</p>
+<a class="btn gold" href="/countries/">Browse Countries</a>
+<a class="btn" href="{f'/articles/category/{vslug}/' if arts else '/articles/'}">All Articles</a></div>
+</div></section>"""
+    page(f"/visa-types/{cslug}/", f"{name} Visas: Articles and Guide | WhyVisa.com",
+         f"{name}: {blurb} {len(entries)} catalogue entries, featured and latest "
+         f"articles, popular guides and country-specific articles.",
+         body, crumbs=[("Visas", "/visas/"), (name, None)], schema=[faq_schema],
+         index_type="Explore category", keywords=f"{name} " + " ".join(entries[:5]))
+
+def build_guides():
+    """13 guide URLs unchanged; each guide is a dynamic blog listing and the
+    /guides/ archive shows thumbnail, description, article count, Explore."""
+    cards = ""
+    for g in data.GUIDES:
+        arts = [a for a in ARTICLES if a.get("guide") == g]
+        img = arts[0]["image"] if arts else "/assets/images/guides.webp"
+        alt = arts[0].get("alt", g) if arts else "Person reviewing visa documents and a checklist"
+        desc = TOPIC_INTRO.get(g, f"Practical, accuracy-first guidance on {g.lower()}, "
+                                  f"with official-source checks at every step.")
+        cards += (f'<article class="card article-card">'
+                  f'<img class="card-img article-thumb" src="{esc(img)}" width="720" height="450" '
+                  f'alt="{esc(alt)}" loading="lazy" decoding="async">'
+                  f'<h3>{esc(g)}</h3><p>{esc(desc)}</p>'
+                  f'<p class="article-meta">{len(arts)} published articles</p>'
+                  f'<a class="more" href="/guides/{slugify(g)}/">Explore Guide →</a></article>')
+    body = f"""<section class="section"><div class="wrap">
+<p class="eyebrow">Visa Guides</p><h1>Visa Guides</h1>
+<p class="lead">{len(data.GUIDES)} guides, each a dynamic listing of real published
+articles. No dummy articles, no invented fees, times or rules.</p>
+<div class="article-grid">{cards}</div>
+</div></section>"""
+    page("/guides/", "Visa Guides | WhyVisa.com",
+         "13 visa guides on WhyVisa.com: application process, requirements, documents, "
+         "fees, processing times, interviews, refusals and more.",
+         body, crumbs=[("Guide", None)], index_type="Visa Guides", keywords="visa guides")
+    for g in data.GUIDES:
+        arts = [a for a in ARTICLES if a.get("guide") == g]
+        featured = [a for a in arts if str(a.get("featured")).lower() == "true"]
+        updates = [a for a in arts if a.get("article_type") in ("News", "Update")]
+        popular = [a for a in sorted(arts, key=lambda x: (
+            str(x.get("featured")).lower() == "true", x.get("published", "")), reverse=True)
+            if a not in featured[:4]][:4]
+        intro = TOPIC_INTRO.get(g, f"A practical guide to {g.lower()}: what it means, how "
+                                   f"it usually works, and what to verify officially.")
+        img = arts[0]["image"] if arts else "/assets/images/guides.webp"
+        alt = arts[0].get("alt", g) if arts else "Person reviewing visa documents and a checklist"
+        related = "".join(f'<a href="/guides/{slugify(o)}/">{esc(o)}</a>'
+                          for o in data.GUIDES if o != g)
+        body = f"""<section class="hero page-hero"><img class="hero-bg" src="{esc(img)}"
+width="1200" height="675" alt="{esc(alt)}" fetchpriority="high" decoding="async">
+<div class="hero-shade" aria-hidden="true"></div>
+<div class="wrap"><p class="eyebrow">Visa Guides</p><h1>{esc(g)}</h1>
+<p class="lead">{esc(intro)}</p>
+<p class="lead">{len(arts)} published articles</p>
+{listing_search(f"Search {g} articles…")}</div></section>
+<section class="section"><div class="wrap">
+{article_section(f"Featured {g} Articles", featured[:4], "/articles/")}
+{article_section(f"Latest {g} Articles", arts[:8], "/articles/")}
+{article_section(f"Latest {g} Updates", updates[:4], "/articles/")}
+{article_section(f"Popular {g} Articles", popular, "/articles/")}
+<h2>How to Use This Guide</h2>
+<p>Articles here are published through our article system and also appear on their
+country, visa category and combo pages. Fees, processing times and eligibility are
+never invented: check the official immigration authority linked in each article.
+Last reviewed by WhyVisa: {data.LAST_REVIEWED}.</p>
+<h2>Related Guides</h2><div class="link-grid">{related}</div>
+</div></section>"""
+        page(f"/guides/{slugify(g)}/", f"{g}: Articles and Guide | WhyVisa.com",
+             f"{g}: {intro}",
+             body, crumbs=[("Guide", "/guides/"), (g, None)],
+             index_type="Visa Guides", keywords=g, og_image=img)
+
+
+def build_country_visa_indexes():
+    for c in COUNTRIES:
+        name, code = c["name"], c["code"]
+        combos = [(vs, combo) for (cd, vs), combo in sorted(COMBOS.items()) if cd == code]
+        cards = "".join(
+            f'<article class="card"><h3>{esc(name)} {esc(combo["visa"][1])}</h3>'
+            f'<p>Catalogued routes: {esc(", ".join(combo["routes"]))}.</p>'
+            f'<a class="more" href="/countries/{code}/visas/{vs}/">Explore →</a></article>'
+            for vs, combo in combos)
+        routes = data.NAMED_ROUTES.get(name, [])
+        route_links = "".join(
+            f'<a href="/countries/{code}/{slugify(r)}/">{esc(name)} {esc(r)}</a>' for r in routes)
+        body = f"""<section class="section"><div class="wrap">
+<p class="eyebrow">{esc(name)} · Visas</p><h1>{esc(name)} Visa Options</h1>
+<p class="lead">Country-specific visa pages exist only where catalogued named routes
+support them. Official source: {official_link_html(name)}.
+Last reviewed by WhyVisa: {data.LAST_REVIEWED}.</p>
+{('<div class="cards">' + cards + '</div>') if cards else '<div class="note"><p>No named routes are catalogued for this country yet. Explore purpose categories and check the official authority.</p></div>'}
+{('<h2>Named routes</h2><div class="link-grid">' + route_links + '</div>') if route_links else ''}
+<h2>Visa categories</h2>
+<div class="link-grid">{''.join(f'<a href="/visas/{v[0]}/">{esc(v[1])}</a>' for v in data.VISA_PAGES[:10])}</div>
+{article_section(f"Latest {name} Articles", articles_for(country_code=code),
+                 f"/articles/country/{code}/")}
+<p><a class="btn" href="/countries/{code}/">All {esc(name)} visa information</a></p>
+</div></section>"""
+        page(f"/countries/{code}/visas/", f"{name} Visa Options | WhyVisa.com",
+             f"{name} visa options: catalogued named routes, country-specific visa "
+             f"pages, categories and official source.",
+             body, crumbs=[("Countries", "/countries/"), (name, f"/countries/{code}/"),
+                           ("Visas", None)],
+             index_type="Country visas", keywords=f"{name} visa options routes")
+
+def build_news_hubs():
+    news = [a for a in ARTICLES if a.get("article_type") in ("News", "Update")]
+    for url, title, lead in [
+        ("/visa-news/", "Visa News",
+         "Verified visa news only. An item appears here only after checking the "
+         "official immigration authority, with publication and last-verified dates."),
+        ("/immigration-updates/", "Immigration Updates",
+         "Verified immigration updates only, checked against official authorities. "
+         "No invented announcements.")]:
+        if news:
+            inner = f'<div class="article-grid">{"".join(article_card(a) for a in news)}</div>'
+        else:
+            inner = ('<div class="note blue"><p><strong>No verified news items yet.</strong> '
+                     'We do not publish invented news. When an update is verified against '
+                     'an official immigration authority it will appear here with its '
+                     'country, category, publication date and last-verified date. '
+                     f'Last reviewed by WhyVisa: {data.LAST_REVIEWED}.</p></div>'
+                     '<p><a class="btn primary" href="/articles/">Read Latest Articles</a> '
+                     '<a class="btn" href="/countries/">Browse Countries</a></p>')
+        body = f"""<section class="section"><div class="wrap">
+<p class="eyebrow">WhyVisa.com</p><h1>{esc(title)}</h1>
+<p class="lead">{esc(lead)}</p>{inner}
+</div></section>"""
+        page(url, f"{title} | WhyVisa.com", lead, body,
+             crumbs=[(title, None)], index_type=title, keywords=title.lower())
+
+def build_author_page():
+    author = data.AUTHORS["whyvisa-team"]
+    body = f"""<section class="section"><div class="wrap">
+<p class="eyebrow">About · Author</p><h1>{esc(author['name'])}</h1>
+<p class="lead">{esc(author['bio'])}</p>
+<div class="prose-card"><p>WhyVisa Team is the editorial team behind WhyVisa.com,
+not an individual adviser. We do not claim personal credentials, licences or
+government affiliation. Articles are general information, verified against
+official immigration authorities where changeable facts are concerned, with
+last-reviewed dates shown. Decisions rest solely with each immigration
+authority.</p>
+<p><a class="btn primary" href="/articles/">Read Our Articles</a>
+<a class="btn" href="/about/">About WhyVisa.com</a>
+<a class="btn" href="/editorial-policy/">Editorial Policy</a></p></div>
+{article_section("Latest Articles by WhyVisa Team", ARTICLES[:8], "/articles/")}
+</div></section>"""
+    page("/about/whyvisa-team/", "WhyVisa Team: Author | WhyVisa.com",
+         "WhyVisa Team is the editorial team behind WhyVisa.com. Honest bio, "
+         "verification policy and latest articles.",
+         body, crumbs=[("About", "/about/"), ("WhyVisa Team", None)],
+         index_type="Author", keywords="WhyVisa Team author")
+
 # ---------- static pages ----------
 def build_static():
     def simple(url, title, desc, h1, paras, crumbs_label):
@@ -1850,17 +2658,24 @@ def build_static():
 
 # ---------- build all ----------
 def main():
-    for d in GENERATED_DIRS:
+    for d in GENERATED_DIRS + [c["code"] for c in COUNTRIES]:
         shutil.rmtree(ROOT / d, ignore_errors=True)
     build_home()
     build_countries()
     build_visa_types()
+    build_combos()
+    build_country_visa_indexes()
+    build_articles()
+    build_news_hubs()
+    build_author_page()
     build_topics("guides", data.GUIDES, "Visa Guides")
     build_topics("immigration", data.IMMIGRATION, "Immigration")
     build_topics("resources", data.RESOURCES, "Resources")
     build_static()
     # search index, sitemap, robots, vercel config
     # compact index: must stay well under the deploy upload argument limit
+    for it in search_index:
+        it["url"] = rewrite_urls(it["url"])
     compact = []
     for it in search_index:
         e = {"title": it["title"], "url": it["url"], "type": it["type"]}
@@ -1893,9 +2708,40 @@ def main():
     (ROOT / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
     (ROOT / "site.webmanifest").write_text(
         json.dumps(MANIFEST, indent=2) + "\n", encoding="utf-8")
+    redirects = [{"source": "/visas/", "destination": "/visa-types/", "permanent": True}]
+    for c in COUNTRIES:
+        redirects.append({"source": f"/countries/{c['slug']}/",
+                          "destination": f"/countries/{c['code']}/", "permanent": True})
+        redirects.append({"source": f"/{c['code']}/",
+                          "destination": f"/countries/{c['code']}/", "permanent": True})
+        for r in data.NAMED_ROUTES.get(c["name"], []):
+            redirects.append({"source": f"/countries/{c['slug']}/{slugify(r)}/",
+                              "destination": f"/countries/{c['code']}/{slugify(r)}/",
+                              "permanent": True})
+            redirects.append({"source": f"/{c['code']}/{slugify(r)}/",
+                              "destination": f"/countries/{c['code']}/{slugify(r)}/",
+                              "permanent": True})
+    for (code, vslug) in sorted(COMBOS):
+        redirects.append({"source": f"/{code}/{vslug}/",
+                          "destination": f"/countries/{code}/visas/{vslug}/",
+                          "permanent": True})
+    for old, new in data.CATEGORY_VISA_SLUGS.items():
+        if old in EXPLORE_SLUGS: continue
+        redirects.append({"source": f"/visa-types/{old}/",
+                          "destination": f"/visas/{new}/", "permanent": True})
+    for a in ARTICLES:  # every earlier article URL style 301s to canonical
+        if a["url"] != f"/articles/{a['slug']}/":
+            redirects.append({"source": f"/articles/{a['slug']}/",
+                              "destination": a["url"], "permanent": True})
+        if not a.get("global"):
+            redirects.append({
+                "source": f"/{a['countries'][0]}/{a['related_visa']}/{a['slug']}/",
+                "destination": a["url"], "permanent": True})
+    for r in redirects:  # explicit 301 (Vercel permanent:true emits 308)
+        r.pop("permanent", None); r["statusCode"] = 301
     (ROOT / "vercel.json").write_text(json.dumps({
         "$schema": "https://openapi.vercel.sh/vercel.json", "cleanUrls": True,
-        "trailingSlash": True,
+        "trailingSlash": True, "redirects": redirects,
         "headers": [
             {"source": "/(.*)", "headers": [
                 {"key": "X-Content-Type-Options", "value": "nosniff"},
@@ -1915,6 +2761,8 @@ def main():
     print(f"Named routes: {sum(len(v) for v in data.NAMED_ROUTES.values())} "
           f"across {len(data.NAMED_ROUTES)} countries")
     print(f"Search index entries: {len(search_index)}")
+    print(f"Visa pages: {len(data.VISA_PAGES)}  Combo pages: {len(COMBOS)}  "
+          f"Articles published: {len(ARTICLES)}  Redirects: {len(redirects)}")
     return 0
 
 if __name__ == "__main__":

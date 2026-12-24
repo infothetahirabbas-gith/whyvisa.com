@@ -54,7 +54,9 @@
     if(!dest){window.location.href='/countries/';return;}
     var q=[]; if(purpose)q.push('purpose='+encodeURIComponent(purpose));
     if(nat)q.push('nationality='+encodeURIComponent(nat));
-    window.location.href='/countries/'+dest+'/'+(q.length?'?'+q.join('&'):'');
+    var combos=(hero.getAttribute('data-combos')||'').split(',');
+    if(purpose&&combos.indexOf(dest+':'+purpose)>-1){window.location.href='/'+dest+'/'+purpose+'/';return;}
+    window.location.href='/'+dest+'/'+(q.length?'?'+q.join('&'):'');
   });
 
   // Region filter (country directory)
@@ -95,7 +97,7 @@
         '<div class="link-grid">'+hits.slice(0,120).map(function(it){
           return '<a href="'+it.url+'">'+it.title+'<br><small>'+it.type+'</small></a>';
         }).join('')+'</div>';
-    }).catch(function(){results.innerHTML='<p>Search index could not be loaded. Browse <a href="/countries/">countries</a> or <a href="/visa-types/">visa types</a>.</p>';});
+    }).catch(function(){results.innerHTML='<p>Search index could not be loaded. Browse <a href="/countries/">countries</a> or <a href="/visas/">visa types</a>.</p>';});
   }
 })();
 
@@ -245,4 +247,105 @@
   }
   boxes.forEach(function(b){b.addEventListener('change',update);});
   update();
+})();
+
+// Article archive: search + country/category/topic filters, date/title sort,
+// load-more pagination (8 at a time). Works on /articles/ and filtered archives.
+(function(){
+  var grid=document.getElementById('articleGrid');
+  if(!grid)return;
+  var cards=Array.prototype.slice.call(grid.querySelectorAll('.article-card'));
+  var search=document.getElementById('artSearch'),country=document.getElementById('artCountry'),
+      category=document.getElementById('artCategory'),topic=document.getElementById('artTopic'),
+      sort=document.getElementById('artSort'),more=document.getElementById('artMore'),
+      count=document.getElementById('artCount');
+  var shown=8;
+  function apply(reset){
+    if(reset)shown=8;
+    var q=(search.value||'').trim().toLowerCase();
+    var hits=cards.filter(function(card){
+      if(q&&card.textContent.toLowerCase().indexOf(q)===-1)return false;
+      if(country.value&&card.getAttribute('data-country')!==country.value)return false;
+      if(category.value&&card.getAttribute('data-category')!==category.value&&
+         card.getAttribute('data-visa')!==category.value)return false;
+      if(topic.value&&card.getAttribute('data-topic')!==topic.value)return false;
+      return true;
+    });
+    hits.sort(function(a,b){
+      if(sort.value==='old')return a.getAttribute('data-date')<b.getAttribute('data-date')?-1:1;
+      if(sort.value==='title')return a.getAttribute('data-title')<b.getAttribute('data-title')?-1:1;
+      return a.getAttribute('data-date')>b.getAttribute('data-date')?-1:1;
+    });
+    cards.forEach(function(c){c.style.display='none';});
+    hits.slice(0,shown).forEach(function(c){c.style.display='';grid.appendChild(c);});
+    if(count)count.textContent='Showing '+Math.min(shown,hits.length)+' of '+hits.length+' articles.';
+    if(more)more.style.display=hits.length>shown?'':'none';
+  }
+  [search,country,category,topic,sort].forEach(function(el){
+    if(el)el.addEventListener('input',function(){apply(true);});
+    if(el)el.addEventListener('change',function(){apply(true);});
+  });
+  if(more)more.addEventListener('click',function(){shown+=8;apply(false);});
+  apply(true);
+})();
+
+// Listing search on category/guide archive heroes: filters article cards on page.
+(function(){
+  var inputs=document.querySelectorAll('.listing-search');
+  inputs.forEach(function(input){
+    input.addEventListener('input',function(){
+      var q=input.value.trim().toLowerCase();
+      document.querySelectorAll('.article-card').forEach(function(card){
+        card.style.display=(!q||card.textContent.toLowerCase().indexOf(q)>-1)?'':'none';
+      });
+    });
+  });
+})();
+
+// Newsletter: honest local-only preparation, no fake subscribe success.
+(function(){
+  var f=document.getElementById('newsletterForm'); if(!f)return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=document.getElementById('nlEmail').value.trim();
+    var note=document.getElementById('nlNote');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){note.textContent='Please enter a valid email address.';return;}
+    note.textContent='Signup prepared for '+email+'. This website does not send or store subscriptions; copy this address into your preferred channel to reach us.';
+  });
+})();
+// Header search autocomplete: grouped real index suggestions, keyboard nav, clear.
+(function(){
+  var input=document.getElementById('headerSearchInput'),box=document.getElementById('searchSuggest'),
+      clear=document.getElementById('searchClear');
+  if(!input||!box)return;
+  var index=null,active=-1;
+  function load(){if(index)return Promise.resolve(index);
+    return fetch('/search-index.json').then(function(r){return r.json();}).then(function(d){index=d;return d;});}
+  function render(q){
+    if(!q){box.hidden=true;input.setAttribute('aria-expanded','false');return;}
+    load().then(function(d){
+      var hits=d.filter(function(it){return (it.title+' '+it.type+' '+(it.keywords||'')).toLowerCase().indexOf(q)>-1;}).slice(0,12);
+      if(!hits.length){box.innerHTML='<p>No results for this search. Try a country, visa type or guide.</p>';}
+      else{
+        var groups={};hits.forEach(function(h){(groups[h.type]=groups[h.type]||[]).push(h);});
+        box.innerHTML=Object.keys(groups).map(function(g){
+          return '<h4>'+g+'</h4>'+groups[g].map(function(h){
+            return '<a role="option" href="'+h.url+'">'+h.title+'</a>';}).join('');
+        }).join('');
+      }
+      box.hidden=false;input.setAttribute('aria-expanded','true');active=-1;
+    });
+  }
+  input.addEventListener('input',function(){render(input.value.trim().toLowerCase());});
+  input.addEventListener('keydown',function(e){
+    var links=box.querySelectorAll('a');
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();if(!links.length)return;
+      active=e.key==='ArrowDown'?Math.min(active+1,links.length-1):Math.max(active-1,0);
+      links.forEach(function(a,i){a.classList.toggle('active',i===active);});
+    }else if(e.key==='Enter'&&active>-1&&links[active]){e.preventDefault();window.location.href=links[active].href;}
+    else if(e.key==='Escape'){box.hidden=true;}
+  });
+  if(clear)clear.addEventListener('click',function(){input.value='';box.hidden=true;input.focus();});
+  document.addEventListener('click',function(e){if(!e.target.closest('.header-search'))box.hidden=true;});
 })();

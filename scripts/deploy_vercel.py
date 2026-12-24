@@ -9,7 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEAM = "team_ytPYZjGiLsnM3GiHvnmDgMry"
 PROJECT = "whyvisa-com"
 EXCLUDE_FILES = {"build.py", "data.py", "README.md", ".gitignore", "Makefile"}
-EXCLUDE_DIRS = {"scripts", "docs", ".github", "__pycache__", ".git"}
+EXCLUDE_DIRS = {"scripts", "docs", "content", ".github", "__pycache__", ".git"}
 files = []
 for p in sorted(ROOT.rglob("*")):
     rel = p.relative_to(ROOT)

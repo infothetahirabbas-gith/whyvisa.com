@@ -79,7 +79,7 @@ def main():
         title = html.unescape((re.search(r"<title>(.*?)</title>", text, re.S) or [None, ""])[1].strip())
         meta = html.unescape((re.search(r'name="description" content="(.*?)"', text) or [None, ""])[1])
         titles[title] += 1; metas[meta] += 1
-        main_html = (re.search(r"<main>(.*?)</main>", text, re.S) or [None, ""])[1]
+        main_html = (re.search(r"<main[^>]*>(.*?)</main>", text, re.S) or [None, ""])[1]
         h1s = re.findall(r"<h1[^>]*>(.*?)</h1>", text, re.S)
         headings = [(int(l), strip_tags(t)) for l, t in
                     re.findall(r"<h([1-6])[^>]*>(.*?)</h\1>", text, re.S)]
@@ -132,7 +132,7 @@ def main():
         chk("meta present", 4, bool(d["meta"]))
         chk("meta unique", 4, metas[d["meta"]] == 1)
         chk("meta 140-160 chars", 4, 140 <= len(d["meta"]) <= 160)
-        chk("canonical self-referencing", 5, d["canonical"] == BASE + u)
+        chk("canonical self-referencing", 5, None if u == "/404/" else d["canonical"] == BASE + u)
         chk("indexability correct", 3,
             d["indexable"] == (u not in ("/search/", "/404/")))
         chk("one H1", 5, len(d["h1s"]) == 1)

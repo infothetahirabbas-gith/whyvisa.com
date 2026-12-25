@@ -279,11 +279,11 @@ def header():
 <aside class="drawer" id="drawer" aria-label="Mobile menu">
 <button class="icon-btn" id="drawerClose" aria-label="Close menu">✕ Close</button>
 <a href="/">Home</a>
-<details><summary aria-expanded="false"><span>Countries</span><span class="drawer-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>{drawer_countries}<a href="/countries/"><strong>View All Countries</strong></a></details>
-<details><summary aria-expanded="false"><span>Visas</span><span class="drawer-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>{drawer_types}<a href="/visa-types/"><strong>View All Visa Types</strong></a></details>
-<details><summary aria-expanded="false"><span>Guide</span><span class="drawer-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>{guides}</details>
-<details><summary aria-expanded="false"><span>Immigration</span><span class="drawer-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>{imm}</details>
-<details><summary aria-expanded="false"><span>Resources</span><span class="drawer-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>{res}</details>
+<details><summary><span>Countries</span><span class="drawer-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>{drawer_countries}<a href="/countries/"><strong>View All Countries</strong></a></details>
+<details><summary><span>Visas</span><span class="drawer-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>{drawer_types}<a href="/visa-types/"><strong>View All Visa Types</strong></a></details>
+<details><summary><span>Guide</span><span class="drawer-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>{guides}</details>
+<details><summary><span>Immigration</span><span class="drawer-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>{imm}</details>
+<details><summary><span>Resources</span><span class="drawer-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>{res}</details>
 <a href="/about/">About</a><a href="/contact/">Contact</a>
 <a href="/search/">Search</a>
 </aside>"""
@@ -314,13 +314,12 @@ def footer():
   ("Terms &amp; Conditions", "/terms/"), ("Disclaimer", "/disclaimer/"),
   ("Corrections Policy", "/corrections/")])}
 </div>
-<div class="newsletter"><p class="foot-head">Visa Updates Newsletter</p>
-<p>Prepare a newsletter signup enquiry. This website does not send or store
-subscriptions directly and does not publish a direct email address.</p>
-<form id="newsletterForm"><label for="nlEmail">Your email</label>
-<input id="nlEmail" type="email" autocomplete="email" placeholder="you@example.com">
-<button class="btn gold" type="submit">Prepare Signup</button>
-<p class="form-note" id="nlNote" role="status"></p></form></div>
+<div class="newsletter"><p class="foot-head">Visa Updates</p>
+<p>Follow verified changes through our published articles and news hubs.
+This website does not collect email subscriptions.</p>
+<p><a class="btn gold" href="/articles/">Latest Articles</a>
+<a class="btn" href="/visa-news/">Visa News</a>
+<a class="btn" href="/immigration-updates/">Immigration Updates</a></p></div>
 <div class="bottom-bar"><span>© <span id="year"></span> WhyVisa.com: Visa guidance, simplified. General information only, not legal advice.</span>
 <span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms &amp; Conditions</a> · <a href="/disclaimer/">Disclaimer</a></span></div>
 </div></footer>
@@ -408,7 +407,7 @@ def seo_desc(desc):
     return desc
 
 def page(url, title, desc, body, crumbs=None, schema=None, index_type=None, keywords="",
-         noindex=False, og_type="website", og_image="/assets/images/hero.webp"):
+         noindex=False, og_type="website", og_image="/assets/images/hero.webp", canonical_tag=True):
     """url like /countries/canada/ ; writes <url>index.html"""
     canonical = BASE + url
     title = seo_title(title)
@@ -510,7 +509,7 @@ def page(url, title, desc, body, crumbs=None, schema=None, index_type=None, keyw
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="{robots}">
-<link rel="canonical" href="{canonical}">
+{"<link rel=\"canonical\" href=\"" + canonical + "\">" if canonical_tag else ""}
 <meta name="theme-color" content="#0B1F3A">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -527,9 +526,10 @@ def page(url, title, desc, body, crumbs=None, schema=None, index_type=None, keyw
 <meta name="twitter:image" content="{BASE}{og_image}">
 <link rel="stylesheet" href="/styles.css?v={CSS_V}">{schema_html}
 </head><body>
+<a class="skip-link" href="#main">Skip to main content</a>
 {header()}
 {crumb_html}
-<main>{body}</main>
+<main id="main">{body}</main>
 {footer()}
 <script src="/script.js?v={JS_V}" defer></script>
 </body></html>"""
@@ -897,11 +897,12 @@ def country_purpose_html(c):
                       f'purpose yet, check the official authority before assuming a route '
                       f'exists.</p><a class="more" href="/visas/{vslug}/">'
                       f'{esc(VISA_BY_SLUG[vslug][1])} guide →</a></article>')
-    return (f"<h2>{esc(name)} visas by purpose</h2>"
+    return (f'<h2 id="visas-by-purpose">{esc(name)} visas by purpose</h2>'
             f"<p>Tourist, student, work, business, family and immigration information for "
             f"{esc(name)}, linked to a country-specific page only where catalogued named "
             f"routes support it.</p>"
-            f'<div class="cards">{cards}</div>')
+            f'<div class="cards">{cards}</div>'
+            f'<p><a class="btn" href="/countries/{code}/visas/">All {esc(name)} visa options</a></p>')
 
 # ---------- countries ----------
 def build_countries():
@@ -1213,6 +1214,34 @@ TOPIC_INTRO = {
  "Visa Glossary": "Plain-language definitions of common immigration terms: visa, eVisa, ETA, "
                   "residence permit, sponsorship, dependant, settlement and more.",
 }
+GUIDE_DETAIL = {
+ "Visa Application Process": "The sequence matters more than speed. Most systems move through route selection, eligibility screening, form completion, fee payment, biometrics or document submission, decision, and only then travel planning. Skipping the route-selection step is the commonest cause of wasted fees, because a form submitted under the wrong category is usually assessed exactly as submitted. Keep a copy of every answer and upload, note reference numbers, and never book non-refundable travel on the assumption of approval.",
+ "Visa Requirements": "Requirements are not a single list. They combine nationality rules, purpose rules and personal circumstances, so two applicants for the same destination can face different evidence. Read requirements in three layers: whether permission is needed at all, which route fits the purpose, and what evidence proves each criterion. Where a criterion is financial, the format and period of evidence usually matter as much as the amount, which is why official wording should be followed literally.",
+ "Required Documents": "Document preparation is evidence matching, not volume. Each document should prove a stated criterion: identity, purpose, funds, ties, sponsorship or qualifications. Translations, name variations and date formats cause avoidable delays when they are inconsistent across documents. Build a checklist from the official route page, name files clearly, and keep originals available even when scans are uploaded, because authorities can ask to see them later.",
+ "Visa Fees": "A visa fee is only one possible cost. Application centres, biometrics, translations, tests, courier return and optional priority services can each add separate charges, and some are paid to third parties rather than the government. Before paying anyone, separate the official government fee from service charges, confirm the currency and payment method on the official site, and treat any promise of approval for extra money as a warning sign.",
+ "Visa Processing Times": "Processing estimates usually start when a complete application and biometrics are received, not when a form is first opened. Incomplete evidence, verification checks and peak seasons extend timelines, and some routes publish service standards rather than guarantees. Plan backwards from travel dates with a buffer, respond quickly to requests for further evidence, and avoid withdrawing and reapplying purely for speed without official advice, since that can restart the clock.",
+ "Visa Interview Preparation": "An interview tests consistency between the form, the documents and your spoken answers. Prepare by reviewing exactly what you submitted: purpose, dates, funding, employment or study plans, and ties to home. Answer the question asked, briefly and truthfully, and do not memorise scripts or invent details. If you do not understand a question, ask for it to be repeated rather than guessing, and bring the documents the appointment notice specifies.",
+ "Visa Rejection Reasons": "Refusals usually cite evidence gaps rather than personal judgement: purpose not established, funds not evidenced in the required format, weak ties, inconsistent history, or documents that do not prove the claimed job, course or relationship. Read the refusal notice line by line and map each reason to the evidence submitted before deciding next steps. Reapplying with the same evidence rarely changes the outcome; addressing each stated reason with stronger, verifiable evidence is the productive path.",
+ "Visa Appeal Process": "Appeal, administrative review and reapplication are different remedies with different deadlines and grounds. Some decisions carry a right of appeal, some allow review of caseworking errors only, and some allow neither, leaving a fresh application. The refusal notice states which remedy applies and the time limit, and missing that limit can close the option. Because deadlines are short and rules are route-specific, verify the remedy on the official source immediately after a refusal.",
+ "Visa Extension": "Extending stay is a new application, not an automatic continuation. Most systems require applying before current permission expires, meeting the route conditions again, and sometimes showing changed circumstances have not broken the original purpose. Overstaying while deciding can damage future applications, so diarise expiry dates early and check whether the route allows in-country extension at all, since some visitor routes do not.",
+ "Visa Renewal": "Renewal usually means a fresh grant under current rules, which may have changed since the first approval. Evidence that satisfied an earlier application may no longer match updated criteria, fees or document formats. Treat renewal as a new application: re-read the current official criteria, refresh financial and employment evidence, and apply within the window the authority specifies so lawful status is not interrupted.",
+ "Visa Status Tracking": "Tracking tools show stages, not outcomes, and wording differs by system: submitted, under review, decision made and passport dispatched do not mean approval. Use only the official tracker or application centre named in your submission receipt, keep reference numbers private, and be cautious of unofficial sites charging for status information that the authority provides free. A long silence usually means checks are ongoing rather than a hidden decision.",
+ "Travel Insurance Guide": "Insurance requirements vary: some routes require specific medical cover as a condition, others only recommend it. Where cover is mandatory, the policy must match the stated minimum, territory and dates exactly, and a generic policy summary may not prove it. Even where optional, medical treatment abroad can cost far more than a policy, so compare cover for treatment, repatriation, cancellation and activities rather than price alone, and declare pre-existing conditions honestly.",
+ "Immigration Guide": "Immigration is the long-term side of the system: residence, settlement and citizenship, each with separate criteria and timelines. Time spent on a temporary route counts toward settlement only where the rules say so, and absences, income thresholds and language or knowledge tests can each affect eligibility. Map the whole pathway before choosing a first route, because an early choice that cannot lead to settlement may not serve a long-term plan.",
+}
+IMMIGRATION_DETAIL = {
+ "Permanent Residency": "Permanent residence is a settled status, not a long visa. It usually brings the right to live and work without route sponsorship, but it can lapse after long absences and can be revoked for serious criminality or deception. Most systems require a qualifying period on eligible routes, continuous lawful residence, and sometimes language, income or integration tests. Citizenship is a further, separate step with its own criteria.",
+ "Skilled Immigration": "Skilled routes select on human capital: qualifications, occupation demand, language ability, age, experience and sometimes a job offer or points score. Occupation lists and points tables change, so a profile that qualifies today may score differently after an update. Credential assessment by the named body is often required before qualifications count, and claimed experience must be evidenced, not merely stated.",
+ "Family Immigration": "Family routes balance the right to family life against sponsor income, accommodation, relationship genuineness and immigration history rules. Evidence of a genuine and subsisting relationship, sponsor status and adequate maintenance usually decides cases. Children, parents and adult dependants face stricter tests than partners in most systems, and switching from visitor status into family routes is restricted in many countries.",
+ "Employment Immigration": "Employment routes are usually employer-led: a licensed or approved sponsor, a genuine vacancy, salary thresholds and sometimes labour-market testing. The permission is often tied to the employer and role, so changing jobs can require a new application before starting. Self-employment and business activity are normally outside worker routes and need their own categories.",
+ "Investment Immigration": "Investment routes exchange significant, lawfully sourced capital for residence, but they are among the most scrutinised categories. Source-of-funds evidence, investment maintenance, job creation or fund rules and strict compliance reporting decide outcomes, and programmes open, close and reprice frequently. No investment guarantees citizenship unless the official programme states so, and due diligence on intermediaries is essential.",
+ "Business Immigration": "Business routes cover founders, entrepreneurs and owners who will actively run a venture, distinct from passive investors and employees. Business plans, innovation or endorsement tests, available funds and genuine trading evidence are typical decision points. A registered company alone proves little; authorities look for real activity, premises, customers and the applicant's own role in running it.",
+ "Citizenship & Naturalisation": "Naturalisation normally follows years of lawful residence and settled status, with absence limits, language and knowledge requirements, good-character rules and sometimes renunciation questions under the applicant's existing nationality law. Dual nationality is allowed by some countries and forbidden by others, so both legal systems must be checked before applying. Citizenship by descent, birth and marriage follow entirely separate rules.",
+ "Residence Permits": "A residence permit is the document or status proving lawful residence for a defined purpose and period. Permits are renewed against current criteria, can carry work or study conditions, and must usually be updated after changes of address, employer or family status. Holding a permit is not permanent residence unless the permit type says so, and expiry without renewal can break lawful status.",
+ "Work Permits": "Work permits authorise a specific job, employer or sector rather than work in general. Quotas, salary floors, shortage lists and employer compliance duties shape most systems, and working outside permit conditions can end both the job and the status. Seasonal, intra-company and highly skilled permits are separate instruments with different durations and family rights.",
+ "Immigration Pathways": "A pathway is the sequence from first entry to settlement and possibly citizenship, and each step has its own gate. Choosing a first route without checking whether it leads anywhere is a common and expensive mistake. Map duration, renewals, dependant rights, settlement eligibility and absence rules for the whole sequence, then verify each gate on the official route pages before committing.",
+}
+
 def build_topics(section, items, label):
     if section == "guides":
         build_guides()
@@ -1281,6 +1310,7 @@ official criteria, prepare documents to the official checklist, apply through th
 channel, and comply with the conditions if granted. The details, names, thresholds, evidence and
 timelines, are route-specific and change, which is why this guide never substitutes invented
 figures for official ones.</p>
+{('<h2>Key points on ' + esc(t.lower()) + '</h2><p>' + esc(IMMIGRATION_DETAIL[t]) + '</p>') if t in IMMIGRATION_DETAIL else ''}
 <h2>What to verify officially</h2>
 <ul><li>Whether the route exists for your destination and is currently open.</li>
 <li>Eligibility criteria for your nationality and circumstances.</li>
@@ -1974,7 +2004,7 @@ controls what you must submit.</p>
 
 <section class="section alt resources-section" data-section="7"><div class="wrap">
 <p class="eyebrow">Choose well</p><h2>Compare Visa Routes Fairly</h2>
-<div class="table-wrap"><table><thead><tr><th>Criterion</th><th>Question</th><th>Official source</th></tr></thead>
+<div class="table-wrap"><table><thead><tr><th scope="col">Criterion</th><th scope="col">Question</th><th scope="col">Official source</th></tr></thead>
 <tbody>
 <tr><td>Purpose</td><td>Does the route match your real purpose?</td><td>Route description</td></tr>
 <tr><td>Eligibility</td><td>Do you meet every criterion with evidence?</td><td>Official eligibility list</td></tr>
@@ -2078,7 +2108,7 @@ Questions or corrections are welcome through the contact form.</p>
             head, cols, rows = info["table"]
             trs = "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>" for r in rows)
             detail = (f'<h3>{esc(head)}</h3><div class="table-wrap"><table><thead><tr>'
-                      + "".join(f"<th>{esc(c)}</th>" for c in cols)
+                      + "".join(f"<th scope=\"col\">{esc(c)}</th>" for c in cols)
                       + f"</tr></thead><tbody>{trs}</tbody></table></div>")
         steps = "".join(
             f'<div class="step"><h3>Step {i}</h3><p>{esc(s)}</p></div>'
@@ -2663,6 +2693,7 @@ width="1200" height="675" alt="{esc(alt)}" fetchpriority="high" decoding="async"
 country, visa category and combo pages. Fees, processing times and eligibility are
 never invented: check the official immigration authority linked in each article.
 Last reviewed by WhyVisa: {data.LAST_REVIEWED}.</p>
+{('<h2>Guide focus: ' + esc(g) + '</h2><p>' + esc(GUIDE_DETAIL[g]) + '</p>') if g in GUIDE_DETAIL else ''}
 <h2>What to Check Before You Apply</h2>
 <p>{esc(intro)} Immigration rules are national, so a general guide can explain the
 concepts, document groups and decision points, but the binding criteria always come
@@ -3013,7 +3044,7 @@ destination immigration authority, and a visa does not guarantee entry.</p>
 <a class="btn" href="/visa-types/">Browse visa types</a></p>
 </div></section>"""
     doc = page("/404/", "Page Not Found | WhyVisa.com", "The page you requested was not found on WhyVisa.com.",
-               body, crumbs=[("Page Not Found", None)], index_type=None, noindex=True)
+               body, crumbs=[("Page Not Found", None)], index_type=None, noindex=True, canonical_tag=False)
     (ROOT / "404.html").write_text(doc, encoding="utf-8")
     shutil.rmtree(ROOT / "404", ignore_errors=True)
     pages.pop()  # 404 is a file, not a sitemap page
@@ -3147,7 +3178,10 @@ def main():
                 {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
                 {"key": "X-Frame-Options", "value": "SAMEORIGIN"},
                 {"key": "Permissions-Policy",
-                 "value": "camera=(), microphone=(), geolocation=(), payment=()"}]},
+                 "value": "camera=(), microphone=(), geolocation=(), payment=()"},
+                {"key": "Content-Security-Policy",
+                 "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'self'"},
+                {"key": "Cross-Origin-Opener-Policy", "value": "same-origin"}]},
             {"source": "/(styles.css|script.js|favicon.svg|favicon.ico|favicon-16x16.png|favicon-32x32.png|apple-touch-icon.png|android-chrome-192x192.png|android-chrome-512x512.png|site.webmanifest)",
              "headers": [{"key": "Cache-Control",
                           "value": "public, max-age=3600, must-revalidate"}]},

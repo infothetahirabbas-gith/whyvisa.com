@@ -80,9 +80,12 @@ for p in html_files:
     d = re.search(r'name="description" content="(.*?)"', text)
     if not d or not (60 <= len(d.group(1)) <= 165):
         seo_fail.append(f"meta description length {len(d.group(1)) if d else 0}: {rel}")
-    for needle in ('rel="canonical"', 'rel="icon" href="/favicon.svg"',
-                   'rel="manifest" href="/site.webmanifest"', 'name="theme-color"', 'name="twitter:card"',
-                   'property="og:title"', 'name="robots"'):
+    needles = ['rel="icon" href="/favicon.svg"',
+               'rel="manifest" href="/site.webmanifest"', 'name="theme-color"', 'name="twitter:card"',
+               'property="og:title"', 'name="robots"']
+    if str(rel) != "404.html":  # 404 must not canonicalise to a non-existent /404/
+        needles.append('rel="canonical"')
+    for needle in needles:
         if needle not in text:
             seo_fail.append(f"missing {needle}: {rel}")
 for asset in ("favicon.svg", "favicon.ico", "favicon-16x16.png", "favicon-32x32.png",

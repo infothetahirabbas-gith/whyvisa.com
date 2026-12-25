@@ -53,7 +53,7 @@ CATEGORIES = [
   "Technical Education Visa","Language Course Visa","Short-Term Study Visa","Long-Term Study Visa",
   "Internship Visa","Academic Visitor Visa","Research Scholar Visa","Student Dependant Visa",
   "Student Guardian Visa","Graduate Trainee Visa","Teaching Assistant Visa"]),
- ("G","family-relationship","Family & Relationship","‍‍","Spouses, partners, children, parents and family reunion.",[
+ ("G","family-relationship","Family & Relationship","","Spouses, partners, children, parents and family reunion.",[
   "Spouse Visa","Marriage Visa","Fiancé Visa","Fiancée Visa","Partner Visa","Civil Partner Visa",
   "Family Reunion Visa","Family Reunification Visa","Family Visit Visa","Family Settlement Visa",
   "Dependant Visa","Dependant Child Visa","Parent Visa","Adult Dependant Relative Visa","Child Visa",
@@ -119,7 +119,7 @@ CATEGORIES = [
   "Retirement Visa","Pensioner Visa","Retiree Residence Permit","Financially Independent Person Visa",
   "Self-Sufficient Residence Visa","Non-Lucrative Residence Visa","Long-Term Resident Visa",
   "Private Means Residence Visa","Passive Income Residence Visa","Extended Stay Residence Visa"]),
- ("T","special-professional-household","Special Professional & Household","‍","Household staff, consultants and special talent.",[
+ ("T","special-professional-household","Special Professional & Household","","Household staff, consultants and special talent.",[
   "Nanny Visa","Domestic Employee Accompanying Employer Visa","Personal Assistant Visa",
   "Private Household Staff Visa","Family Office Employee Route","Professional Consultant Visa",
   "Technical Specialist Visa","Expert Assignment Visa","Short-Term Business Assignment Visa",

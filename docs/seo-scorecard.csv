@@ -1,5 +1,5 @@
 url,type,score,failed_checks
-/404/,404,86.7,OG image page-relevant; not orphan (inbound main link); content depth >=300 words
+/404/,404,86.0,OG image page-relevant; not orphan (inbound main link); content depth >=300 words
 /search/,Search,86.7,OG image page-relevant; not orphan (inbound main link); content depth >=300 words
 /,Homepage,100.0,
 /about/,About,100.0,

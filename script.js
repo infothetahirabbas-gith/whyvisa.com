@@ -1,4 +1,28 @@
 // WhyVisa.com: navigation, search, filters
+function wvEsc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function wvSearch(index,q,limit){
+  var toks=q.toLowerCase().split(/\s+/).filter(Boolean);
+  if(!toks.length)return [];
+  var scored=[];
+  index.forEach(function(it){
+    var title=it.title.toLowerCase(),hay=(it.title+' '+it.type+' '+(it.keywords||'')).toLowerCase(),score=0;
+    var syn={uk:['uk','united kingdom'],usa:['usa','united states'],uae:['uae','united arab emirates'],
+      america:['america','united states'],britain:['britain','united kingdom']};
+    for(var i=0;i<toks.length;i++){
+      var alts=syn[toks[i]]||[toks[i]],hit=-1;
+      for(var j=0;j<alts.length;j++){if(hay.indexOf(alts[j])>-1){hit=j;break;}}
+      if(hit===-1){score-=100;continue;}
+      score+=title.indexOf(alts[hit])===0?5:(title.indexOf(alts[hit])>-1?3:1);
+    }
+    if(title.indexOf(q.toLowerCase())>-1)score+=4;
+    if(/^(Country|Country visa|Visa category|Explore category)$/.test(it.type))score+=2;
+    scored.push({it:it,score:score});
+  });
+  var full=scored.filter(function(x){return x.score>0;});
+  var pool=full.length?full:scored.filter(function(x){return x.score>-100;});
+  pool.sort(function(a,b){return b.score-a.score;});
+  return pool.slice(0,limit||120).map(function(x){return x.it;});
+}
 (function(){
   var y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
 
@@ -34,17 +58,9 @@
   if(burger) burger.addEventListener('click',function(){drawer.classList.add('open');scrim.classList.add('open');burger.setAttribute('aria-expanded','true');});
   if(scrim) scrim.addEventListener('click',closeDrawer);
   var dClose=document.getElementById('drawerClose'); if(dClose) dClose.addEventListener('click',closeDrawer);
-  // Drawer submenus: keep aria-expanded in sync (arrow rotates via CSS)
-  if(drawer) drawer.querySelectorAll('details').forEach(function(d){
-    var sum=d.querySelector('summary');
-    if(!sum)return;
-    sum.setAttribute('aria-expanded',d.open?'true':'false');
-    d.addEventListener('toggle',function(){
-      sum.setAttribute('aria-expanded',d.open?'true':'false');
-    });
-  });
-
-  // Hero visa search -> destination country page
+  // Hero visa search -> canonical combo or country purpose section.
+  // Nationality is carried through and explained on the destination page,
+  // because requirements differ by passport.
   var hero=document.getElementById('heroSearch');
   if(hero) hero.addEventListener('submit',function(e){
     e.preventDefault();
@@ -52,12 +68,27 @@
     var purpose=document.getElementById('purpose').value;
     var nat=document.getElementById('nationality').value;
     if(!dest){window.location.href='/countries/';return;}
-    var q=[]; if(purpose)q.push('purpose='+encodeURIComponent(purpose));
-    if(nat)q.push('nationality='+encodeURIComponent(nat));
+    var q=nat&&nat!=='other'?'?nationality='+encodeURIComponent(nat):'';
     var combos=(hero.getAttribute('data-combos')||'').split(',');
-    if(purpose&&combos.indexOf(dest+':'+purpose)>-1){window.location.href='/'+dest+'/'+purpose+'/';return;}
-    window.location.href='/'+dest+'/'+(q.length?'?'+q.join('&'):'');
+    if(purpose&&combos.indexOf(dest+':'+purpose)>-1){
+      window.location.href='/countries/'+dest+'/visas/'+purpose+'/'+q;return;}
+    window.location.href='/countries/'+dest+'/'+q+(purpose?'#visas-by-purpose':'');
   });
+
+  // Destination pages: explain the nationality carried from hero search.
+  (function(){
+    var nat=new URLSearchParams(window.location.search).get('nationality');
+    if(!nat||!/^\/countries\//.test(window.location.pathname))return;
+    var main=document.querySelector('main'); if(!main)return;
+    var note=document.createElement('div');
+    note.className='note';note.setAttribute('role','status');
+    note.innerHTML='<p><strong>Your nationality selection matters.</strong> '+
+      'Visa requirements, documents and fees differ by passport and residence status. '+
+      'Use this page to identify the route, then confirm the exact criteria for your '+
+      'nationality on the official immigration authority before applying or paying anyone.</p>';
+    var wrap=main.querySelector('.wrap')||main;
+    wrap.insertBefore(note,wrap.firstChild);
+  })();
 
   // Region filter (country directory)
   var filterBtns=document.querySelectorAll('[data-filter]');
@@ -88,14 +119,13 @@
     var q=(params.get('q')||'').trim().toLowerCase();
     var input=document.getElementById('searchInput'); if(input) input.value=params.get('q')||'';
     fetch('/search-index.json').then(function(r){return r.json();}).then(function(index){
-      var hits=q?index.filter(function(it){
-        return (it.title+' '+it.type+' '+(it.keywords||'')).toLowerCase().indexOf(q)>-1;
-      }):[];
+      var hits=q?wvSearch(index,q,1000):[];
       if(!q){results.innerHTML='<p class="lead">Type a country, visa type or guide topic above to search the catalogue.</p>';return;}
-      if(!hits.length){results.innerHTML='<p class="lead">No matches for “'+q+'”. Try a country name (e.g. Canada) or a purpose (e.g. student, work, tourist).</p>';return;}
-      results.innerHTML='<p><strong>'+hits.length+' result'+(hits.length>1?'s':'')+'</strong> for “'+q+'”</p>'+
+      if(!hits.length){results.innerHTML='<p class="lead">No matches for “'+wvEsc(q)+'”. Try a country name (e.g. Canada) or a purpose (e.g. student, work, tourist).</p>';return;}
+      results.innerHTML='<p><strong>'+hits.length+' result'+(hits.length>1?'s':'')+'</strong> for “'+wvEsc(q)+'”'+
+        (hits.length>120?' (showing first 120, add more words to narrow)':'')+'</p>'+
         '<div class="link-grid">'+hits.slice(0,120).map(function(it){
-          return '<a href="'+it.url+'">'+it.title+'<br><small>'+it.type+'</small></a>';
+          return '<a href="'+wvEsc(it.url)+'">'+wvEsc(it.title)+'<br><small>'+wvEsc(it.type)+'</small></a>';
         }).join('')+'</div>';
     }).catch(function(){results.innerHTML='<p>Search index could not be loaded. Browse <a href="/countries/">countries</a> or <a href="/visas/">visa types</a>.</p>';});
   }
@@ -302,17 +332,6 @@
   });
 })();
 
-// Newsletter: honest local-only preparation, no fake subscribe success.
-(function(){
-  var f=document.getElementById('newsletterForm'); if(!f)return;
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var email=document.getElementById('nlEmail').value.trim();
-    var note=document.getElementById('nlNote');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){note.textContent='Please enter a valid email address.';return;}
-    note.textContent='Signup prepared for '+email+'. This website does not send or store subscriptions; copy this address into your preferred channel to reach us.';
-  });
-})();
 // Header search autocomplete: grouped real index suggestions, keyboard nav, clear.
 (function(){
   var input=document.getElementById('headerSearchInput'),box=document.getElementById('searchSuggest'),
@@ -324,13 +343,13 @@
   function render(q){
     if(!q){box.hidden=true;input.setAttribute('aria-expanded','false');return;}
     load().then(function(d){
-      var hits=d.filter(function(it){return (it.title+' '+it.type+' '+(it.keywords||'')).toLowerCase().indexOf(q)>-1;}).slice(0,12);
+      var hits=wvSearch(d,q,12);
       if(!hits.length){box.innerHTML='<p>No results for this search. Try a country, visa type or guide.</p>';}
       else{
         var groups={};hits.forEach(function(h){(groups[h.type]=groups[h.type]||[]).push(h);});
         box.innerHTML=Object.keys(groups).map(function(g){
-          return '<p class="nav-head">'+g+'</p>'+groups[g].map(function(h){
-            return '<a role="option" href="'+h.url+'">'+h.title+'</a>';}).join('');
+          return '<p class="nav-head">'+wvEsc(g)+'</p>'+groups[g].map(function(h){
+            return '<a role="option" href="'+wvEsc(h.url)+'">'+wvEsc(h.title)+'</a>';}).join('');
         }).join('');
       }
       box.hidden=false;input.setAttribute('aria-expanded','true');active=-1;

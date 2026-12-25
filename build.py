@@ -218,8 +218,24 @@ def country_img(slug):
         return f"/assets/images/countries/{slug}.webp"
     return "/assets/images/countries.webp"
 
+TOPIC_IMG = {
+ "travel-visitor": ("travel", "Travellers sightseeing in a historic coastal town"),
+ "business-commercial": ("business", "Professionals seated around a business meeting table"),
+ "religious-pilgrimage": ("religious", "Pilgrims at a holy site during religious travel"),
+ "employment-work": ("work", "Workers in safety helmets at a work site"),
+ "freelance-remote-work": ("remote", "Remote worker using a laptop in a cafe"),
+ "student-education": ("student", "University students on campus"),
+ "family-relationship": ("family", "A parent holding a baby, family visa guidance"),
+ "medical": ("medical", "A modern hospital building for medical travel"),
+ "transit": ("transit", "Passengers walking through an airport terminal"),
+ "investment-entrepreneurship": ("investment", "Modern financial district skyline with office towers"),
+}
+def topic_img(cslug):
+    name, alt = TOPIC_IMG.get(cslug, ("travel", "Travellers sightseeing in a historic coastal town"))
+    return f"/assets/images/topics/{name}.webp", alt
+
 # ---------- header / footer ----------
-def header():
+def header(current=""):
     mega_countries = "".join(
         f'<div><p class="nav-head">{esc(region)}</p>' +
         "".join(f'<a href="/countries/{slugify(n)}/">{esc(n)}</a>' for n, iso in items) +
@@ -238,35 +254,46 @@ def header():
         "".join(f'<a href="/visa-types/{cslug}/#{slugify(alias.get(label, label))}">{esc(label)}</a>'
                 for label, cslug in links) +
         "</div>" for group, links in data.MEGA_GROUPS)
-    def drop(label, inner, mega=False):
+    def drop(label, inner, mega=False, active=False, feat=None):
         cls = "drop mega" if mega else "drop"
-        body = f'<div class="mega-grid">{inner}</div>' if mega else inner
-        return (f'<div class="has-drop"><button class="nav-link" aria-expanded="false" '
+        feat_html = ""
+        if feat:
+            img, alt, href, cap = feat
+            feat_html = (f'<a class="mega-feat" href="{href}"><img src="{img}" width="560" height="315" '
+                         f'alt="{alt}" loading="lazy" decoding="async"><span>{cap}</span></a>')
+        body = f'<div class="mega-wrap">{feat_html}<div class="mega-grid">{inner}</div></div>' if mega else feat_html + inner
+        return (f'<div class="has-drop"><button class="nav-link{" active" if active else ""}" aria-expanded="false" '
                 f'aria-haspopup="true">{label} <span class="arrow">▾</span></button>'
                 f'<div class="{cls}">{body}</div></div>')
+    seg = current.strip("/").split("/")[0] if current.strip("/") else ""
+    def act(*segs): return " active" if seg in segs else ""
     guides = "".join(f'<a href="/guides/{slugify(g)}/">{esc(g)}</a>' for g in data.GUIDES)
     imm = "".join(f'<a href="/immigration/{slugify(g)}/">{esc(g)}</a>' for g in data.IMMIGRATION)
     res = "".join(f'<a href="/resources/{slugify(g)}/">{esc(g)}</a>' for g in data.RESOURCES)
-    drawer_countries = "".join(
-        f'<p class="nav-head">{esc(region)}</p>' +
-        "".join(f'<a href="/countries/{slugify(n)}/">{esc(n)}</a>' for n, iso in items)
-        for region, items in data.REGIONS)
+    drawer_countries = '<p class="nav-head">Popular</p>' + "".join(
+        f'<a href="/countries/{slugify(n)}/">{esc(n)}</a>' for n in data.POPULAR_COUNTRIES)
     drawer_types = "".join(
         f'<p class="nav-head">{esc(group)}</p>' +
         "".join(f'<a href="/visa-types/{cslug}/">{esc(label)}</a>' for label, cslug in links)
         for group, links in data.MEGA_GROUPS)
-    return f"""<header class="site-header"><div class="header-in">
+    return f"""<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<header class="site-header" id="siteHeader">
+<div class="topbar"><div class="topbar-in">
+<span>{len(COUNTRIES)} countries · {len(data.CATEGORIES)} visa categories · official-source checks, no invented fees</span>
+<span class="topbar-links"><a href="/articles/">Latest Articles</a><a href="/visa-news/">Visa News</a><a href="/guides/">Guide</a></span>
+</div></div>
+<div class="header-in">
 <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
 <a class="logo" href="/" aria-label="WhyVisa.com home">{logo_mark("H")}<span class="logo-text">Why<span>Visa</span><span class="logo-dot">.com</span><small>Visa guidance, simplified</small></span></a>
 <nav class="main-nav" aria-label="Main">
-<a class="nav-link" href="/">Home</a>
-{drop("Countries", mega_countries + '<div><p class="nav-head">Directory</p><a href="/countries/">View All Countries</a></div>', mega=True)}
-{drop("Visas", mega_types + '<div><p class="nav-head">Catalogue</p><a href="/visa-types/">View All Visa Types</a></div>', mega=True)}
-{drop("Guide", guides + '<a href="/guides/"><strong>All Visa Guides</strong></a>')}
-{drop("Immigration", imm + '<a href="/immigration/"><strong>All Immigration</strong></a>')}
-{drop("Resources", res + '<a href="/resources/"><strong>All Resources</strong></a>')}
-<a class="nav-link" href="/about/">About</a>
-<a class="nav-link" href="/contact/">Contact</a>
+<a class="nav-link{act() if current == "/" else ""}" href="/">Home</a>
+{drop("Countries", mega_countries + '<div><p class="nav-head">Directory</p><a href="/countries/">View All Countries</a></div>', mega=True, active=seg == "countries", feat=("/assets/images/countries.webp", "Airport departure board showing international flights", "/countries/", "Explore all 47 countries"))}
+{drop("Visas", mega_types + '<div><p class="nav-head">Catalogue</p><a href="/visa-types/">View All Visa Types</a></div>', mega=True, active=seg in ("visa-types", "visas"), feat=("/assets/images/categories.webp", "Assorted national passports ready for international travel", "/visa-types/", "Browse visa categories"))}
+{drop("Guide", guides + '<a href="/guides/"><strong>All Visa Guides</strong></a>', active=seg == "guides", feat=("/assets/images/guides.webp", "Visa documents and checklist on a desk", "/guides/", "Popular visa guides"))}
+{drop("Immigration", imm + '<a href="/immigration/"><strong>All Immigration</strong></a>', active=seg in ("immigration", "immigration-updates"))}
+{drop("Resources", res + '<a href="/resources/"><strong>All Resources</strong></a>', active=seg in ("resources", "articles", "visa-news"))}
+<a class="nav-link{act("about")}" href="/about/">About</a>
+<a class="nav-link{act("contact")}" href="/contact/">Contact</a>
 </nav>
 <button class="icon-btn search-icon-btn" id="searchToggle" aria-label="Search" title="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></button>
 <a class="btn primary header-cta" href="/visa-types/">Explore Visa Options</a>
@@ -277,7 +304,7 @@ def header():
 </header>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Mobile menu">
-<button class="icon-btn" id="drawerClose" aria-label="Close menu">✕ Close</button>
+<div class="drawer-top"><span class="drawer-brand">{logo_mark("D")}<b>WhyVisa<span>.com</span></b></span><button class="icon-btn" id="drawerClose" aria-label="Close menu">✕ Close</button></div>
 <a href="/">Home</a>
 <details><summary><span>Countries</span><span class="drawer-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>{drawer_countries}<a href="/countries/"><strong>View All Countries</strong></a></details>
 <details><summary><span>Visas</span><span class="drawer-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>{drawer_types}<a href="/visa-types/"><strong>View All Visa Types</strong></a></details>
@@ -527,13 +554,26 @@ def page(url, title, desc, body, crumbs=None, schema=None, index_type=None, keyw
 <link rel="stylesheet" href="/styles.css?v={CSS_V}">{schema_html}
 </head><body>
 <a class="skip-link" href="#main">Skip to main content</a>
-{header()}
+{header(url)}
 {crumb_html}
 <main id="main">{body}</main>
 {footer()}
 <script src="/script.js?v={JS_V}" defer></script>
 </body></html>"""
     doc = rewrite_urls(doc)
+    # Unique alt text per page: repeated images get a contextual suffix.
+    _seen = {}
+    def _uniq_alt(m):
+        alt = m.group(1)
+        _seen[alt] = _seen.get(alt, 0) + 1
+        if _seen[alt] == 1:
+            return m.group(0)
+        suffix = ["detail view", "another view", "close view", "wide view"][
+            min(_seen[alt] - 2, 3)]
+        return f'alt="{alt}, {suffix}"'
+    doc = re.sub(r'alt="([^"]+)"', _uniq_alt, doc)
+    # Minify inter-tag whitespace: faster pages, stays under deploy upload limit.
+    doc = re.sub(r">\s+<", "><", doc)
     out = ROOT / url.strip("/") / "index.html" if url != "/" else ROOT / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc, encoding="utf-8")
@@ -640,7 +680,9 @@ def build_home():
         + f'</p><a class="more" href="/countries/{BY_NAME[n]["slug"]}/">Explore Visas →</a></article>'
         for n in data.POPULAR_COUNTRIES)
     cat_cards = "".join(
-        f'<article class="card"><h3>{esc(c[2])}</h3>'
+        f'<article class="card"><img class="card-img" src="{topic_img(c[1])[0]}" width="720" height="450" '
+        f'alt="{esc(topic_img(c[1])[1])} for {esc(c[2].lower())} visas" loading="lazy" decoding="async">'
+        f'<h3>{esc(c[2])}</h3>'
         f'<p>{esc(c[4])}</p><span class="pill">{len(c[5])} catalogue entries</span>'
         f'<p><a class="more" href="/visa-types/{c[1]}/">Explore category →</a></p></article>'
         for c in data.CATEGORIES[:10])
@@ -656,6 +698,11 @@ def build_home():
     filters = '<button class="active" data-filter="All">All regions</button>' + "".join(
         f'<button data-filter="{esc(r)}">{esc(r)}</button>' for r, _ in data.REGIONS)
     guides = "".join(f'<a href="/guides/{slugify(g)}/">{esc(g)}</a>' for g in data.GUIDES[:8])
+    marquee = "".join(
+        f'<a class="marquee-item" href="/countries/{BY_NAME[n]["slug"]}/">'
+        f'<img src="/assets/images/flags/{BY_NAME[n]["iso"].lower()}.png" width="56" height="56" '
+        f'alt="Flag of {esc(n)}" loading="lazy" decoding="async">{esc(n)} visas</a>'
+        for n in data.POPULAR_COUNTRIES)
     faqs = [
         ("Is there one worldwide list of every visa?",
          "No. Each country has its own immigration laws, visa subclasses and named routes, and "
@@ -710,7 +757,7 @@ def build_home():
     faq_html, faq_schema = faq_block(faqs, heading=False)
     body = f"""
 <section class="hero">
-<img class="hero-bg" src="/assets/images/hero.webp" srcset="/assets/images/hero-960.webp 960w, /assets/images/hero.webp 1400w" sizes="100vw" width="1400" height="788" alt="Travellers in a modern airport terminal with a world route map and an aeroplane taking off at sunset" fetchpriority="high" decoding="async">
+<img class="hero-bg" src="/assets/images/hero.webp" srcset="/assets/images/hero-960.webp 960w, /assets/images/hero.webp 1400w" sizes="100vw" width="1400" height="788" alt="Travellers walking through a bright international airport departure terminal" fetchpriority="high" decoding="async">
 <div class="hero-shade" aria-hidden="true"></div>
 <svg class="route-lines" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 340 C 260 120, 520 380, 780 170 S 1120 90, 1240 150"/><path d="M-20 390 C 320 220, 620 420, 900 240 S 1140 170, 1240 210"/></svg>
 <div class="wrap">
@@ -736,16 +783,17 @@ official government references.</p>
 <div><b data-count="{sum(len(v) for v in data.NAMED_ROUTES.values())}">{sum(len(v) for v in data.NAMED_ROUTES.values())}</b><span>named country routes</span></div>
 </div></div></section>
 
+<div class="marquee" aria-label="Popular destinations"><div class="marquee-track" id="marqueeTrack">{marquee}</div></div>
 <section class="section"><div class="wrap">
 <p class="eyebrow">Start with a destination</p><h2>Popular Countries</h2>
-<figure class="section-media"><img src="/assets/images/countries.webp" srcset="/assets/images/countries-720.webp 720w, /assets/images/countries.webp 1200w" sizes="(max-width: 820px) 92vw, 1100px" width="1200" height="675" alt="City skylines of popular visa destination countries at dusk" loading="lazy" decoding="async"></figure>
+<figure class="section-media"><img src="/assets/images/countries.webp" srcset="/assets/images/countries-720.webp 720w, /assets/images/countries.webp 1200w" sizes="(max-width: 820px) 92vw, 1100px" width="1200" height="675" alt="Airport departure board listing international flights to visa destinations" loading="lazy" decoding="async"></figure>
 <div class="cards">{popular}</div>
 <p><a class="btn" href="/countries/">View all {len(COUNTRIES)} countries</a></p>
 </div></section>
 
 <section class="section alt"><div class="wrap">
 <p class="eyebrow">Start with a purpose</p><h2>Explore Visa Categories</h2>
-<figure class="section-media"><img src="/assets/images/categories.webp" srcset="/assets/images/categories-720.webp 720w, /assets/images/categories.webp 1200w" sizes="(max-width: 820px) 92vw, 1100px" width="1200" height="675" alt="Passport, boarding pass and laptop prepared for a visa application" loading="lazy" decoding="async"></figure>
+<figure class="section-media"><img src="/assets/images/categories.webp" srcset="/assets/images/categories-720.webp 720w, /assets/images/categories.webp 1200w" sizes="(max-width: 820px) 92vw, 1100px" width="1200" height="675" alt="Assorted national passports from different countries" loading="lazy" decoding="async"></figure>
 <div class="cards">{cat_cards}</div>
 <p><a class="btn" href="/visa-types/">View all {len(data.CATEGORIES)} categories (A-T)</a></p>
 </div></section>
@@ -774,7 +822,7 @@ last-verified date shown. Until an update is verified, use the official links on
 
 <section class="section"><div class="wrap">
 <p class="eyebrow">Learn before you apply</p><h2>Popular Visa Guides</h2>
-<figure class="section-media"><img src="/assets/images/guides.webp" srcset="/assets/images/guides-720.webp 720w, /assets/images/guides.webp 1200w" sizes="(max-width: 820px) 92vw, 1100px" width="1200" height="675" alt="Person reviewing visa documents and a checklist beside a world map" loading="lazy" decoding="async"></figure>
+<figure class="section-media"><img src="/assets/images/guides.webp" srcset="/assets/images/guides-720.webp 720w, /assets/images/guides.webp 1200w" sizes="(max-width: 820px) 92vw, 1100px" width="1200" height="675" alt="A real travel visa sticker inside a passport for application guidance" loading="lazy" decoding="async"></figure>
 <div class="link-grid">{guides}</div>
 <p><a class="btn" href="/guides/">All {len(data.GUIDES)} guides</a></p>
 </div></section>
@@ -1469,7 +1517,7 @@ def build_about():
         f'<article class="card"><h3>{esc(a)}</h3><p>{esc(b)}</p></article>' for a, b in values)
     body = f"""
 <section class="hero page-hero about-section" data-section="1">
-<img class="hero-bg" src="/assets/images/hero.webp" srcset="/assets/images/hero-960.webp 960w, /assets/images/hero.webp 1400w" sizes="100vw" width="1400" height="788" alt="Travellers in a modern airport terminal with a world route map" fetchpriority="high" decoding="async">
+<img class="hero-bg" src="/assets/images/hero.webp" srcset="/assets/images/hero-960.webp 960w, /assets/images/hero.webp 1400w" sizes="100vw" width="1400" height="788" alt="International airport departure terminal with travellers and flight information" fetchpriority="high" decoding="async">
 <div class="hero-shade" aria-hidden="true"></div>
 <svg class="route-lines" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 340 C 260 120, 520 380, 780 170 S 1120 90, 1240 150"/><path d="M-20 390 C 320 220, 620 420, 900 240 S 1140 170, 1240 210"/></svg>
 <div class="wrap">
@@ -1502,7 +1550,7 @@ the official immigration authority before applying or paying anyone.</p>
 <li>{t['guides']} practical guides, {t['immigration']} immigration topics and {t['resources']} resource pages.</li>
 <li>Official authority links on country pages where verified, currently {t['official']} authorities.</li>
 </ul></div>
-{split_media("/assets/images/countries.webp", "City skylines of popular visa destination countries at dusk", "/assets/images/countries-720.webp 720w, /assets/images/countries.webp 1200w")}
+{split_media("/assets/images/countries.webp", "Airport departure board listing international flights to visa destinations", "/assets/images/countries-720.webp 720w, /assets/images/countries.webp 1200w")}
 </div></div></section>
 
 <section class="section alt about-section" data-section="3"><div class="wrap"><div class="split reverse">
@@ -1518,7 +1566,7 @@ verified against the official source, the page says so and points you to that so
 <p><a class="btn primary" href="/editorial-policy/">Read Our Editorial Policy</a>
 <a class="btn" href="/corrections/">Corrections Policy</a></p>
 </div>
-{split_media("/assets/images/guides.webp", "Person reviewing visa documents and a checklist beside a world map", "/assets/images/guides-720.webp 720w, /assets/images/guides.webp 1200w")}
+{split_media("/assets/images/guides.webp", "A real travel visa sticker inside a passport for application guidance", "/assets/images/guides-720.webp 720w, /assets/images/guides.webp 1200w")}
 </div></div></section>
 
 <section class="section about-section" data-section="4"><div class="wrap">
@@ -1538,7 +1586,7 @@ the same data that builds the country, category and route pages.</p>
 <p class="eyebrow">How the catalogue works</p><h2>Three Databases, Kept Separate on Purpose</h2>
 <p class="lead">Mixing these up is how visa websites mislead people. We keep them apart so a
 general purpose is never sold as a guaranteed route in your destination.</p>
-<figure class="section-media"><img src="/assets/images/categories.webp" srcset="/assets/images/categories-720.webp 720w, /assets/images/categories.webp 1200w" sizes="(max-width: 820px) 92vw, 1100px" width="1200" height="675" alt="Passport, boarding pass and laptop prepared for a visa application" loading="lazy" decoding="async"></figure>
+<figure class="section-media"><img src="/assets/images/categories.webp" srcset="/assets/images/categories-720.webp 720w, /assets/images/categories.webp 1200w" sizes="(max-width: 820px) 92vw, 1100px" width="1200" height="675" alt="Assorted national passports from different countries" loading="lazy" decoding="async"></figure>
 <div class="cards">
 <article class="card"><h3>1. Visa Purpose Categories</h3>
 <p>{t['categories']} broad categories (A-T) holding {t['entries']} entries: travel, business,
@@ -1670,7 +1718,7 @@ def build_contact():
     faq_html, faq_schema = faq_block(faqs, heading=False)
     body = f"""
 <section class="hero page-hero contact-section" data-section="1">
-<img class="hero-bg" src="/assets/images/guides.webp" srcset="/assets/images/guides-720.webp 720w, /assets/images/guides.webp 1200w" sizes="100vw" width="1200" height="675" alt="Person reviewing visa documents and a checklist beside a world map" fetchpriority="high" decoding="async">
+<img class="hero-bg" src="/assets/images/guides.webp" srcset="/assets/images/guides-720.webp 720w, /assets/images/guides.webp 1200w" sizes="100vw" width="1200" height="675" alt="A real travel visa sticker inside a passport for application guidance" fetchpriority="high" decoding="async">
 <div class="hero-shade" aria-hidden="true"></div>
 <div class="wrap">
 <p class="eyebrow">Contact</p>
@@ -1719,7 +1767,7 @@ is always the final word.</p></div>
 <p>Never send passport copies, bank details or payment to anyone claiming to act for
 WhyVisa.com. Official fees are paid only through official channels.</p>
 </div>
-{split_media("/assets/images/countries.webp", "City skylines of visa destination countries at dusk", "/assets/images/countries-720.webp 720w, /assets/images/countries.webp 1200w")}
+{split_media("/assets/images/countries.webp", "International airport departure board with flights to destination countries", "/assets/images/countries-720.webp 720w, /assets/images/countries.webp 1200w")}
 </div>
 {stat_cards([
     (t['countries'], "Country pages", "Start research by destination, organised by region."),
@@ -1762,7 +1810,7 @@ then confirm current requirements on the official immigration authority.</p>
 
 RESOURCE_PAGES = {
  "Latest Visa Updates": {
-  "img": "/assets/images/guides.webp", "alt": "Person reviewing visa documents and a checklist beside a world map",
+  "img": "/assets/images/guides.webp", "alt": "A real travel visa sticker inside a passport for application guidance",
   "intro": "How WhyVisa.com verifies visa updates against official immigration authorities before publishing, with the country, category, publication date and last-verified date shown on every update.",
   "points": [("Official source first", "An update is only published after it is checked against the destination country official immigration authority, never from rumour or social media."),
              ("Dated and labelled", "Every update carries its country, visa category, publication date and last-verified date, so stale news is easy to spot."),
@@ -1777,7 +1825,7 @@ RESOURCE_PAGES = {
   "faqs": [("Where are the latest updates listed?", "Verified updates are reflected on the relevant country and category pages with last-verified status. Until an update is verified, use the official links on each country page."),
            ("How often do visa rules change?", "Often, and without a fixed pattern. That is why every requirement, fee and timeline must be confirmed on the official source close to your application date.")]},
  "Immigration News": {
-  "img": "/assets/images/countries.webp", "alt": "City skylines of popular visa destination countries at dusk",
+  "img": "/assets/images/countries.webp", "alt": "Airport departure board listing international flights to visa destinations",
   "intro": "Our policy for immigration news: official sources first, no invented announcements, and corrections when rules change.",
   "points": [("No invented announcements", "We never publish a policy change that has not been announced or confirmed by the responsible government authority."),
              ("News versus rules", "A headline is not a rule. What matters is the official route page, legislation or authority guidance behind it."),
@@ -1807,7 +1855,7 @@ RESOURCE_PAGES = {
   "faqs": [("My country is not listed. What now?", "The catalogue covers 47 countries and grows over time. For an unlisted destination, go directly to that country official immigration authority."),
            ("Does a country page list every route?", "It lists catalogued named routes and purpose categories. The official authority remains the complete and final source.")]},
  "Visa Comparison": {
-  "img": "/assets/images/categories.webp", "alt": "Passport, boarding pass and laptop prepared for comparing visa routes",
+  "img": "/assets/images/categories.webp", "alt": "Assorted passports for comparing visa routes by nationality",
   "intro": "How to compare visa routes fairly: purpose, eligibility, validity, work and study rights, dependants, extension and settlement, using official route pages, not marketing claims.",
   "points": [("Compare like with like", "A visitor visa and a work route solve different problems. Compare routes built for the same purpose."),
              ("Eligibility first", "The best route is the one you actually qualify for, evidenced the way the authority requires."),
@@ -1824,7 +1872,7 @@ RESOURCE_PAGES = {
   "faqs": [("Which visa is easiest to get?", "There is no universal answer. The right route is the one matching your purpose and evidence. Anyone promising an easy guaranteed route should be treated with caution."),
            ("Can I switch routes inside the country?", "Switching rules are route and country specific. Check the official guidance before travelling on a route that does not match your purpose.")]},
  "Document Checklists": {
-  "img": "/assets/images/guides.webp", "alt": "Visa documents and a checklist prepared for an application",
+  "img": "/assets/images/guides.webp", "alt": "Travel visa sticker in a passport, checked before applying",
   "intro": "General document preparation checklists for visa applications, with the official route checklist always controlling what you must submit.",
   "points": [("Official list controls", "General checklists help you prepare, but the destination authority document list is the only binding one."),
              ("Evidence quality matters", "Clear, consistent, verifiable documents beat large bundles of weak evidence."),
@@ -1867,7 +1915,7 @@ RESOURCE_PAGES = {
   "faqs": [("Does travel insurance replace a visa?", "No. Insurance and immigration permission are separate. Some routes require insurance evidence, but it never substitutes for the correct visa."),
            ("What should I carry at the border?", "Your passport and visa, plus documents supporting your purpose, stay and onward plans, ready to explain your trip honestly.")]},
  "Visa Glossary": {
-  "img": "/assets/images/categories.webp", "alt": "Passport and documents beside a laptop for visa terminology",
+  "img": "/assets/images/categories.webp", "alt": "National passports used to explain visa terminology",
   "intro": "Plain-language definitions of common immigration terms: visa, eVisa, ETA, residence permit, sponsorship, dependant, settlement and more.",
   "points": [("Visa", "Permission to travel to a country for a stated purpose, usually requested before travel."),
              ("eVisa", "A visa issued electronically and linked to your passport, instead of a sticker."),
@@ -1945,7 +1993,7 @@ def build_resources(items, label):
     faq_html, faq_schema = faq_block(hub_faqs, heading=False)
     body = f"""
 <section class="hero page-hero resources-section" data-section="1">
-<img class="hero-bg" src="/assets/images/guides.webp" srcset="/assets/images/guides-720.webp 720w, /assets/images/guides.webp 1200w" sizes="100vw" width="1200" height="675" alt="Person reviewing visa documents and a checklist beside a world map" fetchpriority="high" decoding="async">
+<img class="hero-bg" src="/assets/images/guides.webp" srcset="/assets/images/guides-720.webp 720w, /assets/images/guides.webp 1200w" sizes="100vw" width="1200" height="675" alt="A real travel visa sticker inside a passport for application guidance" fetchpriority="high" decoding="async">
 <div class="hero-shade" aria-hidden="true"></div>
 <svg class="route-lines" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 340 C 260 120, 520 380, 780 170 S 1120 90, 1240 150"/><path d="M-20 390 C 320 220, 620 420, 900 240 S 1140 170, 1240 210"/></svg>
 <div class="wrap">
@@ -1985,7 +2033,7 @@ all accuracy-first with official-source guidance.</p>
 
 <section class="section alt resources-section" data-section="5"><div class="wrap">
 <p class="eyebrow">Purpose categories</p><h2>All {t['categories']} Visa Categories (A-T)</h2>
-<figure class="section-media"><img src="/assets/images/categories.webp" srcset="/assets/images/categories-720.webp 720w, /assets/images/categories.webp 1200w" sizes="(max-width: 820px) 92vw, 1100px" width="1200" height="675" alt="Passport, boarding pass and laptop prepared for a visa application" loading="lazy" decoding="async"></figure>
+<figure class="section-media"><img src="/assets/images/categories.webp" srcset="/assets/images/categories-720.webp 720w, /assets/images/categories.webp 1200w" sizes="(max-width: 820px) 92vw, 1100px" width="1200" height="675" alt="Assorted national passports from different countries" loading="lazy" decoding="async"></figure>
 <div class="link-grid">{cats}</div>
 </div></section>
 
@@ -1999,7 +2047,7 @@ controls what you must submit.</p>
 <li>Translations and formats exactly as required.</li><li>Copies of everything kept safely.</li></ul>
 <p><a class="btn primary" href="/resources/document-checklists/">Open Checklists</a></p>
 </div>
-{split_media("/assets/images/guides.webp", "Visa documents and a checklist prepared for an application", "/assets/images/guides-720.webp 720w, /assets/images/guides.webp 1200w")}
+{split_media("/assets/images/guides.webp", "Travel visa sticker in a passport, checked before applying", "/assets/images/guides-720.webp 720w, /assets/images/guides.webp 1200w")}
 </div></div></section>
 
 <section class="section alt resources-section" data-section="7"><div class="wrap">
@@ -2022,7 +2070,7 @@ controls what you must submit.</p>
 
 <section class="section alt resources-section" data-section="9"><div class="wrap">
 <p class="eyebrow">Learn before you apply</p><h2>All {t['guides']} Practical Guides</h2>
-<figure class="section-media"><img src="/assets/images/countries.webp" srcset="/assets/images/countries-720.webp 720w, /assets/images/countries.webp 1200w" sizes="(max-width: 820px) 92vw, 1100px" width="1200" height="675" alt="City skylines of popular visa destination countries at dusk" loading="lazy" decoding="async"></figure>
+<figure class="section-media"><img src="/assets/images/countries.webp" srcset="/assets/images/countries-720.webp 720w, /assets/images/countries.webp 1200w" sizes="(max-width: 820px) 92vw, 1100px" width="1200" height="675" alt="Airport departure board listing international flights to visa destinations" loading="lazy" decoding="async"></figure>
 <div class="link-grid">{guides}</div>
 </div></section>
 
@@ -2278,8 +2326,9 @@ official authority.</p>
 <li>Keep dates, employment history and travel plans consistent.</li>
 <li>Confirm the official fee before paying any third party.</li>
 <li>Apply in good time without booking non-refundable travel first.</li></ul>"""
-    body = f"""<section class="hero page-hero"><img class="hero-bg" src="/assets/images/categories.webp"
-width="1200" height="675" alt="Passport, boarding pass and laptop prepared for a {esc(title.lower())} application"
+    timg, talt = topic_img(cslug)
+    body = f"""<section class="hero page-hero"><img class="hero-bg" src="{timg}"
+width="1200" height="675" alt="{esc(talt)} for a {esc(title.lower())} application"
 fetchpriority="high" decoding="async"><div class="hero-shade" aria-hidden="true"></div>
 <div class="wrap"><p class="eyebrow">Visas · Category {letter} {esc(cat_name)}</p>
 <h1>{esc(title)}</h1>
@@ -2589,8 +2638,9 @@ def build_explore_category(cat):
          "those sections rather than showing dummy content."),
     ]
     faq_html, faq_schema = faq_block(faqs)
-    body = f"""<section class="hero page-hero"><img class="hero-bg" src="/assets/images/categories.webp"
-width="1200" height="675" alt="Passport, boarding pass and laptop prepared for a visa application"
+    timg, talt = topic_img(cslug)
+    body = f"""<section class="hero page-hero"><img class="hero-bg" src="{timg}"
+width="1200" height="675" alt="{esc(talt)} for {esc(name.lower())} visas"
 fetchpriority="high" decoding="async"><div class="hero-shade" aria-hidden="true"></div>
 <div class="wrap"><p class="eyebrow">Explore Categories · Category {letter}</p>
 <h1>{esc(name)}</h1><p class="lead">{esc(blurb)}</p>
@@ -2890,9 +2940,9 @@ def build_static():
                          ("Resources", "/resources/")]
         related = "".join(f'<a href="{u}">{esc(t2)}</a>'
                           for t2, u in related_pages if u != url)
-        imgs = {"/editorial-policy/": ("/assets/images/guides.webp", "Person reviewing visa documents and a checklist beside a world map"),
-                "/privacy-policy/": ("/assets/images/categories.webp", "Passport, boarding pass and laptop prepared for a visa application"),
-                "/terms/": ("/assets/images/countries.webp", "City skylines of popular visa destination countries at dusk"),
+        imgs = {"/editorial-policy/": ("/assets/images/guides.webp", "A real travel visa sticker inside a passport for application guidance"),
+                "/privacy-policy/": ("/assets/images/categories.webp", "Assorted national passports from different countries"),
+                "/terms/": ("/assets/images/countries.webp", "Airport departure board listing international flights to visa destinations"),
                 "/disclaimer/": ("/assets/images/countries/united-kingdom.webp", "United Kingdom cityscape representing official immigration decisions"),
                 "/corrections/": ("/assets/images/countries/canada.webp", "Canada cityscape representing verified corrections")}
         img, alt = imgs.get(url, ("/assets/images/hero.webp", "Travellers in a modern airport terminal"))
@@ -3074,7 +3124,7 @@ def main():
         e = {"title": it["title"], "url": it["url"], "type": it["type"]}
         kw = it.get("keywords", "")
         if kw and kw.lower() not in it["title"].lower():
-            e["keywords"] = kw[:80]
+            e["keywords"] = kw[:48]
         compact.append(e)
     (ROOT / "search-index.json").write_text(
         json.dumps(compact, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
@@ -3167,6 +3217,9 @@ def main():
             redirects.append({
                 "source": f"/{a['countries'][0]}/{a['related_visa']}/{a['slug']}/",
                 "destination": a["url"], "permanent": True})
+    # Dedupe by source, last wins: a named route slug can equal a combo slug
+    # (sa/work-visa, uae/golden-visa); the combo page is the canonical target.
+    redirects = list({r["source"]: r for r in redirects}.values())
     for r in redirects:  # explicit 301 (Vercel permanent:true emits 308)
         r.pop("permanent", None); r["statusCode"] = 301
     (ROOT / "vercel.json").write_text(json.dumps({

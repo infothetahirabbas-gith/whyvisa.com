@@ -52,3 +52,22 @@ Homepage section images were generated for WhyVisa.com.
 - South Korea: "Skyline view from Seoul City (South Korea).jpg" by Flickr - Laurie Nevay
 
 https://www.flickr.com/photos/laurienevay/, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Skyline_view_from_Seoul_City_(South_Korea).jpg
+
+## Perfection overhaul 2026-12-25: real photography replacing generated section images
+- hero: "Interior of Helsinki Airport Vantaa.jpg" by Vvlasenko, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Interior_of_Helsinki_Airport_Vantaa.jpg
+- countries: "Flight departure board at Canberra Airport, November 2022.jpg" by Kgbo, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Flight_departure_board_at_Canberra_Airport,_November_2022.jpg
+- categories: "Passports-assorted.jpg", Wikimedia Commons via Wikipedia Passport article, https://commons.wikimedia.org/wiki/File:Passports-assorted.jpg
+- guides: "Visa usa.jpg", Wikimedia Commons via Wikipedia Travel visa article, https://commons.wikimedia.org/wiki/File:Visa_usa.jpg
+- topics/travel: "Atrani - The Amalfi Coast - City Sightseeing Ravello (7692804136).jpg", CC BY 2.0, Wikimedia Commons
+- topics/business: "Informal meeting of Energy and Transport Ministers (TTE) round table", EU2017EE Estonian Presidency, CC BY 2.0, Wikimedia Commons
+- topics/religious: "Before the Hajj is complete, pilgrims must return to Mecca to perform a farewell tawaf around the Kaaba", Al Jazeera English, CC BY-SA 2.0, Wikimedia Commons
+- topics/work: "A worker wears a helmet and visor at a Hong Kong construction site during a heatwave.jpg", CC BY 4.0, Wikimedia Commons
+- topics/remote: "Man working on laptop while enjoying a cold beverage in a cozy cafe setting.jpg" by Shixart1985, CC BY 2.0, Wikimedia Commons
+- topics/student: "Women Students Celebrating Graduation - University of Alabama-Tuscaloosa", CC BY-SA 2.0, Wikimedia Commons
+- topics/family: "Baby Sofia.jpg", Wikimedia Commons via Wikipedia Parenting article
+- topics/medical: "Hospital-de-Bellvitge.jpg", Wikimedia Commons via Wikipedia Hospital article
+- topics/transit: "Jewel-Changi Airport.jpg" by LanBo0428, CC BY-SA 4.0, Wikimedia Commons
+- topics/investment: "Dubai skyscrapers at night 2011.jpg", CC0, Wikimedia Commons
+- countries/switzerland (replaced wrong graphic): "Altstadt Zurich 2015.jpg", Wikimedia Commons via Wikipedia Zurich article
+- countries/oman (replaced wrong-country photo): "Muscat, Oman 16.jpg", CC BY-SA 4.0, Wikimedia Commons
+Generated homepage section images: 0 remaining. All section, topic and country imagery is real photography.

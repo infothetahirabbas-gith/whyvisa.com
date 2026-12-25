@@ -368,3 +368,31 @@ function wvSearch(index,q,limit){
   if(clear)clear.addEventListener('click',function(){input.value='';box.hidden=true;input.focus();});
   document.addEventListener('click',function(e){if(!e.target.closest('.header-search'))box.hidden=true;});
 })();
+
+// Perfection overhaul: header shrink, scroll progress, card tilt, hero parallax, reveal stagger
+(function(){
+  var header=document.getElementById('siteHeader'),prog=document.getElementById('scrollProgress');
+  var heroBg=document.querySelector('.hero-bg');
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function onScroll(){
+    var y=window.scrollY||0;
+    if(header)header.classList.toggle('scrolled',y>40);
+    if(prog){var h=document.documentElement.scrollHeight-window.innerHeight;
+      prog.style.width=(h>0?Math.min(100,y/h*100):0)+'%';}
+    if(heroBg&&!reduced&&y<900)heroBg.style.translate='0 '+(y*0.16)+'px';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  // 3D tilt on cards, pointer-fine devices only
+  if(!reduced&&window.matchMedia('(pointer: fine)').matches){
+    document.querySelectorAll('.card').forEach(function(card){
+      card.addEventListener('pointermove',function(e){
+        var r=card.getBoundingClientRect();
+        var x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;
+        card.style.transform='translateY(-7px) scale(1.018) perspective(800px) rotateX('+(-y*5)+'deg) rotateY('+(x*6)+'deg)';
+      });
+      card.addEventListener('pointerleave',function(){card.style.transform='';});
+    });
+  }
+})();
+(function(){var t=document.getElementById('marqueeTrack');
+ if(t)t.innerHTML+=t.innerHTML;})();

@@ -625,7 +625,7 @@
     },
     {
       "source": "/sa/work-visa/",
-      "destination": "/countries/sa/work-visa/",
+      "destination": "/countries/sa/visas/work-visa/",
       "statusCode": 301
     },
     {
@@ -715,7 +715,7 @@
     },
     {
       "source": "/uae/golden-visa/",
-      "destination": "/countries/uae/golden-visa/",
+      "destination": "/countries/uae/visas/golden-visa/",
       "statusCode": 301
     },
     {
@@ -1374,11 +1374,6 @@
       "statusCode": 301
     },
     {
-      "source": "/sa/work-visa/",
-      "destination": "/countries/sa/visas/work-visa/",
-      "statusCode": 301
-    },
-    {
       "source": "/sg/investor-visa/",
       "destination": "/countries/sg/visas/investor-visa/",
       "statusCode": 301
@@ -1391,11 +1386,6 @@
     {
       "source": "/sg/work-visa/",
       "destination": "/countries/sg/visas/work-visa/",
-      "statusCode": 301
-    },
-    {
-      "source": "/uae/golden-visa/",
-      "destination": "/countries/uae/visas/golden-visa/",
       "statusCode": 301
     },
     {

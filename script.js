@@ -329,7 +329,7 @@
       else{
         var groups={};hits.forEach(function(h){(groups[h.type]=groups[h.type]||[]).push(h);});
         box.innerHTML=Object.keys(groups).map(function(g){
-          return '<h4>'+g+'</h4>'+groups[g].map(function(h){
+          return '<p class="nav-head">'+g+'</p>'+groups[g].map(function(h){
             return '<a role="option" href="'+h.url+'">'+h.title+'</a>';}).join('');
         }).join('');
       }

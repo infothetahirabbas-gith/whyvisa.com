@@ -91,7 +91,15 @@ for asset in ("favicon.svg", "favicon.ico", "favicon-16x16.png", "favicon-32x32.
                    "sitemap.xml", "robots.txt"):
     if not (ROOT / asset).is_file():
         seo_fail.append(f"missing asset: {asset}")
-sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
+sitemap_files = sorted(ROOT.glob("sitemap*.xml"))
+sitemap = "".join(f.read_text(encoding="utf-8") for f in sitemap_files)
+for split in ("sitemap-pages.xml", "sitemap-countries.xml", "sitemap-categories.xml",
+              "sitemap-routes.xml", "sitemap-guides.xml", "sitemap-articles.xml",
+              "sitemap-resources.xml"):
+    if not (ROOT / split).is_file():
+        seo_fail.append(f"missing split sitemap: {split}")
+if "<sitemapindex" not in sitemap:
+    seo_fail.append("sitemap.xml is not a sitemap index")
 if "/search/" in sitemap:
     seo_fail.append("noindex /search/ present in sitemap")
 print(f"SEO/emoji checks: {len(seo_fail)} failures")

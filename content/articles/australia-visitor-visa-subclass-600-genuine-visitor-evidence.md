@@ -79,3 +79,7 @@ No. It supports purpose and accommodation, but you must still satisfy the genuin
 ### Should I book flights before applying?
 
 Avoid non-refundable bookings before a decision. An itinerary plan is evidence of purpose; a paid ticket is not evidence of genuine temporary intent.
+
+## The takeaway for subclass 600 applicants
+
+Build your file around one clear story: why you travel, how you pay, and why you return home. Match every document to the criterion it proves, then check the current Home Affairs page before you submit.

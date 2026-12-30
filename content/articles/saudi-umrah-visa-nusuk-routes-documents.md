@@ -83,3 +83,7 @@ Stay limits depend on visa type and season deadlines. Check the validity, entry 
 ### Do I still need the Nusuk app after the visa?
 
 Yes. The Umrah permit for mosque entry is booked in Nusuk, separate from the visa itself.
+
+## The takeaway for Umrah travellers
+
+Choose the route your passport and travel plan actually fit, book through Nusuk where required, and let the season rules set your dates. Confirm the current requirements on the official Saudi portal before you pay anyone.

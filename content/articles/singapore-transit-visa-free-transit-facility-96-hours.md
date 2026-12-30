@@ -65,3 +65,7 @@ Up to 96 hours, with onward departure inside that window, and no extension.
 ### Is the SG Arrival Card a visa?
 
 No. It is an arrival and health declaration required when you clear immigration, separate from visa requirements. Our [visa requirements guide](/guides/visa-requirements/) explains how entry documents layer together.
+
+## The takeaway for Singapore transit
+
+Staying airside is simple. Leaving the transit area is entry, so check whether the 96-hour facility covers your passport and onward ticket before you plan a Jewel visit. Confirm the conditions on the ICA site.

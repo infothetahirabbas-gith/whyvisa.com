@@ -75,3 +75,7 @@ No. Funds must be proven without working in Canada, even though eligible student
 ### What if my PAL expires before I apply?
 
 Request a new letter through your school. The attestation must be valid on the day you submit.
+
+## The takeaway for study permit applicants
+
+Acceptance, attestation and funds must all line up before you apply. Prepare the PAL where your case needs one, show where the money comes from, and confirm the current amounts on Canada.ca.

@@ -73,3 +73,7 @@ Seeking investment and examining opportunities can fit B-1. Actively managing th
 ### What if my activity is borderline?
 
 Do not gamble at the border. Ask the consulate or a qualified adviser which classification fits before travel.
+
+## The takeaway for B-1 travellers
+
+Keep the trip clearly about business talks, meetings or negotiation, not hands-on work for a US employer. If your plans cross that line, stop and check the correct work route on the State Department site first.

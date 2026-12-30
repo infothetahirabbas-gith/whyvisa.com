@@ -71,3 +71,7 @@ An approved Secure English Language Test at or above the level for your stage, s
 ### Why are spouse visas refused?
 
 Income documents that do not match, wrong English test, weak relationship evidence and accommodation gaps lead the list. Our [visa requirements guide](/guides/visa-requirements/) helps you audit each test before paying.
+
+## The takeaway for partner applicants
+
+Test your case against all four areas early: relationship, income, English and accommodation. Fix weak documents before you pay, and confirm the current rules on GOV.UK because partner rules change by stage.

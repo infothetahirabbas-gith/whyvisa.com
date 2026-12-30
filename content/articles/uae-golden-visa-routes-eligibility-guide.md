@@ -74,3 +74,7 @@ Family sponsorship is available under the Golden Residence rules. Confirm depend
 ### Which authority decides my application?
 
 ICP for most emirates and GDRFA Dubai for Dubai, with sector authorities endorsing specialist and talent categories.
+
+## The takeaway for Golden Visa applicants
+
+Pick the route that matches your real profile, property, business, skill or talent, and do not force your case into a category it does not fit. Confirm current eligibility on the official UAE government portal before committing capital.

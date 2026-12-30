@@ -70,3 +70,7 @@ Yes, companions are provided for, to care for the patient. Paid work by the comp
 ### Does the visa cover check-ups and dental care?
 
 MOFA describes the scope broadly, including comprehensive check-ups, examinations, dental care and recuperation, when arranged through the guarantor and institution.
+
+## The takeaway for medical travellers
+
+Start with the hospital and a legitimate guarantor, not with flights. Once both are in place, the documents and stay period fall into order. Confirm the current process with the Japan Ministry of Foreign Affairs.

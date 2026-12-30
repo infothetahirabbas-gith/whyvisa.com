@@ -73,3 +73,7 @@ At the Portuguese consulate or its visa centre for the country where you usually
 ### What happens after approval on the residence version?
 
 You enter Portugal within the visa validity and complete the residence permit process with AIMA. Keep income evidence running, because renewals test the same story.
+
+## The takeaway for D8 applicants
+
+Prove steady foreign remote income as an average, pick the version that matches how long you plan to stay, and keep D8 separate from D7 in your planning. Verify the current income floor on the official Portugal visa portal.

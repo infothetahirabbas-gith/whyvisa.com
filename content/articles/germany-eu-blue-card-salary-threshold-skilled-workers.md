@@ -75,3 +75,7 @@ The employment must be skilled work matching your qualification. A high salary i
 ### Can my family join me?
 
 Blue Card holders have favourable family reunification terms. Check spouse language and documentation requirements for your situation on official sources.
+
+## The takeaway for Blue Card applicants
+
+Salary opens the door, but your qualification and job fit decide the case. Check the current threshold for your occupation category on official German sources before you sign or submit anything.

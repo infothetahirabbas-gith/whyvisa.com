@@ -2499,9 +2499,11 @@ def build_articles():
                 faqs.append((q.strip(), html.unescape(re.sub(r"<[^>]+>", "", ans)).strip()))
         toc_html = ""
         if toc:
-            toc_html = ('<nav class="toc" aria-label="Table of contents"><h2>Contents</h2><ul>'
+            toc_html = ('<nav class="toc toc-dropdown" aria-label="Table of Contents">'
+                        '<details open><summary aria-label="Toggle Table of Contents">'
+                        '<span>Table of Contents</span><span class="toc-arrow" aria-hidden="true"></span></summary><ul>'
                         + "".join(f'<li class="toc-l{lv}"><a href="#{hid}">{esc(t)}</a></li>'
-                                  for lv, t, hid in toc) + "</ul></nav>")
+                                  for lv, t, hid in toc) + "</ul></details></nav>")
         sources = a.get("sources", [])
         if isinstance(sources, str): sources = [sources]
         src_html = ""

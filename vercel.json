@@ -1494,6 +1494,106 @@
       "statusCode": 301
     },
     {
+      "source": "/articles/australia-visitor-visa-subclass-600-genuine-visitor-evidence/",
+      "destination": "/visa-types/travel-visitor/articles/australia-visitor-visa-subclass-600-genuine-visitor-evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/au/tourist-visa/australia-visitor-visa-subclass-600-genuine-visitor-evidence/",
+      "destination": "/visa-types/travel-visitor/articles/australia-visitor-visa-subclass-600-genuine-visitor-evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/canada-study-permit-pal-proof-of-funds-checklist/",
+      "destination": "/visa-types/student-education/articles/canada-study-permit-pal-proof-of-funds-checklist/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ca/student-visa/canada-study-permit-pal-proof-of-funds-checklist/",
+      "destination": "/visa-types/student-education/articles/canada-study-permit-pal-proof-of-funds-checklist/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/germany-eu-blue-card-salary-threshold-skilled-workers/",
+      "destination": "/visa-types/employment-work/articles/germany-eu-blue-card-salary-threshold-skilled-workers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/de/skilled-worker-visa/germany-eu-blue-card-salary-threshold-skilled-workers/",
+      "destination": "/visa-types/employment-work/articles/germany-eu-blue-card-salary-threshold-skilled-workers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/japan-visa-for-medical-stay-guarantor-guide/",
+      "destination": "/visa-types/medical/articles/japan-visa-for-medical-stay-guarantor-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/jp/medical-visa/japan-visa-for-medical-stay-guarantor-guide/",
+      "destination": "/visa-types/medical/articles/japan-visa-for-medical-stay-guarantor-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/portugal-d8-digital-nomad-visa-income-requirements/",
+      "destination": "/visa-types/freelance-remote-work/articles/portugal-d8-digital-nomad-visa-income-requirements/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/digital-nomad-visa/portugal-d8-digital-nomad-visa-income-requirements/",
+      "destination": "/visa-types/freelance-remote-work/articles/portugal-d8-digital-nomad-visa-income-requirements/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/saudi-umrah-visa-nusuk-routes-documents/",
+      "destination": "/visa-types/religious-pilgrimage/articles/saudi-umrah-visa-nusuk-routes-documents/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sa/umrah-visa/saudi-umrah-visa-nusuk-routes-documents/",
+      "destination": "/visa-types/religious-pilgrimage/articles/saudi-umrah-visa-nusuk-routes-documents/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/singapore-transit-visa-free-transit-facility-96-hours/",
+      "destination": "/visa-types/transit/articles/singapore-transit-visa-free-transit-facility-96-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sg/transit-visa/singapore-transit-visa-free-transit-facility-96-hours/",
+      "destination": "/visa-types/transit/articles/singapore-transit-visa-free-transit-facility-96-hours/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/uae-golden-visa-routes-eligibility-guide/",
+      "destination": "/visa-types/investment-entrepreneurship/articles/uae-golden-visa-routes-eligibility-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uae/golden-visa/uae-golden-visa-routes-eligibility-guide/",
+      "destination": "/visa-types/investment-entrepreneurship/articles/uae-golden-visa-routes-eligibility-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/uk-spouse-visa-income-english-requirements/",
+      "destination": "/visa-types/family-relationship/articles/uk-spouse-visa-income-english-requirements/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uk/spouse-visa/uk-spouse-visa-income-english-requirements/",
+      "destination": "/visa-types/family-relationship/articles/uk-spouse-visa-income-english-requirements/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/usa-b1-business-visa-allowed-activities/",
+      "destination": "/visa-types/business-commercial/articles/usa-b1-business-visa-allowed-activities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/usa/business-visa/usa-b1-business-visa-allowed-activities/",
+      "destination": "/visa-types/business-commercial/articles/usa-b1-business-visa-allowed-activities/",
+      "statusCode": 301
+    },
+    {
       "source": "/articles/australia-permanent-residence-immigration-guide/",
       "destination": "/guides/immigration-guide/australia-permanent-residence-immigration-guide/",
       "statusCode": 301

@@ -71,3 +71,16 @@ https://www.flickr.com/photos/laurienevay/, CC BY-SA 2.0, https://commons.wikime
 - countries/switzerland (replaced wrong graphic): "Altstadt Zurich 2015.jpg", Wikimedia Commons via Wikipedia Zurich article
 - countries/oman (replaced wrong-country photo): "Muscat, Oman 16.jpg", CC BY-SA 4.0, Wikimedia Commons
 Generated homepage section images: 0 remaining. All section, topic and country imagery is real photography.
+
+## Day 1 article thumbnails 2026-12-30
+Each article thumbnail is a 16/10 centre crop, resized to 1200x750 WebP, of the credited real topic photograph named below. Original credits and licences are listed in the perfection overhaul section above.
+- articles/australia-visitor-visa-subclass-600-genuine-visitor-evidence.webp: crop of topics/travel.webp
+- articles/usa-b1-business-visa-allowed-activities.webp: crop of topics/business.webp
+- articles/saudi-umrah-visa-nusuk-routes-documents.webp: crop of topics/religious.webp
+- articles/germany-eu-blue-card-salary-threshold-skilled-workers.webp: crop of topics/work.webp
+- articles/portugal-d8-digital-nomad-visa-income-requirements.webp: crop of topics/remote.webp
+- articles/canada-study-permit-pal-proof-of-funds-checklist.webp: crop of topics/student.webp
+- articles/uk-spouse-visa-income-english-requirements.webp: crop of topics/family.webp
+- articles/japan-visa-for-medical-stay-guarantor-guide.webp: crop of topics/medical.webp
+- articles/singapore-transit-visa-free-transit-facility-96-hours.webp: crop of topics/transit.webp
+- articles/uae-golden-visa-routes-eligibility-guide.webp: crop of topics/investment.webp

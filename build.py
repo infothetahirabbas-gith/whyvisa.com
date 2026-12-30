@@ -574,6 +574,8 @@ def page(url, title, desc, body, crumbs=None, schema=None, index_type=None, keyw
     doc = re.sub(r'alt="([^"]+)"', _uniq_alt, doc)
     # Minify inter-tag whitespace: faster pages, stays under deploy upload limit.
     doc = re.sub(r">\s+<", "><", doc)
+    doc = re.sub(r"\s+", " ", doc)  # collapse whitespace: deploy upload limit
+    doc = doc.replace(' loading="lazy" decoding="async"', ' loading="lazy"')
     out = ROOT / url.strip("/") / "index.html" if url != "/" else ROOT / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc, encoding="utf-8")
@@ -611,7 +613,7 @@ def article_card(a):
             f'<img class="card-img article-thumb" src="{esc(a["image"])}" width="720" height="450" '
             f'alt="{esc(a.get("alt", a["title"]))}" loading="lazy" decoding="async">'
             f'<p class="article-meta">{esc(place)} · {esc(a.get("published",""))}</p>'
-            f'<h3>{esc(a["title"])}</h3><p>{esc(a.get("excerpt",""))}</p>'
+            f'<h3>{esc(a["title"])}</h3><p>{esc(a.get("excerpt","")[:110])}</p>'
             f'<a class="more" href="{a["url"]}">Read More →</a></article>')
 
 def articles_for(country_code=None, visa_slug=None, category=None, exclude=None, limit=8):
@@ -691,7 +693,7 @@ def build_home():
         f'<img class="card-img" src="{country_img(c["slug"])}" width="720" height="450" '
         f'alt="{esc(c["name"])} destination photo for visa information" loading="lazy" decoding="async">'
         f'<div class="flag"><img src="/assets/images/flags/{c["iso"].lower()}.png" '
-        f'width="112" height="112" alt="Round flag badge of {esc(c["name"])}" loading="lazy" decoding="async"></div>'
+        f'width="112" height="112" alt="Flag of {esc(c["name"])}" loading="lazy"></div>'
         f'<h3>{esc(c["name"])}</h3><p>{esc(c["region"])}</p>'
         f'<a class="more" href="/countries/{c["slug"]}/">Visa information →</a></article>'
         for c in COUNTRIES)
@@ -846,7 +848,7 @@ last-verified date shown. Until an update is verified, use the official links on
 
 <section class="section"><div class="wrap">
 <p class="eyebrow">Latest articles</p>
-{article_section("Latest Visa Articles", [a for a in ARTICLES if str(a.get("featured")).lower() != "true"][:8], "/articles/")}
+{article_section("Latest Visa Articles", [a for a in ARTICLES if str(a.get("featured")).lower() != "true"][:4], "/articles/")}
 </div></section>
 
 <section class="section alt"><div class="wrap">
@@ -3124,7 +3126,7 @@ def main():
         e = {"title": it["title"], "url": it["url"], "type": it["type"]}
         kw = it.get("keywords", "")
         if kw and kw.lower() not in it["title"].lower():
-            e["keywords"] = kw[:48]
+            pass  # keywords omitted: deploy upload limit, titles carry search
         compact.append(e)
     (ROOT / "search-index.json").write_text(
         json.dumps(compact, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")

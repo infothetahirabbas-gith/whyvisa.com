@@ -356,6 +356,8 @@ def seo_title(title):
     """Unique title kept in the 50-60 character SERP range without stuffing:
     shorten descriptive suffixes first, then add a meaningful descriptor."""
     title = " ".join(str(title).split())
+    if title.endswith(" | WhyVisa"):
+        title = title + ".com"
     if 50 <= len(title) <= 60:
         return title
     if len(title) > 60:
@@ -2491,6 +2493,17 @@ def build_articles():
         v = VISA_BY_SLUG[a["related_visa"]]
         author = data.AUTHORS.get(a.get("author", "whyvisa-team"), data.AUTHORS["whyvisa-team"])
         body_html, toc = md_to_html(a["body_md"])
+        # FAQ accordion: question + icon, answer in HTML, native details/summary
+        def _faq_acc(m):
+            return (f'<details class="faq-item" id="{m.group(1)}"><summary class="faq-q">'
+                    f'<span>{m.group(2)}</span><span class="faq-icon" aria-hidden="true">+</span></summary>'
+                    f'<div class="faq-a"><p>{m.group(3)}</p></div></details>')
+        _parts = body_html.split('<h2 id="frequently-asked-questions">', 1)
+        if len(_parts) == 2:
+            _head, _rest = _parts
+            _faq, _sep, _tail = _rest.partition("<h2")
+            _faq = re.sub(r'<h3 id="([^"]+)">(.*?)</h3>\s*<p>(.*?)</p>', _faq_acc, _faq, flags=re.S)
+            body_html = _head + '<h2 id="frequently-asked-questions">' + _faq + (_sep + _tail if _sep else "")
         # split FAQs out of body for schema (real FAQs only)
         faqs = []
         faq_part = a["body_md"].split("## Frequently asked questions", 1)
@@ -3170,16 +3183,17 @@ def main():
     for group, group_urls in sorted(groups.items()):
         urls = "".join(
             f"  <url><loc>{BASE}{u}</loc>"
-            f"<lastmod>{article_lastmod.get(u, today)}</lastmod>"
-            f"<changefreq>weekly</changefreq><priority>{prio(u)}</priority></url>\n"
+            + (f"<lastmod>{article_lastmod[u]}</lastmod>" if u in article_lastmod else "")
+            + f"<changefreq>weekly</changefreq><priority>{prio(u)}</priority></url>\n"
             for u in group_urls)
         (ROOT / f"sitemap-{group}.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + urls + "</urlset>\n", encoding="utf-8")
+    latest_article = max(article_lastmod.values()) if article_lastmod else today
     index_entries = "".join(
         f"  <sitemap><loc>{BASE}/sitemap-{g}.xml</loc>"
-        f"<lastmod>{today}</lastmod></sitemap>\n" for g in sorted(groups))
+        f"<lastmod>{latest_article}</lastmod></sitemap>\n" for g in sorted(groups))
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

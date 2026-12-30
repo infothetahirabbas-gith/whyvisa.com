@@ -628,3 +628,13 @@ main{animation:pageIn .55s var(--ease) both}
  .marquee-track,.cta-band::before,main,.header-search.open,.drawer.open>a,.drawer.open>details{animation:none!important}
  .nav-link::after,.drop,.btn::after,.search-icon-btn,.mega-feat img{transition:none}
  .btn:hover::after{transform:translateX(-130%)}}
+
+/* FAQ details accordion (article FAQs) */
+details.faq-item{margin:12px 0}
+details.faq-item summary{list-style:none}
+details.faq-item summary::-webkit-details-marker{display:none}
+details.faq-item summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
+details.faq-item[open]{border-color:rgba(201,162,39,.6)}
+details.faq-item[open] .faq-icon{transform:rotate(45deg);background:var(--gold);color:var(--navy)}
+details.faq-item .faq-a{display:block}
+details.faq-item .faq-a>p{padding-bottom:18px}

@@ -637,7 +637,7 @@ def article_section(title, arts, view_all):
 def md_to_html(md):
     """Small Markdown subset: ##/### headings (with ids), lists, paragraphs,
     **bold**, [text](url). Returns (html, [(level, text, id)])."""
-    out, toc, para, items = [], [], [], []
+    out, toc, para, items, table = [], [], [], [], []
     def inline(t):
         t = esc(t)
         t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
@@ -647,6 +647,17 @@ def md_to_html(md):
         if items:
             out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>")
             items.clear()
+        if table:
+            rows = [[c.strip() for c in r.strip().strip("|").split("|")] for r in table]
+            head, body_rows = rows[0], [r for r in rows[1:]
+                                        if not all(set(c) <= set("-: ") for c in r)]
+            out.append('<div class="table-wrap"><table><thead><tr>'
+                       + "".join(f'<th scope="col">{inline(c)}</th>' for c in head)
+                       + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>"
+                                 for r in body_rows)
+                       + "</tbody></table></div>")
+            table.clear()
     for line in md.splitlines():
         line = line.rstrip()
         m = re.match(r"^(#{2,3})\s+(.*)$", line)
@@ -654,11 +665,14 @@ def md_to_html(md):
             flush(); level, text = len(m.group(1)), m.group(2).strip()
             hid = slugify(text); toc.append((level, text, hid))
             out.append(f'<h{level} id="{hid}">{inline(text)}</h{level}>')
+        elif line.strip().startswith("|") and line.strip().endswith("|"):
+            if para or items: flush()
+            table.append(line.strip())
         elif line.startswith("- "):
             if para: flush()
             items.append(line[2:])
         elif line.strip():
-            if items: flush()
+            if items or table: flush()
             para.append(line.strip())
         else:
             flush()
@@ -2508,7 +2522,7 @@ def build_articles():
         faqs = []
         faq_part = a["body_md"].split("## Frequently asked questions", 1)
         if len(faq_part) == 2:
-            for q, ans in re.findall(r"###\s+(.+)\n\n(.+?)(?=\n###|\Z)", faq_part[1], re.S):
+            for q, ans in re.findall(r"###\s+(.+?)\n\n(.+?)(?=\n###|\n## |\Z)", faq_part[1], re.S):
                 faqs.append((q.strip(), html.unescape(re.sub(r"<[^>]+>", "", ans)).strip()))
         toc_html = ""
         if toc:

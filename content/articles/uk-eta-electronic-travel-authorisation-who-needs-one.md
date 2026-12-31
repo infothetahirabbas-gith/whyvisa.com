@@ -29,6 +29,15 @@ The UK Electronic Travel Authorisation, or ETA, is digital permission to travel 
 
 If your nationality is non-visa for short visits, you now need an ETA or a visa before travel. If your nationality needs a visitor visa in advance, an ETA does not replace that visa. Check your nationality on GOV.UK before booking anything you cannot refund.
 
+| UK ETA at a glance | Detail |
+| --- | --- |
+| Cost | GBP 20 per person, including children and babies |
+| Validity | 2 years, or until your passport expires, whichever comes first |
+| Each stay | Up to 6 months as a visitor |
+| Decision timing | Allow at least 3 working days before travel |
+| What it is not | Not a visa, and not a guarantee of entry on arrival |
+| Worked example | A family of four pays GBP 80 in total, because every traveller needs their own ETA |
+
 ## Who needs an ETA
 
 You need an ETA if all of these points apply to you:
@@ -79,6 +88,22 @@ Decisions usually arrive within a day, but they can take up to 3 working days. A
 ## What an ETA does not allow
 
 An ETA lets you travel to the UK as a visitor. It does not let you work for a UK employer. It does not let you take a job, fill a vacancy, or do work that a visitor cannot do. It also does not let you marry or form a civil partnership in the UK. If marriage is your purpose, you need the correct marriage route instead. Paid work, long term study and living in the UK all need the right visa or permission, not an ETA. Using visitor entry for a purpose it does not cover can lead to refusal at the border and harm future applications. See the [tourist visa category](/visas/tourist-visa/) for how visitor routes sit beside work and family routes.
+
+## ETA or visitor visa: how to decide
+
+Use your nationality and your purpose to decide, in that order. First check whether your passport nationality normally needs a visitor visa for a short UK stay. If it does, an ETA is not an option for that trip, and the visitor visa route is the one to follow. If it does not, check your purpose next. Tourism, visiting family or friends, permitted business activities and short study that fits visitor rules can sit under an ETA. Paid work for a UK employer, marriage, long term study and living in the UK cannot, and each of those needs its own correct route.
+
+| Your situation | Route to check | Why |
+| --- | --- | --- |
+| Non-visa nationality, short visit that fits visitor rules | UK ETA | Digital permission to travel, linked to your passport |
+| Visa national, short visit | Visitor visa | An ETA does not replace a visa you must hold in advance |
+| Any nationality, paid work, marriage, long study or living in the UK | The specific work, family or study route | Visitor entry does not cover these purposes |
+| British or Irish citizen, or you already hold UK permission | No ETA | Your passport or existing permission is your basis to travel |
+| Transit only, staying airside without passing border control | Check the transit rules on GOV.UK | Airside and landside transit are treated differently |
+
+Worked cost examples help families budget correctly, because the fee is per person and never per family. One traveller pays GBP 20. A couple pays GBP 40. A family of four pays GBP 80, and a family of six pays GBP 120. Budget the same again if anyone renews a passport before departure, because the new passport needs a new ETA. There is no family discount in the figures verified for this guide, so count heads, not bookings.
+
+A simple timeline keeps the application safe. Check your nationality and purpose first, before paying for anything you cannot refund. Apply at least 3 working days before travel, using the exact passport you will carry. After approval, check that the name, passport number and expiry date match that passport exactly. If any detail changes, or the passport is replaced, treat the old ETA as unusable and apply again in good time.
 
 ## Common mistakes that stop boarding
 

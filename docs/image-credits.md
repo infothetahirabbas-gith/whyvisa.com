@@ -84,3 +84,16 @@ Each article thumbnail is a 16/10 centre crop, resized to 1200x750 WebP, of the 
 - articles/japan-visa-for-medical-stay-guarantor-guide.webp: crop of topics/medical.webp
 - articles/singapore-transit-visa-free-transit-facility-96-hours.webp: crop of topics/transit.webp
 - articles/uae-golden-visa-routes-eligibility-guide.webp: crop of topics/investment.webp
+
+## Day 2 article thumbnails 2026-12-31
+Each thumbnail is a 16/10 crop, resized to 1200x750 WebP, of the credited real country photograph named below. Original credits and licences are in the country image sections above.
+- articles/uk-eta-electronic-travel-authorisation-who-needs-one.webp: crop of countries/united-kingdom.webp
+- articles/france-schengen-business-visa-invitation-letter-documents.webp: crop of countries/france.webp
+- articles/saudi-hajj-1448-nusuk-domestic-registration-packages.webp: crop of countries/saudi-arabia.webp
+- articles/germany-opportunity-card-chancenkarte-points-guide.webp: crop of countries/germany.webp
+- articles/spain-digital-nomad-visa-international-teleworker-income.webp: crop of countries/spain.webp
+- articles/uk-graduate-visa-18-months-change-2027.webp: offset crop of countries/united-kingdom.webp
+- articles/canada-super-visa-parents-grandparents-income-insurance.webp: crop of countries/canada.webp
+- articles/india-e-medical-visa-attendant-visa-guide.webp: crop of countries/india.webp
+- articles/uk-transit-visa-datv-visitor-in-transit-eta.webp: offset crop of countries/united-kingdom.webp
+- articles/portugal-golden-visa-fund-route-after-property-closure.webp: crop of countries/portugal.webp

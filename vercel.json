@@ -1494,6 +1494,106 @@
       "statusCode": 301
     },
     {
+      "source": "/articles/canada-super-visa-parents-grandparents-income-insurance/",
+      "destination": "/visa-types/family-relationship/articles/canada-super-visa-parents-grandparents-income-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ca/family-visa/canada-super-visa-parents-grandparents-income-insurance/",
+      "destination": "/visa-types/family-relationship/articles/canada-super-visa-parents-grandparents-income-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/france-schengen-business-visa-invitation-letter-documents/",
+      "destination": "/visa-types/business-commercial/articles/france-schengen-business-visa-invitation-letter-documents/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/business-visa/france-schengen-business-visa-invitation-letter-documents/",
+      "destination": "/visa-types/business-commercial/articles/france-schengen-business-visa-invitation-letter-documents/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/germany-opportunity-card-chancenkarte-points-guide/",
+      "destination": "/visa-types/employment-work/articles/germany-opportunity-card-chancenkarte-points-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/de/skilled-worker-visa/germany-opportunity-card-chancenkarte-points-guide/",
+      "destination": "/visa-types/employment-work/articles/germany-opportunity-card-chancenkarte-points-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/india-e-medical-visa-attendant-visa-guide/",
+      "destination": "/visa-types/medical/articles/india-e-medical-visa-attendant-visa-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/in/medical-visa/india-e-medical-visa-attendant-visa-guide/",
+      "destination": "/visa-types/medical/articles/india-e-medical-visa-attendant-visa-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/portugal-golden-visa-fund-route-after-property-closure/",
+      "destination": "/visa-types/investment-entrepreneurship/articles/portugal-golden-visa-fund-route-after-property-closure/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/golden-visa/portugal-golden-visa-fund-route-after-property-closure/",
+      "destination": "/visa-types/investment-entrepreneurship/articles/portugal-golden-visa-fund-route-after-property-closure/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/saudi-hajj-1448-nusuk-domestic-registration-packages/",
+      "destination": "/visa-types/religious-pilgrimage/articles/saudi-hajj-1448-nusuk-domestic-registration-packages/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sa/hajj-visa/saudi-hajj-1448-nusuk-domestic-registration-packages/",
+      "destination": "/visa-types/religious-pilgrimage/articles/saudi-hajj-1448-nusuk-domestic-registration-packages/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/spain-digital-nomad-visa-international-teleworker-income/",
+      "destination": "/visa-types/freelance-remote-work/articles/spain-digital-nomad-visa-international-teleworker-income/",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/digital-nomad-visa/spain-digital-nomad-visa-international-teleworker-income/",
+      "destination": "/visa-types/freelance-remote-work/articles/spain-digital-nomad-visa-international-teleworker-income/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/uk-eta-electronic-travel-authorisation-who-needs-one/",
+      "destination": "/visa-types/travel-visitor/articles/uk-eta-electronic-travel-authorisation-who-needs-one/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uk/tourist-visa/uk-eta-electronic-travel-authorisation-who-needs-one/",
+      "destination": "/visa-types/travel-visitor/articles/uk-eta-electronic-travel-authorisation-who-needs-one/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/uk-graduate-visa-18-months-change-2027/",
+      "destination": "/visa-types/student-education/articles/uk-graduate-visa-18-months-change-2027/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uk/student-visa/uk-graduate-visa-18-months-change-2027/",
+      "destination": "/visa-types/student-education/articles/uk-graduate-visa-18-months-change-2027/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/uk-transit-visa-datv-visitor-in-transit-eta/",
+      "destination": "/visa-types/transit/articles/uk-transit-visa-datv-visitor-in-transit-eta/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uk/transit-visa/uk-transit-visa-datv-visitor-in-transit-eta/",
+      "destination": "/visa-types/transit/articles/uk-transit-visa-datv-visitor-in-transit-eta/",
+      "statusCode": 301
+    },
+    {
       "source": "/articles/australia-visitor-visa-subclass-600-genuine-visitor-evidence/",
       "destination": "/visa-types/travel-visitor/articles/australia-visitor-visa-subclass-600-genuine-visitor-evidence/",
       "statusCode": 301

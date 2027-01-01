@@ -8,7 +8,7 @@ category: tourist-visa
 related_visa: tourist-visa
 author: whyvisa-team
 published: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 seo_title: Australia Visitor Visa 600 Genuine Visitor Guide | WhyVisa
 meta_description: Australia visitor visa subclass 600 explained: genuine visitor evidence, funds, ties to home, documents and refusal traps, with official Home Affairs checks.
 focus_keyword: Australia visitor visa subclass 600
@@ -26,6 +26,15 @@ tags: [requirements, official sources, checklist]
 ## Quick answer: what subclass 600 really tests
 
 The Australia Visitor visa (subclass 600) is granted when the Department of Home Affairs is satisfied on four things: you genuinely intend a temporary stay for the stated purpose, you have or can access enough money for the visit, and you meet the health and character requirements. Most refusals are evidence failures, not eligibility failures. The officer was not persuaded by what was uploaded. This guide maps each document to the test it answers, so your file reads as proof rather than paperwork. Start from our [Australia country page](/countries/au/) and the [Travel and Visitor category](/visa-types/travel-visitor/) for the wider picture.
+
+Australia locality: subclass 600 is decided on the tests below, so map each document to the test it answers.
+
+| Test | What the officer checks | Evidence that answers it |
+| --- | --- | --- |
+| Genuine temporary stay | Ties, purpose and a credible plan to leave | Employment, family, property and a dated itinerary |
+| Enough money | Funds for the trip without working in Australia | Bank statements with a clear source and history |
+| Health and character | Health and character requirements for the stream | Declarations and checks the official checklist asks for |
+| Stream fit | Tourist, business visitor or sponsored family stream | Purpose evidence that matches the stream chosen |
 
 ## Which stream and which alternative
 

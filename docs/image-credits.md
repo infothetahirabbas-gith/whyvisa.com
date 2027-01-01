@@ -97,3 +97,16 @@ Each thumbnail is a 16/10 crop, resized to 1200x750 WebP, of the credited real c
 - articles/india-e-medical-visa-attendant-visa-guide.webp: crop of countries/india.webp
 - articles/uk-transit-visa-datv-visitor-in-transit-eta.webp: offset crop of countries/united-kingdom.webp
 - articles/portugal-golden-visa-fund-route-after-property-closure.webp: crop of countries/portugal.webp
+
+## Day 3 article thumbnails 2027-01-01
+Each thumbnail is a 16/10 crop, resized to 1200x750 WebP, of the credited real photograph named below. Original credits and licences are in the sections above.
+- articles/new-zealand-nzeta-ivl-cost-validity-guide.webp: crop of countries/new-zealand.webp
+- articles/canada-business-visitor-activities-no-work-permit.webp: offset crop of topics/business.webp
+- articles/uk-minister-of-religion-visa-sponsor-english-funds.webp: crop of topics/religious.webp
+- articles/australia-skills-in-demand-visa-482-salary-streams.webp: offset crop of countries/australia.webp
+- articles/estonia-digital-nomad-visa-income-2027-change.webp: offset crop of topics/remote.webp
+- articles/germany-student-visa-blocked-account-amount.webp: offset crop of countries/germany.webp
+- articles/australia-partner-visa-820-801-vs-309-100-cost.webp: offset crop of topics/family.webp
+- articles/south-korea-medical-visa-c-3-3-g-1-10-guide.webp: crop of countries/south-korea.webp
+- articles/canada-transit-visa-twov-china-transit-program.webp: offset crop of topics/transit.webp
+- articles/new-zealand-active-investor-plus-growth-balanced.webp: offset crop of topics/investment.webp

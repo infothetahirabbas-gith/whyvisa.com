@@ -8,7 +8,7 @@ category: freelance-visa
 related_visa: digital-nomad-visa
 author: whyvisa-team
 published: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 seo_title: Portugal D8 Digital Nomad Visa Income Guide | WhyVisa
 meta_description: Portugal D8 digital nomad visa explained: remote income rule, temporary stay versus residence version, documents, tax residence proof and AIMA permit.
 focus_keyword: Portugal D8 digital nomad visa
@@ -26,6 +26,15 @@ tags: [requirements, official sources, checklist]
 ## Quick answer: foreign remote income, proven as an average
 
 Portugal's D8 is for non-EU employees and freelancers who work remotely for employers or clients based outside Portugal. The core test is income: your average monthly income from that remote work over the last three months must reach at least four times the Portuguese minimum wage. The minimum wage resets each January, so the euro figure changes with the year of application. Confirm the current wage and threshold on the official Portuguese visa portal below before you plan around a number. Last reviewed by WhyVisa: 30 December 2026. See also our [Portugal country page](/countries/pt/) and [digital nomad visa page](/visas/digital-nomad-visa/).
+
+Portugal locality: the D8 is for foreign remote income, proven as an average, and it is not the D7 passive-income route.
+
+| Check | D8 position | Common confusion |
+| --- | --- | --- |
+| Income source | Foreign remote work income | D7 is passive income, a different route |
+| Income proof | Average income over the required period | One strong month does not prove an average |
+| Work proof | Contract or employer evidence for remote work | Income without work proof leaves the file incomplete |
+| Version choice | Two versions exist under one name | Choosing the wrong version wastes fees and time |
 
 ## Two versions under one name
 

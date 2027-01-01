@@ -8,7 +8,7 @@ category: investor-visa
 related_visa: golden-visa
 author: whyvisa-team
 published: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 seo_title: UAE Golden Visa Routes and Eligibility | WhyVisa.com
 meta_description: UAE Golden Visa explained by route: real estate, public investment, entrepreneurs, skilled professionals, talent and outstanding students, with official checks.
 focus_keyword: UAE Golden Visa eligibility
@@ -26,6 +26,15 @@ tags: [requirements, official sources, checklist]
 ## Quick answer: many routes, one long term residence
 
 The UAE Golden Visa, officially Golden Residence, is a renewable long term residence permit that does not depend on an employer or local sponsor. Property investment is only the best known route. Entrepreneurs, skilled professionals on a qualifying salary with a degree, scientists, doctors, engineers, inventors, creatives, athletes, outstanding students and humanitarian pioneers can also qualify, often through endorsement by the competent authority. Meeting a category condition lets you apply; the authority still decides. Start from our [UAE country page](/countries/uae/) and [Golden Visa page](/visas/golden-visa/).
+
+United Arab Emirates locality: Golden Residence has many eligibility routes, each with its own endorsing authority.
+
+| Route family | Who it fits | Deciding check |
+| --- | --- | --- |
+| Investment | Property and business investors | Investment level and ownership evidence |
+| Entrepreneur and skilled | Founders and skilled professionals | Endorsement and role or business evidence |
+| Talent, science and student | Recognised talent and strong students | The endorsing authority for your category |
+| Family and sponsor benefits | Dependants and long-term residence advantages | Family eligibility and time-abroad rules |
 
 ## Investment routes
 

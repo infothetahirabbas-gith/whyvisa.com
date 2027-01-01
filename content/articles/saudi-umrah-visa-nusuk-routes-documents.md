@@ -8,7 +8,7 @@ category: religious-visa
 related_visa: umrah-visa
 author: whyvisa-team
 published: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 seo_title: Saudi Umrah Visa Nusuk Routes and Documents | WhyVisa
 meta_description: Saudi Umrah visa explained: tourist eVisa versus dedicated Umrah visa, Nusuk bookings and permits, documents, vaccinations and season dates to verify.
 focus_keyword: Saudi Umrah visa Nusuk
@@ -26,6 +26,15 @@ tags: [requirements, official sources, checklist]
 ## Quick answer: two routes, one booking system
 
 Pilgrims generally reach Umrah by one of two routes. If your passport is eligible for the Saudi tourist eVisa, you can apply online through the official Visit Saudi portal and use that visa to perform Umrah. If your nationality is not eVisa eligible, including many large pilgrim countries, the dedicated Umrah visa is arranged through a licensed Umrah provider with bookings made on Nusuk. Either way, Nusuk is now central: confirmed hotel and transport bookings are linked to the visa, and an Umrah permit booked in the Nusuk app is checked for entry to Masjid al-Haram. Start at the [Saudi Arabia country page](/countries/sa/) and the [Umrah visa page](/visas/umrah-visa/).
+
+Saudi Arabia locality: Umrah travel runs through Nusuk bookings and permits, and season rules decide your dates.
+
+| Step | What happens | Check before paying |
+| --- | --- | --- |
+| Route choice | Pick the visa route that fits your passport | Eligibility differs by nationality and residence |
+| Nusuk booking | Book services and permits through Nusuk | Dates must fit season rules |
+| Documents | Prepare passport and supporting documents | Names and dates must match bookings exactly |
+| Fees | Confirm the full operator cost | Verify before paying any operator |
 
 ## Which route fits your passport
 

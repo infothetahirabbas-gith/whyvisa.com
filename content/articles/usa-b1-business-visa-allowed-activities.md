@@ -8,7 +8,7 @@ category: business-visa
 related_visa: business-visa
 author: whyvisa-team
 published: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 seo_title: USA B-1 Business Visa Allowed Activities | WhyVisa.com
 meta_description: USA B-1 business visa explained: meetings, negotiations and conferences that are allowed, productive work that is not, documents and interview preparation.
 focus_keyword: USA B-1 business visa
@@ -26,6 +26,15 @@ tags: [requirements, official sources, checklist]
 ## Quick answer: business yes, local employment no
 
 The B-1 classification is for temporary visits for legitimate business of a commercial or professional nature. It expressly excludes performing skilled or unskilled labor in the United States. Meetings, negotiations, conferences and consultations fit. Doing the job of a US position, or taking a US salary for services, does not. If the productive work you will do in the United States is work an American would be hired to do, B-1 is the wrong classification, wherever your payroll sits. See the [United States country page](/countries/usa/) and [Business and Commercial category](/visa-types/business-commercial/) for route context.
+
+United States locality: B-1 covers legitimate business activities, not local employment, and officers apply that line strictly.
+
+| Activity type | B-1 position | Evidence that helps |
+| --- | --- | --- |
+| Meetings and negotiation | Generally allowable business activity | Invitation, agenda and employer letter |
+| Conferences and training | Allowable where the rules for the activity are met | Registration and purpose documents |
+| Local employment | Not B-1 activity | A United States job needs a work-authorised route |
+| Remote work on a trip | Grey area that must not become local work | Keep duties, pay and employer clearly foreign |
 
 ## Activities the State Department lists as allowable
 

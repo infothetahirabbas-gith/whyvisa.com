@@ -8,7 +8,7 @@ category: transit-visa
 related_visa: transit-visa
 author: whyvisa-team
 published: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 seo_title: Singapore Transit Visa Free Facility 96 Hours | WhyVisa
 meta_description: Singapore transit explained: staying airside at Changi, who can use the 96-hour Visa Free Transit Facility, onward ticket rules and SG Arrival Card.
 focus_keyword: Singapore transit visa free transit facility
@@ -26,6 +26,15 @@ tags: [requirements, official sources, checklist]
 ## Quick answer: airside needs no visa, landside might
 
 Singapore has no separate transit visa. If you connect at Changi without clearing arrival immigration, ICA treats you as a transit traveller and there are no specific transit visa requirements. The moment you leave the transit area, including visiting Jewel in the public area, you are entering Singapore. If your passport normally needs a Singapore visa, the Visa Free Transit Facility may let eligible travellers enter for up to 96 hours without one. It is not a visa, there is no advance form, officers assess you at the checkpoint, and the stay cannot be extended. Route context: [Singapore country page](/countries/sg/) and [transit visa page](/visas/transit-visa/).
+
+Singapore locality: there is no separate transit visa, so airside and landside connections follow different rules.
+
+| Situation | Visa position | Watch out for |
+| --- | --- | --- |
+| Airside connection | No transit visa needed to stay airside | Do not pass immigration unless you qualify to enter |
+| Landside entry | Depends on the 96-hour Visa Free Transit Facility and your passport | Conditions differ by group |
+| Separate tickets | You may need to enter Singapore to recheck bags | This is the trap that catches transit passengers |
+| Arrival card | SG Arrival Card and practical steps apply on entry | Complete requirements before you land |
 
 ## Who the 96-hour facility covers
 

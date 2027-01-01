@@ -8,7 +8,7 @@ category: medical-visa
 related_visa: medical-visa
 author: whyvisa-team
 published: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 seo_title: Japan Visa for Medical Stay Guarantor Guide | WhyVisa
 meta_description: Japan Visa for Medical Stay explained: registered guarantor, hospital certificate of planned care, companion rules, stay periods and document checklist.
 focus_keyword: Japan Visa for Medical Stay
@@ -26,6 +26,15 @@ tags: [requirements, official sources, checklist]
 ## Quick answer: hospital plus guarantor, never solo paperwork
 
 Japan's Visa for Medical Stay is for foreign patients travelling to receive planned care at a Japanese medical institution, and for companions who accompany them. You do not apply on your own. A registered guarantor, either a medical coordinator or a travel agency on the Ministry of Foreign Affairs lists, arranges the receiving hospital and supplies the core documents: the hospital's certificate of planned medical services and the guarantor's letter of guarantee. Coverage is broad, from comprehensive check-ups and examinations to treatment, dental care and recuperation. See our [Japan country page](/countries/jp/) and [medical visa page](/visas/medical-visa/).
+
+Japan locality: medical travel runs through a registered guarantor and the receiving hospital, never solo paperwork.
+
+| Party | Role in the file | What to verify |
+| --- | --- | --- |
+| Receiving hospital | Confirms treatment and issues hospital documents | That the hospital will receive you for the stated treatment |
+| Registered guarantor | Supports the application through the official channel | That the guarantor is legitimate and registered |
+| Patient | Provides identity, medical and funds evidence | Consistency across every document |
+| Companion | Travels under companion rules | Whether your companion qualifies under those rules |
 
 ## Finding a legitimate guarantor
 

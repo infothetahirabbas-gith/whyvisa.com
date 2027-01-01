@@ -51,3 +51,20 @@ Notes: Canada Day 1 article targets PAL and funds intent, distinct from the seed
 | investment-entrepreneurship | portugal-golden-visa-fund-route-after-property-closure | Portugal Golden Visa fund route | Commercial investigation: five routes after property closure |
 
 Notes: UK ETA, Graduate and Transit are three distinct UK intents (travel authorisation, post-study work, transit), no cannibalisation with Day 1 spouse article. Hajj article covers the domestic Saudi route only and says so. Spain income conflict (EUR 2,442 consulate figure vs EUR 2,849 adviser calculation) is stated honestly with a confirm-before-filing note.
+
+## Day 3, 1 January 2027 (10 articles, one per Explore category)
+
+| Category | Slug | Primary keyword | Intent |
+|---|---|---|---|
+| travel-visitor | new-zealand-nzeta-ivl-cost-validity-guide | New Zealand NZeTA cost | Informational: app vs web fee, IVL, validity, exemptions |
+| business-commercial | canada-business-visitor-activities-no-work-permit | Canada business visitor activities | Informational: allowed activities vs work permit line |
+| religious-pilgrimage | uk-minister-of-religion-visa-sponsor-english-funds | UK Minister of Religion visa | Transactional: sponsor, B2 English, GBP 1,270 funds, fees |
+| employment-work | australia-skills-in-demand-visa-482-salary-streams | Australia Skills in Demand visa 482 salary | Informational: three streams and 2026-27 thresholds |
+| freelance-remote-work | estonia-digital-nomad-visa-income-2027-change | Estonia digital nomad visa income 2027 | Informational: formula change, EUR 3,960 to calculated EUR 4,158 |
+| student-education | germany-student-visa-blocked-account-amount | Germany student visa blocked account amount | Transactional: EUR 992 a month, EUR 11,904 a year, 2027 same |
+| family-relationship | australia-partner-visa-820-801-vs-309-100-cost | Australia partner visa 820 801 vs 309 100 | Commercial investigation: onshore vs offshore cost and timing |
+| medical | south-korea-medical-visa-c-3-3-g-1-10-guide | South Korea medical visa C-3-3 G-1-10 | Transactional: 90-day line, invitation, documents |
+| transit | canada-transit-visa-twov-china-transit-program | Canada transit visa TWOV | Informational: 48-hour rule, TWOV and China Transit Program |
+| investment-entrepreneurship | new-zealand-active-investor-plus-growth-balanced | New Zealand Active Investor Plus visa | Commercial investigation: Growth NZD 5m vs Balanced NZD 10m |
+
+Notes: Estonia is not a catalogued country page, so that article is global scope and appears on the category page. Estonia 2027 income figure is labelled a calculation from the 2027 subsistence level, to confirm with the embassy, because no official visa page showed it at last check. Australia partner and 482 articles are distinct intents (family vs employer sponsored work). Two New Zealand articles are distinct intents (visitor authority vs investor residence).

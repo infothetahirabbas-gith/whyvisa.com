@@ -6,15 +6,15 @@ internal checklist scores, not Google or AIOSEO scores, and no ranking or
 AI Overview placement is promised.
 
 ## Numbers
-- URLs audited: 369 (367 indexable, 2 noindex)
+- URLs audited: 380 (378 indexable, 2 noindex)
 - Broken internal links: 0
 - Orphan indexable pages (no inbound link from page body): 0
 - Thin indexable pages (under 300 words in main): 0
 - Duplicate titles: 0
 - Duplicate meta descriptions: 0
-- Titles 50-60 chars: 367/367
-- Meta descriptions 140-160 chars: 367/367
-- Score distribution: {'100': 367}
+- Titles 50-60 chars: 378/378
+- Meta descriptions 140-160 chars: 378/378
+- Score distribution: {'100': 378}
 - Indexable pages below 98: 0
 - Minimum indexable score: 100.0
 
@@ -37,7 +37,7 @@ AI Overview placement is promised.
 - Immigration page: 10
 - Named route: 73
 - News hub: 2
-- Page: 52
+- Page: 63
 - Resource page: 8
 - Resources hub: 1
 - Search: 1

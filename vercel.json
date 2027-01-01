@@ -1494,6 +1494,101 @@
       "statusCode": 301
     },
     {
+      "source": "/articles/australia-partner-visa-820-801-vs-309-100-cost/",
+      "destination": "/visa-types/family-relationship/articles/australia-partner-visa-820-801-vs-309-100-cost/",
+      "statusCode": 301
+    },
+    {
+      "source": "/au/spouse-visa/australia-partner-visa-820-801-vs-309-100-cost/",
+      "destination": "/visa-types/family-relationship/articles/australia-partner-visa-820-801-vs-309-100-cost/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/australia-skills-in-demand-visa-482-salary-streams/",
+      "destination": "/visa-types/employment-work/articles/australia-skills-in-demand-visa-482-salary-streams/",
+      "statusCode": 301
+    },
+    {
+      "source": "/au/skilled-worker-visa/australia-skills-in-demand-visa-482-salary-streams/",
+      "destination": "/visa-types/employment-work/articles/australia-skills-in-demand-visa-482-salary-streams/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/canada-business-visitor-activities-no-work-permit/",
+      "destination": "/visa-types/business-commercial/articles/canada-business-visitor-activities-no-work-permit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ca/business-visa/canada-business-visitor-activities-no-work-permit/",
+      "destination": "/visa-types/business-commercial/articles/canada-business-visitor-activities-no-work-permit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/canada-transit-visa-twov-china-transit-program/",
+      "destination": "/visa-types/transit/articles/canada-transit-visa-twov-china-transit-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ca/transit-visa/canada-transit-visa-twov-china-transit-program/",
+      "destination": "/visa-types/transit/articles/canada-transit-visa-twov-china-transit-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/estonia-digital-nomad-visa-income-2027-change/",
+      "destination": "/visa-types/freelance-remote-work/articles/estonia-digital-nomad-visa-income-2027-change/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/germany-student-visa-blocked-account-amount/",
+      "destination": "/visa-types/student-education/articles/germany-student-visa-blocked-account-amount/",
+      "statusCode": 301
+    },
+    {
+      "source": "/de/student-visa/germany-student-visa-blocked-account-amount/",
+      "destination": "/visa-types/student-education/articles/germany-student-visa-blocked-account-amount/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/new-zealand-active-investor-plus-growth-balanced/",
+      "destination": "/visa-types/investment-entrepreneurship/articles/new-zealand-active-investor-plus-growth-balanced/",
+      "statusCode": 301
+    },
+    {
+      "source": "/nz/investor-visa/new-zealand-active-investor-plus-growth-balanced/",
+      "destination": "/visa-types/investment-entrepreneurship/articles/new-zealand-active-investor-plus-growth-balanced/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/new-zealand-nzeta-ivl-cost-validity-guide/",
+      "destination": "/visa-types/travel-visitor/articles/new-zealand-nzeta-ivl-cost-validity-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/nz/tourist-visa/new-zealand-nzeta-ivl-cost-validity-guide/",
+      "destination": "/visa-types/travel-visitor/articles/new-zealand-nzeta-ivl-cost-validity-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/south-korea-medical-visa-c-3-3-g-1-10-guide/",
+      "destination": "/visa-types/medical/articles/south-korea-medical-visa-c-3-3-g-1-10-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kr/medical-visa/south-korea-medical-visa-c-3-3-g-1-10-guide/",
+      "destination": "/visa-types/medical/articles/south-korea-medical-visa-c-3-3-g-1-10-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/uk-minister-of-religion-visa-sponsor-english-funds/",
+      "destination": "/visa-types/religious-pilgrimage/articles/uk-minister-of-religion-visa-sponsor-english-funds/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uk/religious-visa/uk-minister-of-religion-visa-sponsor-english-funds/",
+      "destination": "/visa-types/religious-pilgrimage/articles/uk-minister-of-religion-visa-sponsor-english-funds/",
+      "statusCode": 301
+    },
+    {
       "source": "/articles/canada-super-visa-parents-grandparents-income-insurance/",
       "destination": "/visa-types/family-relationship/articles/canada-super-visa-parents-grandparents-income-insurance/",
       "statusCode": 301

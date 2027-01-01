@@ -27,6 +27,15 @@ tags: [requirements, documents, fees, official sources, checklist]
 
 India runs two linked e-Visa categories for treatment. The e-Medical visa is for the patient travelling for medical treatment. The e-Medical Attendant visa is for family members or carers who travel with the patient. Only 2 attendant visas are allowed per patient on the e-Visa route, and each attendant files their own application. The official portal currently lists validity of 1 year with multiple entries for these categories; older pages that mention 60 days are outdated, so trust the live portal over old blog posts. Last reviewed by WhyVisa: 31 December 2026. Apply only through the official portal, indianvisaonline.gov.in, and check it before you pay.
 
+India locality: the patient and each carer apply under different categories, so keep the files separate but linked.
+
+| Applicant | Category | Key limit or document |
+| --- | --- | --- |
+| Patient | e-Medical Visa | Hospital letter is the core document |
+| Family carer | e-Medical Attendant Visa | Only 2 attendant visas per patient |
+| Timing | Apply before travel | Apply at least 4 days before arrival, per the official guidance summarised here |
+| Fees | Varies by nationality | Non-refundable, so check eligibility before paying |
+
 Start from our [India country page](/countries/in/) and the [Medical category](/visa-types/medical/) for related treatment travel guidance.
 
 ## Patient and attendant: who applies for what

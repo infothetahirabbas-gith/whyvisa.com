@@ -8,7 +8,7 @@ category: family-visa
 related_visa: spouse-visa
 author: whyvisa-team
 published: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 seo_title: UK Spouse Visa Income and English Rules | WhyVisa.com
 meta_description: UK spouse visa requirements explained: genuine relationship, minimum income and savings formula, English levels by stage, accommodation and documents.
 focus_keyword: UK spouse visa requirements
@@ -26,6 +26,15 @@ tags: [requirements, official sources, checklist]
 ## Quick answer: four tests decide partner cases
 
 The UK spouse or partner visa, officially the family visa partner route under Appendix FM, usually requires four things: a genuine relationship with a British, Irish or settled partner whom you have met in person, a minimum income met through earnings, savings or a permitted combination, English at the level for your stage, and adequate accommodation. Most refusals are specification failures: the money exists but the documents do not prove it in the form the rules demand. Start from our [United Kingdom country page](/countries/uk/) and [spouse visa page](/visas/spouse-visa/).
+
+United Kingdom locality: partner applications turn on four tests, and each test needs its own evidence.
+
+| Test | What must be shown | Where couples fail |
+| --- | --- | --- |
+| Relationship | Genuine, subsisting partner relationship | Thin or inconsistent relationship evidence |
+| Minimum income | Income requirement, with a savings formula where savings count | Wrong period, source or calculation |
+| English language | English level for the stage you are applying at | Wrong test or level for that stage |
+| Accommodation | Adequate accommodation without overcrowding | Missing tenancy or ownership evidence |
 
 ## Relationship and partner status
 

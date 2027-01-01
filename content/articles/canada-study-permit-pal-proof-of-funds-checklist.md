@@ -8,7 +8,7 @@ category: student-visa
 related_visa: student-visa
 author: whyvisa-team
 published: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 seo_title: Canada Study Permit PAL and Proof of Funds | WhyVisa
 meta_description: Canada study permit checklist: letter of acceptance, provincial attestation letter, proof of funds for tuition and living costs, and common refusal gaps.
 focus_keyword: Canada study permit PAL proof of funds
@@ -26,6 +26,15 @@ tags: [requirements, official sources, checklist]
 ## Quick answer: acceptance, attestation, funds
 
 A Canada study permit application rests on three pillars. First, a letter of acceptance from a designated learning institution, which the school confirms to IRCC. Second, for most applicants, a provincial or territorial attestation letter confirming you hold one of the study places under Canada's cap. Third, proof you can pay first year tuition, living expenses and transport for yourself and any accompanying family, without relying on work in Canada. Weakness in any pillar sinks the file. Our [Canada country page](/countries/ca/) and [student visa page](/visas/student-visa/) set the route context.
+
+Canada locality: a study permit file stands on the three pillars below, and each one is checked separately.
+
+| Pillar | What must be shown | Where files fail |
+| --- | --- | --- |
+| DLI acceptance | Acceptance from a designated learning institution | Wrong institution status or mismatched programme |
+| Attestation letter | Provincial or territorial attestation where required | Missing, expired or wrong-province letter |
+| Proof of funds | Amount and source of funds for study and living costs | Unexplained deposits or funds that cannot be accessed |
+| Study plan credibility | A plan that fits your history and goals | Vague plans that do not explain the course choice |
 
 ## The attestation letter, explained properly
 

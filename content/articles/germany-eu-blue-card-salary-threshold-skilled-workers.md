@@ -8,7 +8,7 @@ category: work-visa
 related_visa: skilled-worker-visa
 author: whyvisa-team
 published: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 seo_title: Germany EU Blue Card Salary Threshold Guide | WhyVisa
 meta_description: Germany EU Blue Card explained: standard and reduced salary thresholds, shortage occupations, degree recognition, family and settlement advantages.
 focus_keyword: Germany EU Blue Card salary threshold
@@ -26,6 +26,15 @@ tags: [requirements, official sources, checklist]
 ## Quick answer: salary plus qualification fit
 
 The EU Blue Card is Germany's residence permit for highly qualified non-EU nationals taking skilled employment that matches their qualification. Two things decide most cases: a recognised qualification or qualifying experience route, and a gross salary at or above the threshold in force when the card is decided. There is a standard threshold and a lower reduced threshold for defined groups. Because thresholds are recalculated every year from the pension insurance contribution ceiling, any figure you read must carry its year. Check the current amounts on the official German sources below. Last reviewed by WhyVisa: 30 December 2026. Route context sits on our [Germany country page](/countries/de/) and [skilled worker visa page](/visas/skilled-worker-visa/).
+
+Germany locality: which Blue Card threshold applies depends on salary, qualification fit and occupation, checked in that order.
+
+| Check | Question it answers | Why it matters |
+| --- | --- | --- |
+| Salary level | Does the job offer meet the applicable threshold | Standard and reduced thresholds apply to different cases |
+| Qualification fit | Does your qualification match the job | A high salary alone does not cure a poor fit |
+| Occupation | Is the role in a category with a reduced threshold | Shortage and recent-graduate cases are treated differently |
+| Job offer | Is there a concrete, qualifying offer | The route is employer and role specific |
 
 ## Standard and reduced thresholds
 

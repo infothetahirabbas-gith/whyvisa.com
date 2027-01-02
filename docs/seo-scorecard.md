@@ -14,8 +14,8 @@ FAQ schema matches visible FAQ 2. Score = points earned / points
 applicable x 100. This is an internal checklist, not an AIOSEO or Google
 score.
 
-## Distribution (indexable pages: 378)
-- 100: 378
+## Distribution (indexable pages: 390)
+- 100: 390
 - Minimum: 100.0
 - Below 98: 0
 

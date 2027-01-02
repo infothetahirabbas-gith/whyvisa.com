@@ -68,3 +68,20 @@ Notes: UK ETA, Graduate and Transit are three distinct UK intents (travel author
 | investment-entrepreneurship | new-zealand-active-investor-plus-growth-balanced | New Zealand Active Investor Plus visa | Commercial investigation: Growth NZD 5m vs Balanced NZD 10m |
 
 Notes: Estonia is not a catalogued country page, so that article is global scope and appears on the category page. Estonia 2027 income figure is labelled a calculation from the 2027 subsistence level, to confirm with the embassy, because no official visa page showed it at last check. Australia partner and 482 articles are distinct intents (family vs employer sponsored work). Two New Zealand articles are distinct intents (visitor authority vs investor residence).
+
+## Day 4, 2 January 2027 (10 articles, one per Explore category)
+
+| Category | Slug | Primary keyword | Intent |
+|---|---|---|---|
+| travel-visitor | thailand-visa-exemption-30-days-tdac-guide | Thailand visa exemption 30 days | Informational: 60 to 30 day cut, TDAC, extension |
+| business-commercial | uk-business-visitor-permitted-activities-guide | UK business visitor permitted activities | Informational: PA 4 activities, no UK pay, fees |
+| religious-pilgrimage | usa-r1-religious-worker-visa-requirements | USA R-1 religious worker visa requirements | Transactional: two-year rule, petition, stay limits |
+| employment-work | singapore-employment-pass-qualifying-salary-2027 | Singapore Employment Pass qualifying salary 2027 | Informational: SGD 6,000 floor from 1 Jan 2027, COMPASS |
+| freelance-remote-work | greece-digital-nomad-visa-income-requirements | Greece digital nomad visa income | Transactional: EUR 3,500 net, family uplifts, consulate rule |
+| student-education | australia-student-visa-subclass-500-fees-funds | Australia student visa subclass 500 fees | Transactional: AUD 2,500 fee, AUD 29,710 funds, GS test |
+| family-relationship | usa-k1-fiance-visa-90-day-marriage-rule | USA K-1 fiance visa 90 days | Transactional: meeting rule, I-129F, 90-day marriage |
+| medical | thailand-medical-treatment-visa-mt-non-o | Thailand medical treatment visa | Transactional: MT 60 days vs Non-O 90 days |
+| transit | australia-transit-visa-subclass-771-guide | Australia transit visa subclass 771 | Informational: free, 72 hours, TWOV 8-hour rule |
+| investment-entrepreneurship | greece-golden-visa-property-thresholds-800k-400k | Greece Golden Visa thresholds | Commercial investigation: 800k/400k/250k tiers |
+
+Notes: Two Thailand articles are distinct intents (tourism exemption vs medical treatment). Two Greece articles are distinct intents (remote work income vs property investment). Two Australia articles are distinct intents (student vs transit). Two USA articles are distinct intents (religious work vs fiance family). Singapore EP article is distinct from seeded Singapore renewal article: 2027 salary floor and COMPASS.

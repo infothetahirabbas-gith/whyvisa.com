@@ -110,3 +110,16 @@ Each thumbnail is a 16/10 crop, resized to 1200x750 WebP, of the credited real p
 - articles/south-korea-medical-visa-c-3-3-g-1-10-guide.webp: crop of countries/south-korea.webp
 - articles/canada-transit-visa-twov-china-transit-program.webp: offset crop of topics/transit.webp
 - articles/new-zealand-active-investor-plus-growth-balanced.webp: offset crop of topics/investment.webp
+
+## Day 4 article thumbnails 2027-01-02
+Each thumbnail is a 16/10 crop, resized to 1200x750 WebP, of the credited real photograph named below. Original credits and licences are in the sections above.
+- articles/thailand-visa-exemption-30-days-tdac-guide.webp: crop of countries/thailand.webp
+- articles/uk-business-visitor-permitted-activities-guide.webp: offset crop of topics/business.webp
+- articles/usa-r1-religious-worker-visa-requirements.webp: offset crop of topics/religious.webp
+- articles/singapore-employment-pass-qualifying-salary-2027.webp: crop of countries/singapore.webp
+- articles/greece-digital-nomad-visa-income-requirements.webp: crop of countries/greece.webp
+- articles/australia-student-visa-subclass-500-fees-funds.webp: offset crop of topics/student.webp
+- articles/usa-k1-fiance-visa-90-day-marriage-rule.webp: offset crop of topics/family.webp
+- articles/thailand-medical-treatment-visa-mt-non-o.webp: offset crop of topics/medical.webp
+- articles/australia-transit-visa-subclass-771-guide.webp: offset crop of topics/transit.webp
+- articles/greece-golden-visa-property-thresholds-800k-400k.webp: offset crop of countries/greece.webp
